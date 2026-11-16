@@ -153,7 +153,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  let plan,decision=job.decision;
  if(decision?.salesPlan)plan=await openCredentials(decision.salesPlan,env.ORBITA_CREDENTIAL_KEY,'orbita-sales-plan-v1',job.id);
  if(!plan){
-  const input={facts,stage:state.stage,cityId:state.cityId||null,selection:{quantity:state.quantity||null},history:state.history,message:text};
+  const input={facts,persona:job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?'sofia-sankalpa':null,stage:state.stage,cityId:state.cityId||null,selection:{quantity:state.quantity||null},history:state.history,message:text};
   let estimate=new TextEncoder().encode(JSON.stringify(salesRequest(input))).length+2048;
   if(estimate>20000){input.history=[];estimate=new TextEncoder().encode(JSON.stringify(salesRequest(input))).length+2048;}
   const reserve=job.jevEnabled&&estimate<=20000&&!decision&&await database.rpc('orbita_reserve_openai_usage',{
@@ -204,7 +204,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  };
  const answer=faqTopics.has(plan.topic)?faq():'';
  if(!state.cityId){if(faqTopics.has(plan.topic))state.pendingTopic=plan.topic;
-  const greeting=!answer&&/^(hola|buenos dias|buenas tardes|buenas noches)/.test(t)?`¡Hola! Soy el asistente de ${profile.businessName}; te ayudo con tus dudas y tu pedido.`:'';
+  const greeting=!answer&&/^(hola|buenos dias|buenas tardes|buenas noches)/.test(t)?(job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?'¡Hola! 👋 Soy Sofía, asistente virtual de Sankalpa. Con gusto te ayudo.':`¡Hola! Soy el asistente de ${profile.businessName}; te ayudo con tus dudas y tu pedido.`):'';
   return save([answer||greeting,askCity()].filter(Boolean).join('\n\n'));}
  // Natural city changes never reuse another city's menu, address or quote.
  if(!menu&&['comprar','cantidad','confirmar'].includes(plan.topic))return save(catalogUnavailable?'En este momento no pude consultar el menú. Conservé lo que llevamos; podemos intentarlo de nuevo en un momento.':`Todavía no tengo un menú disponible para ${branch.name}. Conservé tu ciudad para cuando esté publicado.`);

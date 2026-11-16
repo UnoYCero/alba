@@ -8,8 +8,14 @@ import {salesProfile,explicitCity,cityHint} from '../orbita-server/sales-profile
 import {MODEL} from '../orbita-server/openai.mjs';
 import {menuImageReply,outboundReply,replyText} from '../orbita-server/reply-media.mjs';
 import {runOneJob} from '../orbita-server/engine.mjs';
+import {salesRequest} from '../orbita-server/sales-openai.mjs';
 import {approvedTenantKnowledge} from '../orbita-server/sankalpa-knowledge.mjs';
 const template=JSON.parse(await readFile(new URL('../config/sankalpa-sales-profile.example.json',import.meta.url),'utf8'));
+test('Sofía personality is opt-in and preserves transactional safeguards',()=>{
+ const sofia=salesRequest({persona:'sofia-sankalpa'});const other=salesRequest({persona:null});
+ assert.match(sofia.instructions,/Sofía/);assert.match(sofia.instructions,/No inventes/);assert.match(sofia.instructions,/servidor/);
+ assert(!other.instructions.includes('Sofía'));
+});
 test('Sankalpa FAQ is confined to its tenant',()=>{
  assert.match(approvedTenantKnowledge('53eefea1-ce35-4449-8d93-3ba510577b15').gluten,/celíacas/);
  assert.deepEqual(approvedTenantKnowledge(otherTenant),{});
