@@ -4,6 +4,7 @@ import {commerceStoreFor,createCommerceConnector} from './commerce.mjs';
 import {portalPage} from './portal-page.mjs';
 import {publicOrigin} from './deployment.mjs';
 import {presentAgentSummary} from './ai.mjs';
+import {retrieveProof} from './proof-media.mjs';
 const ROOT='/orbita/panel',COOKIE='orbita_portal';
 const uuid=s=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(s||'');
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
@@ -81,6 +82,19 @@ export function createPortalHandler({env,database,fetcher=fetch,now=Date.now,pro
     const channel=url.searchParams.get('channel');if(!uuid(channel))return json({error:'INVALID_CHANNEL'},400);
     const sender=url.searchParams.get('sender');if(sender!==null && !/^\d{10,15}$/.test(sender))return json({error:'INVALID_CONVERSATION'},400);
     return json({messages:await store.conversations(tenant,channel,sender)});
+   }
+   if(route==='/proof'&&request.method==='GET') {
+    const channelId=url.searchParams.get('channel'),sender=url.searchParams.get('sender'),messageId=url.searchParams.get('message');
+    if(!uuid(channelId)||!/^\d{10,15}$/.test(sender||'')||!uuid(messageId))return json({error:'INVALID_CONVERSATION'},400);
+    const messages=await store.conversations(tenant,channelId,sender),message=messages.find(m=>m.id===messageId&&m.direction==='customer'&&m.needsHuman&&m.message.mediaId);
+    if(!message)return json({error:'MEDIA_NOT_FOUND'},404);
+    const channel=await database.rpc('orbita_operator_channel',{p_id:channelId});
+    if(channel?.tenantId!==tenant)return json({error:'MEDIA_NOT_FOUND'},404);
+    const credentials=await openCredentials(channel.credentials,env.ORBITA_CREDENTIAL_KEY,tenant,channel.id);
+    try{const file=await retrieveProof({mediaId:message.message.mediaId,phoneNumberId:channel.phoneNumberId,token:credentials.metaAccessToken,fetcher});
+     const ext={'image/png':'png','image/jpeg':'jpg','application/pdf':'pdf'}[file.mime];
+     return new Response(file.bytes,{headers:{...headers,'Content-Type':file.mime,'Content-Disposition':`attachment; filename="comprobante.${ext}"`}});
+    }catch{return json({error:'MEDIA_UNAVAILABLE'},503);}
    }
    if(route==='/hold'&&request.method==='POST') {
     if(!uuid(body.channelId)||typeof body.sender!=='string'||!/^\d{10,15}$/.test(body.sender)||typeof body.held!=='boolean')return json({error:'INVALID_CONVERSATION'},400);
