@@ -40,7 +40,7 @@ export async function runOneJob(env, database, {fetcher=fetch}={}) {
     let decision = job.decision;
     let reply=job.reply;
     if(!reply&&job.connector==='sankalpa-guided-v1'&&await salesAllowedForJob(env,job,database)){
-      const result=await prepareSalesReply(job,{env,database,owner,fetcher,connector:createSalesConnector(credentials,fetcher),store:commerceStoreFor(database,env)});
+      const result=await prepareSalesReply(job,{env,database,owner,fetcher,connector:createSalesConnector(credentials,fetcher,{clipOrigin:env.ORBITA_SANKALPA_CLIP_ORIGIN,clipToken:env.ORBITA_CLIP_GATEWAY_TOKEN}),store:commerceStoreFor(database,env)});
       if(result?.held)return {processed:1,status:'held'};reply=result?.reply;
     }
     if (!reply && !decision && !job.message.mediaId && job.message.body && job.jevEnabled) {

@@ -351,7 +351,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  }
  if(!next&&state.stage==='payment'){
   if(/clip|tarjeta/.test(t)&&profile.payments?.clipEnabled&&profile.capabilities?.payments){
-   const payment=await operation('paymentLink',()=>connector.paymentLink({orderId:state.order.id,reference:state.reference,totalMxn:state.order.totalMxn}));
+   const payment=await operation('paymentLink',()=>connector.paymentLink({orderId:state.order.id,reference:state.reference,totalMxn:state.order.totalMxn,customerId:state.customerId,customerPhone:canonicalPhone(job.message.from),branchId:state.cityId}));
    if(!payment)return {reply:state.lastReply};const url=new URL(payment.url);
    if(url.protocol!=='https:'||url.username||url.password||!['payclip.com','clip.mx'].some(h=>url.hostname===h||url.hostname.endsWith('.'+h)))throw Error('PAYMENT_LINK_INVALID');
    return save(`Puedes pagar tu pedido en este enlace seguro de Clip: ${url.href}. La captura por sí sola no confirma el pago.`);
