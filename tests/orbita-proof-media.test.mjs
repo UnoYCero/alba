@@ -18,6 +18,8 @@ test('only the owner tenant can download a flagged proof',async t=>{
  const handler=createPortalHandler({env:f.env,database:f.database,fetcher,productionCheck:()=>true});
  async function login(account){const response=await handler(new Request('https://albavision.tech/orbita/panel/session',{method:'POST',headers:{Origin:'https://albavision.tech','Content-Type':'application/json'},body:JSON.stringify({account,code:accessCode})}));return response.headers.get('set-cookie').split(';')[0];}
  const own=await login('demo'),other=await login('other'),path=`https://albavision.tech/orbita/panel/proof?channel=${channel}&sender=${sender}&message=${incoming.job.id}`;
+ assert.equal((await handler(new Request(path))).status,403);
  assert.equal((await handler(new Request(path,{headers:{Cookie:other}}))).status,404);assert.equal(downloads,0);
+ const forged=path.replace(`sender=${sender}`,'sender=525500000099');assert.equal((await handler(new Request(forged,{headers:{Cookie:own}}))).status,404);assert.equal(downloads,0);
  const response=await handler(new Request(path,{headers:{Cookie:own}}));assert.equal(response.status,200);assert.equal(response.headers.get('content-type'),'image/png');assert.match(response.headers.get('content-disposition'),/attachment/);assert.equal(downloads,2);
 });
