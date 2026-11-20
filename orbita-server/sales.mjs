@@ -311,6 +311,11 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    const registered=await operation('registration',()=>connector.register({reference:state.reference,branchId:state.cityId,
     customer:{...state.customer,phone:canonicalPhone(job.message.from)},consentedAt:state.consentedAt}));
    if(!registered)return {reply:state.lastReply};
+   if(registered.status==='customer_portal_required'){
+    delete state.operations?.registration;
+    state.stage='consent';
+    return save('Para seguir, registra o revisa tus datos en https://sankalpa.mx/registro. Cuando estén listos, confirma aquí y retomamos el pedido.');
+   }
    if(typeof registered.customerId!=='string'||!registered.customerId||registered.customerId.length>200)throw Error('REGISTRATION_INVALID');
    state.customerId=registered.customerId;state.stage='extras';
   }
@@ -372,5 +377,6 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
 }
 export function paymentInstructions(profile){const p=profile.payments;
  if(p?.bank&&p?.holder&&/^\d{18}$/.test(p?.clabe||''))return `Transferencia\nBanco: ${p.bank}\nTitular: ${p.holder}\nCLABE: ${p.clabe}${p.clipEnabled?'\nSi prefieres tarjeta, puedes pedir el enlace de Clip.':''}`;
+ if(p?.clipEnabled&&profile.capabilities?.payments)return 'Para pagar con tarjeta, responde «Clip» y te envío el enlace de tu pedido.';
  return 'Los datos bancarios y el enlace de pago todavía están pendientes de configurar. No realices una transferencia con datos que no hayan sido confirmados.';
 }
