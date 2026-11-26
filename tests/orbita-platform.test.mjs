@@ -84,6 +84,16 @@ test('payload tenant claims are discarded and Mexican legacy numbers are normali
   const events=extractEvents(payload);assert.equal(events.length,1);assert.equal(events[0].from,'525500000000');assert.equal(events[0].tenantId,undefined);
   assert.equal(events[0].phoneNumberId,'222222');assert.equal(canonicalPhone('+52 55 0000 0000'),'525500000000');
 });
+test('image and document captions survive webhook parsing without promoting other media captions',()=>{
+  const timestamp=String(Math.floor(Date.now()/1000));
+  const messages=['image','document','audio'].map((type,index)=>({id:`wamid.media.${index}`,type,timestamp,from:'525500000007',
+    [type]:{id:`10000${index}`,caption:'Aquí va mi comprobante'}}));
+  const events=extractEvents({object:'whatsapp_business_account',entry:[{id:'111111',changes:[{field:'messages',value:{
+    metadata:{phone_number_id:'222222'},messages}}]}]});
+  assert.deepEqual(events.map(e=>[e.type,e.mediaId,e.body]),[
+    ['image','100000','Aquí va mi comprobante'],['document','100001','Aquí va mi comprobante'],['audio','100002',''],
+  ]);
+});
 test('Jev receives only message text as state and rejects a changed model decision',async()=>{
   let request;const result=await classify('¿Qué comida hay?','Negocio A','fixture',async(url,options)=>{request=JSON.parse(options.body);return Response.json(answer);});
   assert.equal(result.intent,'menu');assert.deepEqual(request.state,{mensaje_del_cliente:'¿Qué comida hay?'});

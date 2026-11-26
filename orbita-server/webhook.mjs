@@ -13,7 +13,8 @@ export function extractEvents(payload) {
           !Number.isFinite(time) || time <= 0 || time * 1000 > Date.now()+300000) continue;
         const contact = (Array.isArray(value.contacts)?value.contacts:[]).find(item=>canonicalPhone(item.wa_id)===from);
         const body = message.type === 'text' ? message.text?.body : message.type === 'button' ? message.button?.text :
-          message.type === 'interactive' ? (message.interactive?.button_reply?.title || message.interactive?.list_reply?.title) : '';
+          message.type === 'interactive' ? (message.interactive?.button_reply?.title || message.interactive?.list_reply?.title) :
+          ['image','document'].includes(message.type) ? message[message.type]?.caption : '';
         const media = ['image','document','video','audio'].includes(message.type) ? String(message[message.type]?.id || '').slice(0,220) : null;
         events.push({kind:'inbound',wabaId:String(entry.id),phoneNumberId,id:message.id,from,name:String(contact?.profile?.name || 'Cliente').slice(0,80),
           body:String(body || '').trim().slice(0,4000),mediaId:media || null,type:String(message.type || 'unknown').slice(0,30),receivedAt:new Date(time*1000).toISOString()});

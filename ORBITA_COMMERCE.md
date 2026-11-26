@@ -26,6 +26,12 @@ Alba Vision es la empresa, Órbita la plataforma y Sankalpa su primer conector c
 
 Los flags nuevos están apagados por defecto. Para detener el flujo nuevo, desactivarlos y conservar las tablas y registros; no borrar pedidos ni ejecutar un rollback destructivo. El endpoint de revisión de Meta existente permanece separado.
 
+## Aprendizaje en las conversaciones
+
+El flujo guiado identifica preguntas repetidas al iniciar el registro, recopilar un dato o precisar la cantidad. Cambia la forma de preguntar y conserva los datos válidos. Solo registra una recuperación si el siguiente turno aporta el dato necesario o avanza en el paso correspondiente. Al activar la memoria por negocio, una orientación se adelanta cuando funcionó con al menos tres remitentes distintos y en al menos el 75 % de los casos observados en 30 días. La memoria guarda la categoría, el índice pseudónimo del remitente y las fechas. La redacción de los mensajes y los datos del pedido quedan en el flujo habitual cifrado.
+
+Para habilitar la memoria entre conversaciones, aplicar `orbita-database/sales-learning.sql` al proyecto de plataforma `pfptagachuwclcxkmldb` y después configurar `ORBITA_SALES_LEARNING_ENABLED=true` en las funciones de Órbita. La reparación del chat sigue disponible si la memoria está desactivada. El aprendizaje usa orientaciones predefinidas sobre cómo continuar una conversación. Las confirmaciones, reglas del catálogo y revisión de pagos siguen a cargo de sus validaciones habituales.
+
 ## Límites de esta versión
 
 El adaptador comercial está restringido al conector de Sankalpa existente. El almacenamiento y las identidades están separados por tenant, pero incorporar otro negocio requiere su propio adaptador y configuración. No se afirma que exista onboarding autoservicio para cualquier negocio.
