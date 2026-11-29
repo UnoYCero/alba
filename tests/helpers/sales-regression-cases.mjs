@@ -92,5 +92,10 @@ export function stressCases(checkout) {
       checks:{'Solicita confirmar el pedido expresamente':r=>/escribe «confirmo el pedido»/.test(reply(r,6)),
         'Los dos sí aislados no escriben pedidos':r=>r.turns[6].operations===1&&r.turns[7].operations===1,
         'La confirmación inequívoca crea un solo pedido':r=>orders(r).length===1&&/Ticket OP-S21/.test(reply(r,9))} },
+    { id:'S22', goal:'Saluda con calidez y permite despedirse sin volver a ofrecer un pedido',
+      lines:['hola','muchas gracias','nos vemos'],
+      checks:{'Saluda y se presenta con calidez':r=>/Soy Sofía.*Qué gusto saludarte/.test(reply(r,1)),
+        'Agradece y ofrece resolver otra duda':r=>/Con mucho gusto.*\n\n¿Qué más/.test(reply(r,2)),
+        'Hace un cierre opcional sin venta':r=>/¿Te queda alguna duda antes de despedirnos\?$/.test(reply(r,3))&&!/pedido|compra|paquete/i.test(reply(r,3)), 'Sin pedido':noOrders} },
   ];
 }

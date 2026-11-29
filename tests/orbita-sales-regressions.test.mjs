@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { prepareSalesReply } from '../orbita-server/sales.mjs';
-import { replyText } from '../orbita-server/reply-media.mjs';
+import { menuImageReply, outboundReply, replyText, withClosingQuestion } from '../orbita-server/reply-media.mjs';
 import { stressCases } from './helpers/sales-regression-cases.mjs';
 
 const tenantId = '53eefea1-ce35-4449-8d93-3ba510577b15';
@@ -16,6 +16,20 @@ const menus = [
 ];
 const contact = 'soy Alma Paz, mi correo es alma@example.com y mi dirección es Calle Ficticia 37, Narvarte, CDMX, CP 03020';
 const checkout = ['hola quiero pedir un paquete en cdmx', 'va', contact, 'sí, esos son', 'así está bien, gracias'];
+const menuImage = { menuId: 'menu-cdmx', url: 'https://media.example.com/menu.jpg' };
+
+test('a Sofia reply preserves its menu image, moves the existing question and does not count URL punctuation', () => {
+  const menu = menuImageReply(menuImage.url, '¿Quieres consultar el menú? El precio se revisa antes de confirmar.');
+  const { reply, added } = withClosingQuestion(menu, '¿Te ayudo con otra cosa?');
+  assert.equal(added, false);
+  assert.deepEqual(outboundReply(reply), { type: 'image', image: {
+    link: menuImage.url,
+    caption: 'El precio se revisa antes de confirmar. ¿Quieres consultar el menú?',
+  } });
+  const link = 'https://payclip.com/pago?ref=abc';
+  assert.equal(replyText(withClosingQuestion(`Te comparto tu liga ${link}`, '¿Tienes alguna duda sobre el pago?').reply),
+    `Te comparto tu liga ${link}\n\n¿Tienes alguna duda sobre el pago?`);
+});
 
 for (const scenario of stressCases(checkout)) {
   test(`${scenario.id} ${scenario.goal}`, async () => {
@@ -27,7 +41,8 @@ for (const scenario of stressCases(checkout)) {
     const env = {
       ORBITA_SALES_ENABLED: 'true', ORBITA_AI_PROVIDER: 'openai', ORBITA_CREDENTIAL_KEY: 'ab'.repeat(32),
       ORBITA_SALES_PROFILES: JSON.stringify({ [tenantId]: {
-        version: 1, mode: 'production', businessName: 'Sankalpa', branches,
+        version: 1, mode: 'production', businessName: 'Sankalpa',
+        branches: scenario.id === 'S01' ? [{ ...branches[0], menuImage }, branches[1]] : branches,
         faq: { funcionamiento: 'Ofrecemos menús semanales de comida.', pago: 'Las transferencias requieren revisión.' },
         capabilities: { registration: true, orders: true, payments: clipEnabled }, payments: { clipEnabled },
       } }),
@@ -93,6 +108,12 @@ for (const scenario of stressCases(checkout)) {
         },
       });
       if (result.alert) handoffs.push({ turn: index + 1, ...result.alert });
+      if (!result.held) {
+        const reply = replyText(result.reply);
+        assert.match(reply, /¿[^¿?]+\?$/, `${scenario.id}, turn ${index + 1} must end in a question`);
+        assert.equal((reply.match(/¿/g) || []).length, 1, `${scenario.id}, turn ${index + 1} asks more than once`);
+        if (scenario.id === 'S01' && index === 1) assert.equal(outboundReply(result.reply).type, 'image');
+      }
       turns.push({ reply: result.held ? null : replyText(result.reply), stage: state.sales?.stage, city: state.sales?.cityId,
         handoff: state.sales?.review?.reason, operations: operations.length, plannerCalled });
     }

@@ -1,6 +1,6 @@
 // Approved trial FAQ supplied by Sankalpa on 2026-10-31. Never shared with another tenant.
 // This contains no account credentials, payment details, or customer records.
-const SANKALPA_TENANT='53eefea1-ce35-4449-8d93-3ba510577b15';
+export const SANKALPA_TENANT='53eefea1-ce35-4449-8d93-3ba510577b15';
 const approved={
  paquetes:'Hay opciones de adicionales y algunos cambios sujetos a revisión. No modificamos un paquete sin confirmar la excepción con el equipo.',
  cambio_ensalada:'Los lunes se puede cambiar la ensalada por media orden extra de sopa y media orden de guisado con guarnición. Si quieres hacerlo en tu pedido, el equipo debe revisar y confirmar el cambio.',

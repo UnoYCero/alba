@@ -3,7 +3,8 @@ import {salesProfile,normalize,explicitCity,mentionedCities,cityQuestion,cityHin
 import {planSales,salesRequest} from './sales-openai.mjs';
 import {MODEL} from './openai.mjs';
 import {parseQuantity} from './commerce.mjs';
-import {menuImageReply,replyText} from './reply-media.mjs';
+import {menuImageReply,replyText,withClosingQuestion} from './reply-media.mjs';
+import {SANKALPA_TENANT} from './sankalpa-knowledge.mjs';
 import {registrationFieldsByStage,salesLearning} from './sales-learning.mjs';
 const yes=text=>/^(si|si quiero|si por favor|correcto|correctos|confirmo|acepto|adelante|de acuerdo)[.!\s]*$/.test(normalize(text));
 const confirmsOrderExplicitly=text=>/^(?:si[, ]+)?confirmo(?: (?:el|mi) pedido)?[.!\s]*$/.test(normalize(text));
@@ -22,6 +23,11 @@ const contactPrompts={
 const detailedContactPrompts={...contactPrompts,email:'¿Qué correo quieres usar para tu registro? No necesito tu contraseña.',
  address:'¿Cuál es la dirección de entrega: calle, número, colonia y municipio?'};
 const contactStages=new Set(Object.keys(contactPrompts));
+const reviewQuestions={
+ allergy_question:'¿Hay algún otro ingrediente o detalle que quieras dejarle al equipo de cocina?',
+ payment_proof:'¿Hay algún detalle del pago que quieras agregar para la revisión?',
+ payment_status:'¿Hay algún detalle del pago que quieras dejarle al equipo?',
+};
 const editableStages=new Set(['quantity','offerRegistration',...Object.keys(contactPrompts),'consent','reviewCorrections','editDetails','editQuantity','editPackageCount','editFirstOrder']);
 const checkoutStages=new Set([...editableStages,'extras','extrasChoice','quote','confirmOrder']);
 const draftIdleMs=4*60*60*1000;
@@ -168,6 +174,7 @@ export async function salesAllowedForJob(env,job,database){
 }
 export async function prepareSalesReply(job,{env,database,owner,connector,store,fetcher=fetch,planner=planSales,clock=Date.now}={}){
  const profile=salesProfile(env,job.tenantId);if(!profile)return null;
+ const isSofia=job.tenantId===SANKALPA_TENANT;
  const context=await store.context(job,owner);if(context.held){await database.rpc('orbita_commerce_skip',{p_message_id:job.id,p_owner:owner});return {held:true};}
  let revision=context.revision;const all=structuredClone(context.state),state=all.sales||{stage:'discovery',customer:{},extras:[],history:[],operations:{}};
  all.sales=state;const text=job.message.body?.trim()||'',t=normalize(text);
@@ -179,8 +186,17 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  const adapt=salesLearning({database,job,owner,state,enabled:env.ORBITA_SALES_LEARNING_ENABLED==='true'});
  const activityAt=Date.parse(job.message.receivedAt);
  const persist=async()=>{await store.commit(job,owner,revision,all);revision++;};
- const save=async (reply,kind)=>{
-  reply=await adapt(reply,kind,{frustrated});
+ const interruptConfirmation=()=>{if(['offerRegistration','consent','confirmOrder'].includes(state.stage))state.confirmationInterrupted=true;};
+ const save=async (reply,kind,followUp)=>{
+  const question=followUp??(state.stage==='review'?(reviewQuestions[state.review?.reason]??'¿Qué otro detalle te gustaría que el equipo tome en cuenta?'):
+   state.stage==='payment'?'¿Qué te gustaría aclarar sobre el pago de tu pedido?':'¿Qué más te gustaría que revisemos?');
+  if(isSofia){
+   const closing=withClosingQuestion(reply,question);
+   const adapted=await adapt(closing.reply,kind,{frustrated});
+   const finalReply=adapted===closing.reply?closing:withClosingQuestion(adapted,question);
+   if(finalReply.added)interruptConfirmation();
+   reply=finalReply.reply;
+  }else reply=await adapt(reply,kind,{frustrated});
   state.lastMessageId=job.message.id;state.lastReply=reply;
   if(Number.isFinite(activityAt))state.lastActivityAt=Math.max(state.lastActivityAt||0,activityAt);
   state.history=[...state.history,{role:'user',text:text.slice(0,700)},{role:'assistant',text:replyText(reply).slice(0,700)}].slice(-6);
@@ -188,7 +204,6 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  };
  const handoff=async(reason,reply)=>{state.review={reason,messageId:job.message.id,requestedAt:new Date(clock()).toISOString()};
   state.stage='review';await database.rpc('orbita_handoff',{p_message_id:job.id,p_owner:owner});return save(reply);};
- const interruptConfirmation=()=>{if(['offerRegistration','consent','confirmOrder'].includes(state.stage))state.confirmationInterrupted=true;};
  const requestOrderConfirmation=(reply,needsExplicit=false)=>{
   delete state.confirmationInterrupted;
   state.orderConfirmationTurn=state.conversationTurn;
@@ -205,7 +220,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
     const city=explicitCity(text,profile.branches);
     const branch=profile.branches.find(b=>b.id===city);
     const acknowledgement='Recibí la imagen. No puedo verificar qué menú aparece en ella.';
-    if(!branch)return save(`${acknowledgement} Si me dices tu ciudad, te comparto el menú vigente.`);
+    if(!branch)return save(`${acknowledgement} Si me dices tu ciudad, te comparto el menú vigente.`,undefined,'¿En qué ciudad quieres consultar el menú?');
     let menu;
     try{menu=menuFor(await connector.catalog(),city);}catch{
      return handoff('catalog_unavailable',`${acknowledgement} Dejé tu consulta para que el equipo verifique el menú.`);
@@ -213,10 +228,10 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
     if(menu?.status!=='abierto')return save(`${acknowledgement} Por ahora no hay un menú abierto para pedidos en ${branch.name}.`);
     return save(`${acknowledgement} El menú vigente de ${branch.name} es ${menu.name}, ${money(menu.priceMxn)} por paquete.`);
    }
-   return save('Recibí la imagen. Si quieres agregar una indicación de entrega, escríbela aquí.');
+   return save('Recibí la imagen. Si quieres agregar una indicación de entrega, escríbela aquí.',undefined,'¿Qué detalle de la entrada te gustaría que tenga en cuenta el equipo de entrega?');
   }
   if(proofCaption.test(t)&&!receiptHelp.test(t))return handoff('payment_proof','Recibí tu comprobante. Está en revisión.');
-  return save('Recibí tu archivo. Si es un comprobante de pago, vuelve a adjuntarlo y escribe «comprobante» en el mismo envío.');
+  return save('Recibí tu archivo. Si es un comprobante de pago, vuelve a adjuntarlo y escribe «comprobante» en el mismo envío.',undefined,'¿Qué necesitas que revisemos en el archivo?');
  }
  if(!text)return save('No pude leer ese mensaje. ¿Puedes escribir lo que necesitas?');
  // An operator may explicitly resume an uncommitted selection after review.
@@ -237,10 +252,10 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   delete state.offeredMenu;delete state.offeredPurchase;
   delete state.catalogFocus;delete state.archiveOffer;
   delete state.lastQuotedPackageCount;
-  if(goodbye)return save('¡Gracias por escribirnos! Que tengas un excelente día 💚');
+  if(goodbye)return save('¡Gracias por escribirnos! Que tengas un excelente día 💚',undefined,'¿Te queda alguna duda antes de despedirnos?');
   if(thanks)return save('¡Con mucho gusto! 😊');
-  if(state.cityId||state.conversationTurn>1)return save('¡Hola de nuevo! ¿En qué te puedo ayudar?');
-  const hello=job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?'¡Hola! 👋 Soy Sofía de Sankalpa.':`¡Hola! Soy el asistente de ${profile.businessName}.`;
+  if(state.cityId||state.conversationTurn>1)return save(isSofia?'¡Qué gusto leerte de nuevo! ¿En qué te puedo ayudar hoy?':'¡Hola de nuevo! ¿En qué te puedo ayudar?');
+  const hello=isSofia?'¡Hola! 👋 Soy Sofía de Sankalpa. Qué gusto saludarte.':`¡Hola! Soy el asistente de ${profile.businessName}.`;
   return save(`${hello} ¿En qué te puedo ayudar?`);
  }
  if(/^(?:hola[!,\s]*)?(?:empezamos|empecemos|comencemos|comenzamos|empezar|reiniciar|iniciar)\s+(?:de nuevo|desde cero|la conversacion de nuevo)[.!\s]*$/.test(t)){
@@ -251,14 +266,14 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   return save('Claro, empezamos de nuevo. ¿En qué ciudad necesitas la entrega?');
  }
  const early=fallbackPlan(text);
- const humanReply='Claro. Dejé tu conversación para que alguien del equipo pueda ayudarte.';
+ const humanReply=`${isSofia?'Claro, con gusto.':'Claro.'} Dejé tu conversación para que alguien del equipo pueda ayudarte.`;
  if(early.topic==='humano'||humanRequest.test(salutation)||informalHumanRequest.test(salutation))return handoff('customer_request',humanReply);
  const mentionsAllergen=otherAllergen.test(t)||glutenConcern.test(t);
  if(allergyDisclosure.test(t)||mentionsAllergen&&(adverseReaction.test(t)||/\bno (?:pued[eo]|pueden) comer\b/.test(t))){
   state.suppressProactiveSales=true;
   interruptConfirmation();
-  if(glutenConcern.test(t)&&profile.faq.gluten&&!otherAllergen.test(t))return save(profile.faq.gluten);
-  return handoff('allergy_question','No puedo confirmar si ese ingrediente se usa o si hubo contacto con él. Dejé tu consulta para que la revise el equipo de cocina.');
+  if(glutenConcern.test(t)&&profile.faq.gluten&&!otherAllergen.test(t))return save(profile.faq.gluten,undefined,'¿Qué otra duda sobre los ingredientes te gustaría aclarar?');
+  return handoff('allergy_question',`${isSofia?'Gracias por contármelo. ':''}No puedo confirmar si ese ingrediente se usa o si hubo contacto con él. Dejé tu consulta para que la revise el equipo de cocina.`);
  }
  if(state.suppressProactiveSales&&glutenConcern.test(t)&&!otherAllergen.test(t)&&
     /^(?:muchas |mil )?gracias\b/.test(salutation)&&!/[?¿]/.test(text))return save('¡Con mucho gusto! 💚');
@@ -300,7 +315,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  }
  if(receiptHelp.test(t)){
   interruptConfirmation();
-  return save(receiptInstructions);
+  return save(receiptInstructions,undefined,'¿Qué te gustaría aclarar antes de enviarlo?');
  }
  const paymentFollowUp=state.paymentInquiryTurn&&state.conversationTurn-state.paymentInquiryTurn<=2
   &&(noFolio.test(t)||/\b(?:folio|referencia)\b|^[a-z0-9-]{4,30}$/i.test(salutation));
@@ -317,7 +332,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   return profile.faq.adicionales?save(profile.faq.adicionales):handoff('product_question','No tengo confirmado si la guarnición se puede pedir por separado. Dejé la pregunta para que el equipo la revise.');
  if(/^(?:eres (?:un[ao]? )?(?:bot|ia|inteligencia artificial|persona|humana|robot)|(?:quien|que) eres)$/.test(salutation)){
   if(['offerRegistration','consent','confirmOrder'].includes(state.stage))state.confirmationInterrupted=true;
-  return save(job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?
+  return save(isSofia?
    'Soy Sofía, la asistente virtual de Sankalpa. Con gusto te ayudo con tus dudas y pedidos.':
    `Soy el asistente virtual de ${profile.businessName}.`);
  }
@@ -397,7 +412,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   if(availability!=='open')return save(`Por ahora no hay pedidos abiertos en ${branch.name}.${nextOpening?` El próximo menú abre el ${nextOpening}.`:''}`);
   const guide='Para pedir, dime cuántos paquetes quieres. Después revisamos la entrega y el total para que confirmes.';
   const message=wantsMenu?`${shareMenu()}\n\n${guide}`:guide;
-  return save(wantsMenu&&branch.menuImage?.menuId===menu.id?menuImageReply(branch.menuImage.url,message):message);
+  return save(wantsMenu&&branch.menuImage?.menuId===menu.id?menuImageReply(branch.menuImage.url,message):message,undefined,'¿Cuántos paquetes te gustaría consultar?');
  }
  const coverageFollowUp=state.coverageTurn&&state.coverageTurn.cityId===state.cityId&&state.conversationTurn-state.coverageTurn.turn<=2;
  const followUpZone=coverageFollowUp&&/^(?:y )?(?:a|en|hasta)\s+(?!(?:cuanto|que)\b)\S/.test(salutation);
@@ -465,7 +480,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    const message=shareMenu();
    return save(branch.menuImage?.menuId===menu.id?menuImageReply(branch.menuImage.url,message):message);
   }
-  return save(priceReply());
+  return save(priceReply(),undefined,'¿Qué más te gustaría saber sobre ese precio?');
  }
  if(state.cityId&&request.servings&&!request.availability&&!packCount&&!/[¿?]/.test(text)&&!state.order&&!Object.keys(state.operations||{}).length){
   delete state.quantity;delete state.quote;delete state.pendingQuantity;delete state.offeredPurchase;
@@ -655,7 +670,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  let plan=state.stage==='confirmOrder'&&confirmsOrder(text)?{...early,topic:'confirmar'}:null,decision=job.decision;
  if(!plan&&decision?.salesPlan)plan=await openCredentials(decision.salesPlan,env.ORBITA_CREDENTIAL_KEY,'orbita-sales-plan-v1',job.id);
  if(!plan){
-  const input={facts,persona:job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?'sofia-sankalpa':null,stage:state.stage,cityId:state.cityId||null,
+  const input={facts,persona:isSofia?'sofia-sankalpa':null,stage:state.stage,cityId:state.cityId||null,
    catalogInFocus:focused,selection:{quantity:state.stage==='paused'?null:state.quantity||null},history:state.history,message:text};
   let request=salesRequest(input);
   let estimate=new TextEncoder().encode(JSON.stringify(request)).length+2048;
@@ -822,7 +837,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  }
  if(!state.cityId&&answer&&['funcionamiento','pago'].includes(plan.topic))return save(answer);
  if(!state.cityId){if(faqTopics.has(plan.topic))state.pendingTopic=plan.topic;
-  const greeting=!answer&&/^(hola|buenos dias|buenas tardes|buenas noches)/.test(t)?(job.tenantId==='53eefea1-ce35-4449-8d93-3ba510577b15'?'¡Hola! 👋 Soy Sofía, asistente virtual de Sankalpa. Con gusto te ayudo.':`¡Hola! Soy el asistente de ${profile.businessName}; te ayudo con tus dudas y tu pedido.`):'';
+  const greeting=!answer&&/^(hola|buenos dias|buenas tardes|buenas noches)/.test(t)?(isSofia?'¡Hola! 👋 Soy Sofía, asistente virtual de Sankalpa. Con gusto te ayudo.':`¡Hola! Soy el asistente de ${profile.businessName}; te ayudo con tus dudas y tu pedido.`):'';
   return save([answer||greeting,askCity()].filter(Boolean).join('\n\n'));}
  // Natural city changes never reuse another city's menu, address or quote.
  if(!menu&&['comprar','cantidad','confirmar'].includes(plan.topic))return save(catalogUnavailable?'En este momento no pude consultar el menú. Conservé lo que llevamos; podemos intentarlo de nuevo en un momento.':`Todavía no tengo un menú disponible para ${branch.name}. Conservé tu ciudad para cuando esté publicado.`);

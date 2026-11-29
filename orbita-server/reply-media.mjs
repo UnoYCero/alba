@@ -14,3 +14,16 @@ export function outboundReply(reply){
  return {type:'text',text:{preview_url:false,body:reply.slice(0,4000)}};
 }
 export function replyText(reply){return outboundReply(reply).image?.caption||reply;}
+
+export function withClosingQuestion(reply,followUp){
+ const {image}=outboundReply(reply);
+ const body=(image?.caption??reply).trimEnd();
+ const lastQuestion=[...body.matchAll(/¿[^¿?\r\n]+\?/g)].at(-1);
+ const endsWithQuestion=body.endsWith('?')&&!/https?:\/\/\S+\?$/.test(body);
+ if(endsWithQuestion&&body.length<=4000)return {reply,added:false};
+ const question=lastQuestion?.[0]??followUp;
+ const context=lastQuestion?[body.slice(0,lastQuestion.index).trimEnd(),body.slice(lastQuestion.index+question.length).trim()].filter(Boolean).join(' '):body;
+ const separator=lastQuestion?' ':'\n\n';
+ const text=[context.slice(0,4000-question.length-separator.length).trimEnd(),question].filter(Boolean).join(separator);
+ return {reply:image?menuImageReply(image.link,text):text,added:!lastQuestion};
+}
