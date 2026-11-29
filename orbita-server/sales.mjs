@@ -394,7 +394,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   const availabilityNote=availability==='closed'?` Por ahora no hay menú abierto en ${branch.name}.`:'';
   return save(`Claro, te ayudo a elegir 😊${availabilityNote} ¿Buscas comidas para toda la semana o para unos días?`);
  }
- const menuText=()=>`${menu.status!=='abierto'?'Menú anterior de referencia para esta prueba':'Menú disponible'} de ${branch.name}: ${menu.name}, ${money(menu.priceMxn)} por paquete.${facts.menu.dishes.length?' Incluye '+facts.menu.dishes.join(', ')+'.':''}${menu.status!=='abierto'?' Aún no puedo aceptar pedidos reales con este menú.':''}`;
+ const menuText=()=>`${isSofia&&menu.status==='abierto'?'🥗 ':''}${menu.status!=='abierto'?'Menú anterior de referencia para esta prueba':'Menú disponible'} de ${branch.name}: ${menu.name}, ${money(menu.priceMxn)} por paquete.${facts.menu.dishes.length?' Incluye '+facts.menu.dishes.join(', ')+'.':''}${menu.status!=='abierto'?' Aún no puedo aceptar pedidos reales con este menú.':''}`;
  const shareMenu=()=>{markCatalogFocus();state.lastSharedMenu=menu.id;return menuText();};
  const pendingOrderHelp=state.pendingOrderHelp;
  const orderHelpContext=cityJustSelected&&pendingOrderHelp&&state.conversationTurn===pendingOrderHelp.turn+1
@@ -796,7 +796,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   markCatalogFocus();
   if(['offerRegistration','consent','confirmOrder'].includes(state.stage))state.confirmationInterrupted=true;
   const draft=safeGenerated(plan.reply);
-  const conversationalContext=draft&&!/[?¿]/.test(draft)&&
+  const conversationalContext=draft&&!/[?¿]/.test(draft)&&!(isSofia&&/\p{Extended_Pictographic}/u.test(draft))&&
    !/\b(?:menu|pedido|pedir|abiert[oa]s?|cerrad[oa]s?|disponible|vigente|precio|costo|paquetes?|sopas?|platillos?|hoy|manana|semana|entrega)\b/.test(normalize(draft))?draft:null;
   const interest=request.servings
    ?`Entiendo, ${/personas?$/.test(request.servings)?'sería para':'buscas'} ${request.servings}.`:'';
@@ -914,7 +914,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   else{
    state.menuId=menu.id;state.stage='offerRegistration';
    const selected=packageLabel(state.quantity);
-   next=`Perfecto, ${selected}${profile.mode==='test'?' para la prueba':''}. ¿Te parece si tomamos los datos para el pedido?`;
+   next=`Perfecto, ${selected}${profile.mode==='test'?' para la prueba':''}.${isSofia?' 😊':''} ¿Te parece si tomamos los datos para el pedido?`;
   }
  }
  if(!next&&state.stage==='offerRegistration'){
@@ -989,7 +989,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    if(!order.id||order.status!=='pending_payment'||order.totalMxn!==state.quote.totalMxn)
     return handoff('operation_uncertain','No pude verificar el resultado del pedido. Dejé tu caso para que el equipo lo revise antes de crear otro.');
    state.order=order;state.stage='payment';
-   return save(`Ticket ${order.reference||order.id}\n${packageLabel(state.quantity)} de ${menu.name}.\nTotal: ${money(order.totalMxn)}.\nEstado: pendiente de pago.\n\n${paymentInstructions(profile)}`);
+   return save(`Ticket ${order.reference||order.id}\n${isSofia?'🧾 ':''}${packageLabel(state.quantity)} de ${menu.name}.\nTotal: ${money(order.totalMxn)}.\nEstado: pendiente de pago.\n\n${paymentInstructions(profile)}`);
   }
  }
  if(!next&&state.stage==='payment'){
