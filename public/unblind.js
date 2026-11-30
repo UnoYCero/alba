@@ -1,122 +1,210 @@
-// UNBLIND: la demo de audio 3D y la calle contada de cinco maneras.
+// UNBLIND: el recorrido a oscuras, la calle real, el amanecer, los lentes por dentro y la historia.
 
 const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
 // La misma página sirve en español y en inglés (public/en/): el idioma sale de <html lang>.
 const EN = document.documentElement.lang === "en";
 const t = (es, en) => (EN ? en : es);
+const limitar = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const tramo = (p, a, b) => limitar((p - a) / (b - a));
+const soporta3D = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
+// Pantallas muy bajas (un teléfono acostado): las escenas fijas no caben y se leen de corrido
+const muyBaja = () => innerHeight < 520;
 
-// El audio 3D en vivo (motor de Asion): se pide cuando su sección se acerca, para que al tocar
-// el botón el sonido arranque dentro del toque, como lo exige el navegador
+// El audio 3D (motor de Asion): se pide cuando su sección se acerca, para que al tocar el botón
+// el sonido arranque dentro del toque, como lo exige el navegador
 let audio3D = null;
 const pedirAudio3D = () => (audio3D ||= import("./unblind-audio.js").then((m) => (m.soportado() ? m : null)).catch(() => null));
 const alAcercarse = (el, fn) => new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { obs.disconnect(); fn(); } }, { rootMargin: "100% 0px" }).observe(el);
+// Avance de una sección fija: 0 cuando su borde de arriba toca el de la pantalla, 1 cuando se suelta
+const avanceDe = (seccion) => { const r = seccion.getBoundingClientRect(); return limitar(-r.top / Math.max(1, r.height - innerHeight)); };
+const inicioDe = (seccion) => seccion.getBoundingClientRect().top + scrollY;
 
-// ── Escucha dónde están las cosas: el cuarto suena en vivo y se gira la cabeza arrastrando la
-// imagen (o con las flechas). Si el navegador no puede, queda la grabación de siempre. ──
-(function demoAudio() {
-  const figura = document.querySelector("[data-cuarto]");
-  const boton = document.getElementById("botonAudio");
-  if (!figura || !boton) return;
-  const texto = boton.querySelector("span");
-  const vista = figura.querySelector(".ub-demo-vista");
-  const pista = figura.querySelector(".ub-demo-pista");
-  const fuentes = Object.fromEntries([...figura.querySelectorAll("[data-fuente]")].map((f) => [f.dataset.fuente, f]));
-  const GIRO = 70; // grados, a cada lado
-  let escena = null, giro = 0, apagar = 0;
-  const girar = (grados) => {
-    giro = Math.max(-GIRO, Math.min(GIRO, grados));
-    figura.style.setProperty("--giro", (giro / GIRO).toFixed(3));
-    escena?.girar(giro);
-  };
-  const destello = (nombre) => {
-    const f = fuentes[nombre];
-    if (!f) return;
-    f.classList.remove("suena");
-    void f.offsetWidth; // para que la onda vuelva a empezar
-    f.classList.add("suena");
-  };
-  const callar = () => escena?.detener();
-  const alDetener = () => {
-    escena = null;
-    clearTimeout(apagar);
-    figura.classList.remove("en-vivo");
-    boton.setAttribute("aria-pressed", "false");
-    texto.textContent = t("Escuchar la demo", "Play the demo");
-    pista.hidden = true;
-    vista.removeAttribute("tabindex");
-    girar(0);
-  };
-  const empezar = (m) => {
-    escena = m.cuarto({ alSonar: destello, alDetener });
-    figura.classList.add("en-vivo");
-    boton.setAttribute("aria-pressed", "true");
-    texto.textContent = t("Detener la demo", "Stop the demo");
-    pista.hidden = false;
-    vista.tabIndex = 0;
-    apagar = setTimeout(callar, 90000);
-  };
+const nav = document.querySelector("[data-nav]");
 
-  alAcercarse(figura, () => pedirAudio3D().then((m) => {
-    if (!m) return grabacion();
-    boton.addEventListener("click", () => (escena ? callar() : empezar(m)));
-    // Arrastrar para girar, como una foto panorámica: llevar la imagen a la derecha es mirar a la izquierda
-    let x0 = null, giro0 = 0;
-    vista.addEventListener("dragstart", (e) => e.preventDefault());
-    vista.addEventListener("pointerdown", (e) => { if (!escena) return; x0 = e.clientX; giro0 = giro; vista.setPointerCapture(e.pointerId); vista.classList.add("arrastrando"); });
-    vista.addEventListener("pointermove", (e) => { if (x0 !== null) girar(giro0 - ((e.clientX - x0) / vista.clientWidth) * GIRO * 1.6); });
-    const soltar = () => { x0 = null; vista.classList.remove("arrastrando"); };
-    vista.addEventListener("pointerup", soltar);
-    vista.addEventListener("pointercancel", soltar);
-    vista.addEventListener("keydown", (e) => {
-      const paso = { ArrowLeft: -15, ArrowRight: 15 }[e.key];
-      if (paso && escena) { e.preventDefault(); girar(giro + paso); }
-    });
-    // Se calla sola si la sección sale de la pantalla o la pestaña se esconde
-    new IntersectionObserver(([e]) => { if (!e.isIntersecting) callar(); }).observe(figura);
-    document.addEventListener("visibilitychange", () => { if (document.hidden) callar(); });
+// ── El recorrido a oscuras ──
+// Los mismos cortes que unblind-recorrido.js (ACTOS): el texto se muestra aunque el 3D no cargue
+const ACTOS = [0, 0.06, 0.24, 0.43, 0.6, 0.77];
+const actoEn = (p) => ACTOS.reduce((n, de, i) => (p >= de ? i : n), 0);
+const recorrido = (function recorrido() {
+  const seccion = document.querySelector("[data-recorrido]");
+  if (!seccion) return null;
+  const pin = seccion.querySelector(".ub-r-pin");
+  const lienzo = seccion.querySelector(".ub-r-lienzo");
+  const actos = [...seccion.querySelectorAll("[data-acto]")];
+  const lectura = seccion.querySelector("[data-lectura]");
+  const marcas = seccion.querySelector(".ub-r-marcas");
+  const boton = seccion.querySelector("[data-sonido]");
+  const foto = seccion.querySelector(".ub-real-foto");
+  const dichos = actos.map((a) => a.querySelector(".ub-dicho"));
+
+  // Cada palabra de lo que dice UNBLIND aparece a su tiempo, como si la fuera diciendo
+  dichos.forEach((d) => {
+    if (!d) return;
+    const palabras = d.textContent.trim().split(/\s+/);
+    d.setAttribute("aria-label", d.textContent.trim());
+    d.innerHTML = palabras.map((w, i) => `<span aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ");
+  });
+
+  // Sin 3D o en una pantalla muy baja: los actos se leen uno debajo de otro, con la foto al final
+  if (!soporta3D || muyBaja()) { seccion.classList.add("corrida"); return null; }
+  seccion.classList.add("fija");
+
+  let p = 0, acto = -1, mundo = null, voz = null;
+  const marcarActo = (n) => {
+    if (n === acto) return;
+    acto = n;
+    actos.forEach((a) => a.classList.toggle("activo", Number(a.dataset.acto) === n));
+    if (voz) voz.acto(n, decir(n), mundo?.estado());
+  };
+  // El amanecer: la noche se levanta cuando ya se ve la foto; luego aparece su texto
+  const aplicar = () => {
+    p = avanceDe(seccion);
+    marcarActo(actoEn(p));
+    const noche = 1 - tramo(p, 0.855, 0.92);
+    seccion.style.setProperty("--noche", noche.toFixed(3));
+    seccion.style.setProperty("--puntos", tramo(p, 0.785, 0.83).toFixed(3));
+    seccion.style.setProperty("--foto", tramo(p, 0.815, 0.86).toFixed(3));
+    seccion.classList.toggle("amanecio", p > 0.915);
+    mundo?.avanzar(p);
+  };
+  addEventListener("scroll", aplicar, { passive: true });
+  addEventListener("resize", aplicar);
+  aplicar();
+
+  // La foto real en puntos: una retícula de puntos cuyo tamaño sigue la luz de la foto
+  const img = foto.querySelector("img");
+  const puntos = document.createElement("canvas");
+  puntos.className = "ub-real-puntos";
+  puntos.setAttribute("aria-hidden", "true");
+  foto.append(puntos);
+  const dibujarPuntos = () => {
+    const r = foto.getBoundingClientRect();
+    if (!img.naturalWidth || r.width < 10) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    puntos.width = Math.round(r.width * dpr); puntos.height = Math.round(r.height * dpr);
+    const paso = Math.max(5, Math.round(r.width / 64)) * dpr;
+    const cols = Math.ceil(puntos.width / paso), filas = Math.ceil(puntos.height / paso);
+    const muestra = document.createElement("canvas");
+    muestra.width = cols; muestra.height = filas;
+    const m = muestra.getContext("2d", { willReadFrequently: true });
+    m.drawImage(img, 0, 0, cols, filas);
+    const d = m.getImageData(0, 0, cols, filas).data;
+    const c = puntos.getContext("2d");
+    c.clearRect(0, 0, puntos.width, puntos.height);
+    c.fillStyle = "#8fb2ff";
+    for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) {
+      const k = (j * cols + i) * 4, luz = (0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]) / 255;
+      const radio = paso * 0.5 * Math.sqrt(0.08 + 0.92 * luz);
+      c.beginPath(); c.arc((i + 0.5) * paso, (j + 0.5) * paso, radio, 0, Math.PI * 2); c.fill();
+    }
+  };
+  // La foto se pide cuando el recorrido ya va avanzado
+  new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { obs.disconnect(); img.loading = "eager"; } }, { rootMargin: "300% 0px" }).observe(foto);
+  img.addEventListener("load", dibujarPuntos);
+  if (img.complete) dibujarPuntos();
+  new ResizeObserver(dibujarPuntos).observe(foto);
+
+  // La escena en puntos: se pide de inmediato (es la portada); si no carga, quedan el texto y la foto
+  import("./unblind-recorrido.js")
+    .then((mod) => {
+      mundo = mod.montarRecorrido({ lienzo, marcas, lectura, EN, reducir, cortes: ACTOS });
+      mundo.avanzar(p);
+      seccion.classList.add("con-3d");
+    })
+    .catch((err) => { console.warn("No se pudo cargar el recorrido en 3D:", err); seccion.classList.add("sin-3d"); });
+
+  // Los enlaces a un acto llevan a su lugar en el recorrido (el texto está fijo, no se puede saltar a él)
+  const irA = (n, suave = true) => {
+    const largo = seccion.offsetHeight - innerHeight;
+    const meta = n === 0 ? 0 : (ACTOS[n] + (n === 5 ? 0.16 : 0.035)) * largo;
+    scrollTo({ top: inicioDe(seccion) + meta, behavior: suave && !reducir ? "smooth" : "auto" });
+  };
+  document.querySelectorAll('a[href^="#acto-"]').forEach((a) => a.addEventListener("click", (e) => {
+    const n = Number(a.getAttribute("href").slice(6));
+    if (!(n >= 1 && n <= 5)) return;
+    e.preventDefault();
+    irA(n);
+    history.replaceState(null, "", a.getAttribute("href"));
   }));
+  const desdeDireccion = /^#acto-(\d)$/.exec(location.hash);
+  if (desdeDireccion) addEventListener("load", () => irA(Number(desdeDireccion[1]), false), { once: true });
 
-  // La grabación de 15 segundos: un botón que reproduce y pausa, con su avance
-  function grabacion() {
-    const audio = document.getElementById("audioDemo");
-    const avance = document.getElementById("avanceAudio");
-    if (!audio) return;
-    const poner = (sonando) => {
-      boton.setAttribute("aria-pressed", String(sonando));
-      texto.textContent = sonando ? t("Pausar la demo", "Pause the demo") : (audio.currentTime > 0 && !audio.ended ? t("Seguir escuchando", "Keep listening") : t("Escuchar la demo", "Play the demo"));
-    };
+  // ── El sonido: la voz dice lo de cada acto y cada cosa suena desde donde está ──
+  const decir = (n) => (dichos[n]?.getAttribute("aria-label") || "").replace(/[«»“”]/g, "");
+  const texto = boton.querySelector("span");
+  let cuadro = 0;
+  const seguir = () => { cuadro = 0; if (!voz) return; voz.seguir(mundo?.estado()); cuadro = requestAnimationFrame(seguir); };
+  const apagar = () => {
+    voz?.detener(); voz = null;
+    cancelAnimationFrame(cuadro);
+    boton.setAttribute("aria-pressed", "false");
+    texto.textContent = t("Escúchalo con audífonos", "Listen with headphones");
+  };
+  pedirAudio3D().then((m) => {
+    if (!m) return;
+    boton.hidden = false;
     boton.addEventListener("click", () => {
-      if (audio.paused) audio.play().catch(() => { texto.textContent = t("No se pudo reproducir", "Could not play"); });
-      else audio.pause();
+      if (voz) return apagar();
+      voz = m.recorrido({ idioma: EN ? "en-US" : "es-MX" });
+      voz.acto(acto, decir(acto), mundo?.estado());
+      boton.setAttribute("aria-pressed", "true");
+      texto.textContent = t("Apagar el sonido", "Turn the sound off");
+      seguir();
     });
-    audio.addEventListener("play", () => poner(true));
-    audio.addEventListener("pause", () => poner(false));
-    audio.addEventListener("ended", () => { audio.currentTime = 0; poner(false); });
-    audio.addEventListener("timeupdate", () => {
-      if (audio.duration) avance.style.transform = `scaleX(${audio.currentTime / audio.duration})`;
-    });
-  }
+    // Se calla al salir del recorrido o al esconder la pestaña
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting && voz) apagar(); }).observe(pin);
+    document.addEventListener("visibilitychange", () => { if (document.hidden && voz) apagar(); });
+  });
+
+  return { seccion, avance: () => p };
 })();
 
-// ── Lo que hace: cada función enciende su capa sobre la misma foto ──
-(function escenas() {
-  const botones = [...document.querySelectorAll("[data-funcion]")];
-  const capas = [...document.querySelectorAll(".ub-escena [data-capa]")];
-  const escena = document.querySelector(".ub-escena");
-  if (!botones.length || !capas.length) return;
-  let actual = 0, tocado = false, visible = false;
-  const mostrar = (i) => {
-    actual = i;
-    botones.forEach((b, j) => b.setAttribute("aria-current", j === i ? "true" : "false"));
-    capas.forEach((c, j) => c.classList.toggle("activa", j === i));
+// ── El cielo de la página: un solo fondo pintado de arriba abajo, sin cortes entre secciones.
+// De día desde los lentes por dentro hasta «Sigue con…»; de noche en el contacto y el pie. Durante
+// el recorrido manda su propia noche, que se levanta al ver la foto real. ──
+(function cielo() {
+  const fondo = document.querySelector(".cielo-alba");
+  const sigue = document.querySelector(".sigue");
+  const contacto = document.getElementById("contacto");
+  if (!fondo || !sigue || !contacto) return;
+  fondo.classList.add("cielo-pagina");
+  document.body.classList.add("pagina-continua");
+  const DIA = [244, 246, 250], NOCHE = [3, 8, 26];
+  const pintar = () => {
+    // El degradado ocupa el aire entre el último enlace de «Sigue con…» y el título del contacto
+    const a = sigue.getBoundingClientRect().bottom + scrollY - 70;
+    const b = contacto.getBoundingClientRect().top + scrollY + 100;
+    // El paso del día a la noche sigue una curva suave (sin escalón visible)
+    const pasos = Array.from({ length: 11 }, (_, i) => {
+      const k = i / 10, s = (1 - Math.cos(Math.PI * k)) / 2;
+      const c = DIA.map((v, j) => Math.round(v + (NOCHE[j] - v) * s));
+      return `rgb(${c.join(",")}) ${(a + (b - a) * k).toFixed(0)}px`;
+    });
+    fondo.style.background = `linear-gradient(180deg, rgb(${DIA}) 0px, ${pasos.join(", ")}, rgb(${NOCHE}) 100%)`;
   };
-  botones.forEach((b, j) => b.addEventListener("click", () => { tocado = true; mostrar(j); }));
-  mostrar(0);
-  if (reducir) return;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 }).observe(escena);
-  setInterval(() => {
-    if (visible && !tocado && !document.hidden) mostrar((actual + 1) % botones.length);
-  }, 4200);
+  pintar();
+  new ResizeObserver(pintar).observe(document.body);
+})();
+
+// ── El menú: claro sobre el día, oscuro sobre la noche ──
+(function menuSegunCielo() {
+  if (!nav) return;
+  const temas = [...document.querySelectorAll("main > section")];
+  const revisar = () => {
+    const y = 40;
+    const bajo = temas.find((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    let claro = !!bajo?.classList.contains("tema-dia");
+    const sec = document.querySelector("[data-recorrido]");
+    if (bajo && bajo === sec) {
+      // En el recorrido manda su noche; de corrido, sólo la foto real está de día
+      const real = sec.querySelector(".ub-real").getBoundingClientRect();
+      claro = sec.classList.contains("fija") ? (recorrido?.avance() ?? 0) > 0.89 : real.top + 0.3 * innerHeight <= y;
+    }
+    nav.classList.toggle("claro", claro);
+  };
+  addEventListener("scroll", revisar, { passive: true });
+  addEventListener("resize", revisar);
+  revisar();
 })();
 
 // ── Por dentro: los lentes en 3D guiados por el avance de la sección ──
@@ -134,10 +222,9 @@ const alAcercarse = (el, fn) => new IntersectionObserver(([e], obs) => { if (e.i
   const guia = seccion.querySelector(".ub-guia");
   const lineas = [...guia.querySelectorAll("line")], puntos = [...guia.querySelectorAll("circle")];
   const rotulo = seccion.querySelector(".ub-rotulo");
-  const ve = seccion.querySelector(".ub-ve"), dicho = seccion.querySelector(".ub-dicho");
+  const ve = seccion.querySelector(".ub-ve"), dicho = seccion.querySelector(".ub-dicho-3d");
   const abrirExplorar = seccion.querySelector("[data-explorar-abrir]");
   const capa = document.querySelector("[data-explorar]");
-  const soporta3D = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
   if (reducir || !soporta3D) { seccion.classList.add("corrida"); return; }
 
   // Lo que dice cada pieza (nombre, qué hace, medida), tomado del texto de la lista
@@ -262,11 +349,11 @@ const alAcercarse = (el, fn) => new IntersectionObserver(([e], obs) => { if (e.i
   const paso = boton.closest("[data-paso]");
   const texto = boton.querySelector("span");
   const cajas = [...seccion.querySelectorAll(".ub-ve .caja")];
-  // La foto abarca unos 70 grados: el centro de cada recuadro da el ángulo; el perro, más bajo y más cerca
+  // La foto abarca unos 60 grados: el centro de cada recuadro da el ángulo; el perro, más bajo y más cerca
   const cosas = cajas.map((c) => {
     const v = (n) => parseFloat(c.style.getPropertyValue(n));
     const perro = c.dataset.cosa === "perro";
-    return { tipo: c.dataset.cosa, angulo: (v("--x") + v("--w") / 2 - 0.5) * 70, distancia: perro ? 2.5 : 3.5, alto: perro ? -1 : 0 };
+    return { tipo: c.dataset.cosa, angulo: (v("--x") + v("--w") / 2 - 0.5) * 60, distancia: perro ? 2.5 : 3.5, alto: perro ? -1 : 0 };
   });
   let calle = null;
   const alDetener = () => {
@@ -288,4 +375,39 @@ const alAcercarse = (el, fn) => new IntersectionObserver(([e], obs) => { if (e.i
     addEventListener("scroll", () => { if (calle && !seccion.classList.contains("corrida") && !paso.classList.contains("activa")) calle.detener(); }, { passive: true });
     document.addEventListener("visibilitychange", () => { if (document.hidden) calle?.detener(); });
   }));
+})();
+
+// ── Cómo llegamos aquí: la fila de años corre de lado mientras bajas ──
+(function historia() {
+  const seccion = document.querySelector("[data-historia]");
+  const fila = seccion?.querySelector("[data-fila]");
+  if (!fila) return;
+  if (reducir || muyBaja()) { seccion.classList.add("corrida"); return; }
+  seccion.classList.add("fija");
+  let sobra = 0;
+  const medir = () => {
+    seccion.classList.toggle("corrida", muyBaja());
+    if (muyBaja()) { seccion.style.height = ""; fila.style.transform = ""; return; }
+    // Lo que la fila sobresale de la pantalla es lo que hay que recorrer (más un respiro al final)
+    sobra = Math.max(0, fila.scrollWidth - fila.clientWidth);
+    seccion.style.height = `${innerHeight + sobra * 1.1 + innerHeight * 0.25}px`;
+    mover();
+  };
+  const mover = () => {
+    if (seccion.classList.contains("corrida")) return;
+    const r = seccion.getBoundingClientRect();
+    const k = limitar(-r.top / Math.max(1, r.height - innerHeight) / 0.9);
+    fila.style.transform = `translate3d(${(-k * sobra).toFixed(1)}px, 0, 0)`;
+  };
+  addEventListener("scroll", mover, { passive: true });
+  addEventListener("resize", medir);
+  new ResizeObserver(medir).observe(fila);
+  // Si alguien llega con el tabulador a un enlace de la fila, la página baja hasta mostrarlo
+  fila.addEventListener("focusin", (e) => {
+    const li = e.target.closest("li");
+    if (!li || !sobra) return;
+    const k = limitar((li.offsetLeft - fila.clientWidth * 0.3) / sobra);
+    scrollTo({ top: inicioDe(seccion) + k * 0.9 * (seccion.offsetHeight - innerHeight), behavior: "auto" });
+  });
+  medir();
 })();

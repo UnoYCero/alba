@@ -129,6 +129,92 @@ export function cuarto({ alSonar = () => {}, alDetener } = {}) {
   return { girar: (grados) => m.updateListener(grados), detener: e.detener };
 }
 
+// ── El recorrido: quien escucha camina con la cámara de la escena en puntos. UNBLIND dice en voz
+// alta lo de cada acto (la voz del teléfono o la compu, mientras no hay voces grabadas) y cada
+// cosa suena desde donde está: los pasos de la gente al fondo, el poste que el LiDAR avisa cada vez
+// más seguido mientras te acercas, la puerta del café que te llama, el grupo que llega. ──
+const hayVoz = () => typeof speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined";
+function hablar(texto, idioma) {
+  if (!hayVoz()) return;
+  speechSynthesis.cancel();
+  if (!texto) return;
+  const dicho = new SpeechSynthesisUtterance(texto);
+  const voces = speechSynthesis.getVoices();
+  const base = idioma.slice(0, 2);
+  dicho.voice = voces.find((v) => v.lang === idioma) || voces.find((v) => v.lang?.startsWith(base)) || null;
+  dicho.lang = idioma;
+  dicho.rate = 1.02;
+  speechSynthesis.speak(dicho);
+}
+
+export function recorrido({ idioma = "es-MX" } = {}) {
+  const m = abrirMotor();
+  m.setEnvironment("studio");
+  let e = null, acto = -1, ultimoTic = 0, vivo = true;
+  const ids = {};
+  const yo = { x: 0, z: 0, giro: 0 };
+  const callarActo = () => { e?.detener(); e = null; };
+  const api = {
+    // Empieza el acto n: se calla lo anterior, se dice lo nuevo y se ponen sus sonidos
+    acto(n, texto, estado) {
+      if (!vivo) return;
+      acto = n;
+      callarActo();
+      hablar(texto, idioma);
+      if (estado) api.seguir(estado);
+      const sc = escena(`recorrido-${n}-`);
+      e = sc;
+      const s = estado;
+      if (!s) return;
+      if (n === 1) {
+        ids.pasos = sc.fuente("pasos", "pasos", { x: s.personas[1].x, y: 0, z: s.personas[1].z }, { volume: 7, loop: true });
+        sc.luego(1.2, () => sc.sonar(ids.pasos));
+      } else if (n === 2) {
+        ids.tic = sc.fuente("tic", "tic", { x: s.poste.x, y: 1.4, z: s.poste.z }, { volume: 3.2 });
+        ultimoTic = 0;
+      } else if (n === 3) {
+        ids.puerta = sc.fuente("puerta", "puerta", { x: s.puerta.x, y: 1.3, z: s.puerta.z }, { volume: 3.4 });
+        sc.luego(1.4, () => sc.sonar(ids.puerta));
+        sc.luego(1.4, () => sc.cada(2.2, () => sc.sonar(ids.puerta)));
+      } else if (n === 4) {
+        const [, omar] = s.personas;
+        ids.pasos = sc.fuente("pasos", "pasos", { x: omar.x, y: 0, z: omar.z }, { volume: 3, loop: true });
+        ids.omar = sc.fuente("omar", "persona", { x: omar.x, y: 1.6, z: omar.z }, { volume: 2.6 });
+        ids.perro = sc.fuente("perro", "perro", { x: s.perro.x, y: 0.7, z: s.perro.z }, { volume: 2.4 });
+        sc.sonar(ids.pasos);
+        sc.luego(3.4, () => sc.sonar(ids.omar));
+        sc.luego(4.3, () => sc.sonar(ids.perro));
+      }
+    },
+    // Cada cuadro: quien escucha se mueve con la cámara; lo que se mueve, también
+    seguir(s) {
+      if (!vivo || !s) return;
+      yo.x = s.x; yo.z = s.z; yo.giro = s.giro;
+      m.updateListenerPosition(s.x, 1.6, s.z);
+      m.updateListener(s.giro);
+      if (!e) return;
+      if (acto === 1 || acto === 4) {
+        const c = s.personas[1];
+        if (ids.pasos) e.mover(ids.pasos, { x: c.x, y: 0, z: c.z });
+        if (acto === 4) { e.mover(ids.omar, { x: c.x, y: 1.6, z: c.z }); e.mover(ids.perro, { x: s.perro.x, y: 0.7, z: s.perro.z }); }
+      }
+      if (acto === 2 && ids.tic) {
+        // Como un sensor de reversa: más cerca, más seguido
+        const d = Math.hypot(s.poste.x - s.x, s.poste.z - s.z);
+        const cada = Math.min(1.1, Math.max(0.13, 0.08 + 0.1 * (d - 1)));
+        const ahora = performance.now() / 1000;
+        if (ahora - ultimoTic > cada) { ultimoTic = ahora; e.sonar(ids.tic); }
+      }
+    },
+    detener() {
+      vivo = false;
+      if (hayVoz()) speechSynthesis.cancel();
+      callarActo();
+    },
+  };
+  return api;
+}
+
 // ── La calle («Te lo dice»): el LiDAR avisa que algo se acerca de frente y luego cada cosa que
 // reconoció suena desde donde está. Dura unos segundos.
 // cosas: [{ tipo: "persona" | "perro", angulo, distancia, alto }]
