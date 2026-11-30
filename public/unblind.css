@@ -1,0 +1,187 @@
+/* UNBLIND: lo propio de su página. La base (menú, botones, temas, contacto y pie) viene de
+   landing.css, amanecer.css y subpagina.css; «Por dentro» vive en unblind-3d.css.
+   La trama: un recorrido a oscuras que termina en la foto real; ahí amanece y el resto de la
+   página es de día, hasta que vuelve la noche en el contacto. */
+
+/* ═══ El cielo: un solo fondo pintado de arriba abajo (unblind.js) ═══ */
+.pagina-continua { position: relative; }
+.pagina-continua .footer { background: transparent; }
+.pagina-unblind .contact-orbits { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+/* «Por dentro» ya no pinta su franja: el día es el de la página */
+.pagina-unblind .ub-despiece { background: none; }
+
+/* ═══ El recorrido ═══ */
+/* Sin JavaScript, sin 3D o en una pantalla muy baja, se lee de corrido: la noche con los actos
+   uno debajo de otro y, al final, la foto real ya de día */
+.ub-recorrido { position: relative; background: #02050e; }
+.ub-recorrido:not(.fija) .ub-real { max-width: none; padding: 40svh max(var(--gutter), calc((100vw - var(--wrap)) / 2)) var(--s9); background: linear-gradient(#02050e, #f4f6fa 34svh); }
+.ub-r-pin { position: relative; }
+.ub-r-noche, .ub-r-lienzo, .ub-r-velo, .ub-r-marcas, .ub-r-lectura, .ub-r-ilus, .ub-r-sonido { display: none; }
+.ub-acto { position: relative; padding: var(--s8) var(--gutter); max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; }
+.ub-portada { min-height: 92svh; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--nav-h) + var(--s7)); }
+.ub-acto h2 { font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -.03em; max-width: 13ch; }
+.ub-acto h2 em { color: var(--soft); }
+.ub-acto-texto p { margin: var(--s4) 0 0; max-width: 34ch; font-size: clamp(16px, 1.3vw, 19px); color: var(--dim); }
+.ub-acto-texto .ub-con { margin-top: var(--s4); font-size: 13.5px; color: var(--faint); }
+.ub-dicho { margin: var(--s6) 0 0; max-width: 30ch; font-size: clamp(21px, 2.1vw, 30px); line-height: 1.3; letter-spacing: -.012em; color: var(--paper); }
+.ub-dicho span { display: inline; }
+.ub-portada .sub-title { max-width: 11ch; }
+.ub-portada .sub-lead { max-width: 30ch; }
+.ub-portada .status { margin-top: var(--s5); }
+.ub-entrada { margin: var(--s7) 0 0; max-width: 34ch; font-size: clamp(16px, 1.3vw, 18px); color: var(--dim); }
+.ub-bajar { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s3); font-size: 16px; color: var(--soft); text-decoration: underline; text-decoration-color: rgba(143,178,255,.35); text-underline-offset: 6px; }
+.ub-bajar:hover { text-decoration-color: currentColor; }
+.ub-saltar { position: absolute; left: var(--s4); top: -80px; z-index: 210; padding: 10px 16px; border-radius: 8px; background: var(--paper); color: var(--marino); }
+.ub-saltar:focus { position: fixed; top: calc(var(--nav-h) + var(--s3)); }
+/* La foto real (de corrido: al final y ya de día) */
+.ub-real { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s8); align-items: center; padding-top: var(--s9); }
+.ub-real-foto { position: relative; margin: 0; justify-self: end; width: min(100%, 460px); aspect-ratio: 854 / 1280; border-radius: 18px; overflow: hidden; }
+.ub-real-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ub-real-puntos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+.ub-real .ub-acto-texto { order: -1; }
+.ub-real h2 { max-width: 11ch; }
+
+/* Mientras unblind.js decide si el recorrido va fijo o de corrido, sólo se ve la portada */
+html.js .ub-recorrido:not(.fija):not(.corrida) .ub-acto:not(.ub-portada) { visibility: hidden; }
+
+/* Con 3D: una pantalla fija; el avance al bajar recorre la calle */
+.ub-recorrido.fija { height: 820svh; background: none; }
+.fija .ub-r-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.fija :is(.ub-r-noche, .ub-r-lienzo, .ub-r-velo, .ub-r-marcas, .ub-r-ilus) { display: block; }
+.fija .ub-r-lectura { display: flex; }
+.ub-r-lectura:has(b:empty) { opacity: 0; }
+.fija .ub-r-sonido:not([hidden]) { display: inline-flex; }
+/* La noche del recorrido: se levanta (--noche de 1 a 0) cuando ya se ve la foto real */
+.ub-r-noche { position: absolute; inset: 0; background: radial-gradient(ellipse 90% 60% at 62% 58%, #06102a 0%, #02050e 70%); opacity: var(--noche, 1); }
+.ub-r-lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Un velo del lado del texto para que se lea sobre los puntos */
+.ub-r-velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(2,5,14,.88) 0%, rgba(2,5,14,.55) 30%, rgba(2,5,14,0) 52%); opacity: var(--noche, 1); pointer-events: none; }
+.ub-r-marcas { position: absolute; inset: 0; pointer-events: none; }
+.ub-r-marca { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity .35s; will-change: transform; }
+.ub-r-etiqueta { margin-top: -10px; padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(143,178,255,.4); background: rgba(2,5,14,.72); color: #f4f6fa; font-size: 13px; line-height: 1.3; white-space: nowrap; }
+.ub-r-onda { width: 54px; height: 54px; }
+.ub-r-onda::before, .ub-r-onda::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid #f4f6fa; animation: ub-r-onda 1.8s cubic-bezier(.2,.6,.3,1) infinite; }
+.ub-r-onda::after { animation-delay: .9s; }
+@keyframes ub-r-onda { 0% { transform: scale(.35); opacity: .95; } 100% { transform: scale(2.4); opacity: 0; } }
+.ub-r-rostro { border: 2px solid #f4f6fa; border-radius: 12px; box-shadow: 0 0 0 1px rgba(2,5,14,.4); }
+/* La lectura de arriba, como la del lente de un instrumento */
+.ub-r-lectura { position: absolute; left: 62%; top: calc(var(--nav-h) + var(--s4)); margin: 0; display: flex; gap: var(--s3); align-items: baseline; font-size: 13.5px; color: rgba(222,231,248,.62); white-space: nowrap; transform: translateX(-50%); transition: opacity .4s; opacity: var(--noche, 1); }
+.ub-r-lectura b { font-weight: 300; color: #8fb2ff; font-variant-numeric: tabular-nums; }
+.ub-r-lectura b:empty { display: none; }
+.ub-r-ilus { position: absolute; right: var(--gutter); bottom: var(--s5); padding: 2px 9px; border-radius: 999px; background: rgba(244,246,250,.1); color: rgba(244,246,250,.72); font-size: 11px; opacity: calc(var(--noche, 1) * .9); }
+.ub-r-sonido { position: absolute; right: var(--gutter); bottom: calc(var(--s5) + 34px); z-index: 3; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s5) 0 var(--s4); border: 1px solid rgba(222,231,248,.3); border-radius: 999px; background: rgba(2,5,14,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #f4f6fa; font: inherit; font-size: 15px; cursor: pointer; opacity: var(--noche, 1); transition: background .3s, transform .2s var(--ease); }
+.ub-r-sonido:hover { background: rgba(2,5,14,.8); }
+.ub-r-sonido:active { transform: scale(.98); }
+.ub-r-sonido[aria-pressed="true"] { background: #f4f6fa; color: #0b1f3b; border-color: #f4f6fa; }
+/* El ícono: unos audífonos */
+.ub-r-sonido i { position: relative; width: 18px; height: 16px; border: 2px solid currentColor; border-bottom: 0; border-radius: 10px 10px 0 0; }
+.ub-r-sonido i::before, .ub-r-sonido i::after { content: ""; position: absolute; bottom: -4px; width: 5px; height: 8px; border-radius: 2px; background: currentColor; }
+.ub-r-sonido i::before { left: -3px; } .ub-r-sonido i::after { right: -3px; }
+.ub-r-sonido[hidden] { display: none; }
+.ub-r-sonido:focus-visible, .ub-bajar:focus-visible { outline: 2px solid #8fb2ff; outline-offset: 3px; }
+
+/* Los actos, uno a la vez sobre la misma pantalla */
+.fija .ub-acto { position: absolute; inset: 0; z-index: 2; max-width: none; margin: 0; padding: calc(var(--nav-h) + var(--s7)) max(var(--gutter), calc((100vw - var(--wrap)) / 2)) var(--s8); display: flex; flex-direction: column; justify-content: center; opacity: 0; transform: translateY(14px); transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s .5s; visibility: hidden; pointer-events: none; }
+.fija .ub-acto.activo { opacity: 1; transform: none; visibility: visible; transition: opacity .6s var(--ease) .1s, transform .8s var(--ease) .1s; pointer-events: auto; }
+.fija .ub-acto-texto { max-width: min(38%, 440px); }
+/* Lo que dice UNBLIND va abajo, sobre la escena, como subtítulos */
+.fija .ub-dicho { position: absolute; left: 60%; bottom: calc(var(--s8) + 10px); width: min(40vw, 30ch); max-width: none; margin: 0; transform: translateX(-50%); font-size: clamp(20px, 1.85vw, 27px); text-align: center; text-wrap: balance; text-shadow: 0 2px 18px rgba(2,5,14,.9); }
+.fija .ub-dicho span { opacity: 0; transition: opacity .25s; }
+.fija .ub-acto.activo .ub-dicho span { opacity: 1; transition: opacity .45s calc(var(--i) * 85ms + .7s); }
+.fija .ub-portada { justify-content: center; }
+.fija .ub-portada > * { max-width: min(44%, 560px); }
+/* La foto real: a la derecha en computadora. Primero en puntos (--puntos), luego la foto (--foto);
+   su texto aparece cuando ya amaneció */
+.fija .ub-real { display: flex; gap: 0; align-items: flex-start; }
+.fija.amanecio .ub-r-sonido { visibility: hidden; }
+.fija .ub-real-foto { position: absolute; left: 62%; top: 50%; width: auto; height: min(74svh, 780px); max-width: 44vw; transform: translate(-50%, -46%); justify-self: auto; }
+.fija .ub-real-foto img { opacity: var(--foto, 0); }
+.fija .ub-real-puntos { opacity: calc(var(--puntos, 0) * (1 - var(--foto, 0))); }
+.fija .ub-real .ub-acto-texto { opacity: 0; transform: translateY(10px); transition: opacity .6s var(--ease), transform .8s var(--ease); }
+.fija.amanecio .ub-real .ub-acto-texto { opacity: 1; transform: none; }
+.fija .ub-real.activo { pointer-events: none; }
+.fija.amanecio .ub-real.activo { pointer-events: auto; }
+.ub-real h2 em { color: #2563eb; }
+.ub-real { --paper: #0b1f3b; --dim: rgba(11,31,59,.8); --faint: rgba(11,31,59,.62); color: #0b1f3b; }
+
+/* ═══ Cómo llegamos aquí: una fila que corre de lado al bajar ═══ */
+.ub-historia { position: relative; }
+.ub-h-pin { padding: var(--s9) 0; }
+.ub-h-cabeza h2 { max-width: 14ch; }
+.ub-h-cabeza .sub-intro { max-width: 48ch; }
+.ub-h-fila { --alto: min(40svh, 400px); list-style: none; margin: var(--s7) 0 0; padding: 0 max(var(--gutter), calc((100vw - var(--wrap)) / 2)); display: flex; gap: var(--s7); overflow: visible; }
+.ub-h-fila li { flex: none; width: max(calc(var(--alto) * var(--ar, .8)), 17rem); }
+.ub-h-fila figure { position: relative; margin: 0 0 var(--s4); height: var(--alto); border-radius: 14px; overflow: hidden; background: rgba(11,31,59,.06); }
+.ub-h-fila img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ub-h-hoy figure { background: #e8edf6; }
+.ub-h-hoy img { object-fit: contain; }
+.ub-h-fila .premio-año { display: block; }
+.ub-h-fila h3 { margin-top: var(--s2); font-size: 19px; line-height: 1.25; letter-spacing: -.01em; max-width: 24ch; }
+.ub-h-fila p { margin: var(--s2) 0 0; font-size: 15px; line-height: 1.5; color: var(--dim); max-width: 34ch; }
+.ub-h-fila .btn-text { margin-top: var(--s2); }
+.ub-historia.fija .ub-h-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; padding: calc(var(--nav-h) + var(--s4)) 0 var(--s6); box-sizing: border-box; }
+.ub-historia.fija .ub-h-fila { will-change: transform; margin-top: var(--s6); }
+.ub-historia.fija .ub-h-cabeza .sub-intro { margin-top: var(--s3); }
+@media (max-height: 860px) { .ub-historia.fija .ub-h-fila { --alto: min(34svh, 360px); } .ub-historia.fija .ub-h-cabeza h2 { font-size: clamp(34px, 3.6vw, 48px); } }
+.ub-historia.corrida .ub-h-fila { flex-wrap: wrap; row-gap: var(--s8); }
+
+/* ═══ Con quiénes lo usan ═══ */
+.ub-voces h2 { max-width: 14ch; }
+.ub-voces-lista { list-style: none; margin: var(--s8) 0 0; padding: 0; display: grid; gap: var(--s7); }
+.ub-voces-lista li { max-width: min(100%, 40rem); }
+.ub-voces-lista li:nth-child(2) { margin-left: auto; margin-right: 6%; }
+.ub-voces-lista li:nth-child(3) { margin-left: 18%; }
+.ub-voces-lista blockquote { margin: 0; font-size: clamp(28px, 3.4vw, 50px); line-height: 1.1; letter-spacing: -.03em; text-wrap: balance; }
+.ub-voces-lista p { margin: var(--s4) 0 0; font-size: 15px; color: var(--dim); }
+.ub-aliados { margin-top: var(--s9); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5) var(--s7); }
+.ub-aliados p { margin: 0; font-size: 15px; color: var(--dim); }
+.ub-aliados ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s5) var(--s7); }
+.ub-aliados img { display: block; height: 34px; width: auto; filter: brightness(0); opacity: .55; }
+
+/* Aire para el paso del día a la noche entre «Sigue con…» y el contacto */
+.pagina-unblind .sigue { padding-bottom: var(--s9); }
+.pagina-unblind .sigue + .contact { padding-top: var(--s10); }
+
+/* ═══ Hacia dónde vamos ═══ */
+.ub-concepto h2 { max-width: 16ch; }
+
+/* ═══ Celular ═══ */
+@media (max-width: 1080px) {
+  .fija .ub-acto-texto { max-width: min(46%, 420px); }
+  .fija .ub-portada > * { max-width: min(56%, 520px); }
+}
+@media (max-width: 760px) {
+  .ub-real { grid-template-columns: 1fr; gap: var(--s6); }
+  .ub-real-foto { justify-self: center; width: min(100%, 360px); }
+  .ub-real .ub-acto-texto { order: 0; }
+  /* La escena arriba, el texto abajo sobre un velo */
+  .ub-r-velo { background: linear-gradient(0deg, rgba(2,5,14,.94) 0%, rgba(2,5,14,.7) 34%, rgba(2,5,14,0) 54%, rgba(2,5,14,0) 70%, rgba(2,5,14,.78) 88%); }
+  .fija .ub-acto { justify-content: flex-end; padding: calc(var(--nav-h) + var(--s5)) var(--gutter) calc(var(--s7) + 56px); }
+  .fija .ub-acto-texto, .fija .ub-portada > * { max-width: none; }
+  .fija .ub-acto h2 { font-size: clamp(30px, 8.6vw, 40px); }
+  .fija .ub-acto-texto p { font-size: 15.5px; }
+  .fija .ub-dicho { left: 50%; top: calc(var(--nav-h) + 48px); bottom: auto; width: calc(100% - 2 * var(--gutter)); padding: 10px 14px; border-radius: 16px; background: rgba(2,5,14,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); font-size: clamp(18px, 5.2vw, 22px); }
+  .fija .ub-portada { justify-content: flex-end; }
+  .fija .ub-portada .sub-title { font-size: clamp(40px, 12vw, 54px); }
+  .ub-entrada { margin-top: var(--s5); }
+  .ub-r-lectura { left: 50%; top: calc(var(--nav-h) + var(--s2)); font-size: 12.5px; }
+  .ub-r-lectura span { display: none; }
+  .ub-r-sonido { right: auto; left: var(--gutter); bottom: var(--s4); min-height: 44px; font-size: 14px; }
+  .ub-r-ilus { bottom: calc(var(--s4) + 12px); }
+  .fija .ub-real { flex-direction: column; justify-content: flex-end; gap: 0; }
+  .fija .ub-real-foto { left: 50%; top: calc(var(--nav-h) + var(--s3)); height: 42svh; max-width: 86vw; transform: translateX(-50%); }
+  .fija .ub-real { padding-bottom: var(--s6); }
+  .ub-h-fila { --alto: min(36svh, 340px); gap: var(--s6); }
+  .ub-h-fila li { width: max(calc(var(--alto) * var(--ar, .8)), 15rem); }
+  .ub-historia.fija .ub-h-cabeza .sub-intro { font-size: 15px; }
+  .ub-voces-lista li, .ub-voces-lista li:nth-child(2), .ub-voces-lista li:nth-child(3) { margin: 0; }
+  .ub-aliados img { height: 28px; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .ub-historia.fija .ub-h-cabeza .sub-intro { display: none; }
+  .fija .ub-dicho { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fija .ub-acto, .fija .ub-acto.activo, .fija .ub-dicho span, .fija .ub-acto.activo .ub-dicho span { transition: opacity .3s; transform: none; }
+  .ub-r-onda::before, .ub-r-onda::after { animation: none; opacity: .8; transform: scale(1.2); }
+}

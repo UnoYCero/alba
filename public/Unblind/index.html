@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="UNBLIND: lentes con inteligencia artificial para personas con discapacidad visual. Leen, describen, reconocen y te orientan con audio 3D. En desarrollo.">
-  <meta name="theme-color" content="#0b2142">
+  <meta name="description" content="UNBLIND: lentes con inteligencia artificial que le cuentan el mundo al oído a personas con discapacidad visual. Describen, avisan de obstáculos, orientan con audio 3D y reconocen rostros. En desarrollo.">
+  <meta name="theme-color" content="#02050e">
   <title>UNBLIND — Vemos con el corazón</title>
   <link rel="icon" type="image/svg+xml" href="../assets/marcas/unblind/favicon.svg">
   <link rel="icon" type="image/png" sizes="48x48" href="../assets/marcas/unblind/favicon-48.png">
@@ -18,7 +18,7 @@
   <meta property="og:site_name" content="Alba Vision">
   <meta property="og:url" content="https://albavision.tech/unblind/">
   <meta property="og:title" content="UNBLIND — Vemos con el corazón">
-  <meta property="og:description" content="Lentes con inteligencia artificial para personas con discapacidad visual, que te orientan con audio 3D. En desarrollo.">
+  <meta property="og:description" content="Lentes con inteligencia artificial que le cuentan el mundo al oído a personas con discapacidad visual. En desarrollo.">
   <meta property="og:image" content="https://albavision.tech/assets/marcas/unblind/compartir-lentes-1200x630.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -30,6 +30,7 @@
   <link rel="stylesheet" href="../subpagina.css">
   <link rel="stylesheet" href="../assets/marcas/menu.css">
   <link rel="stylesheet" href="../unblind-3d.css">
+  <link rel="stylesheet" href="../unblind.css">
   <script>document.documentElement.classList.add('js')</script>
   <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
   <script type="module" src="../subpagina.js"></script>
@@ -47,8 +48,8 @@
         <img class="logo-dia" src="../assets/marcas/unblind/menu-claro.svg" alt="" width="689.9690402476781" height="200">
       </a>
       <nav class="nav-links" aria-label="Secciones de UNBLIND">
-        <a href="#escuchalo">Escúchalo</a>
-        <a href="#que-hace">Lo que hace</a>
+        <a href="#acto-1">El recorrido</a>
+        <a href="#por-dentro">Por dentro</a>
         <a href="#historia">Historia</a>
       </nav>
       <a class="btn btn-solid btn-small nav-cta" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20me%20interesa%20UNBLIND." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp sobre UNBLIND">Escríbenos</a>
@@ -58,8 +59,8 @@
     <div class="nav-panel" id="menu-movil" data-nav-panel>
       <a class="nav-panel-volver" href="../#proyecto-unblind">Volver a Alba Vision</a>
       <a href="/en/unblind/" hreflang="en" lang="en">English version</a>
-      <a href="#escuchalo">Escúchalo</a>
-      <a href="#que-hace">Lo que hace</a>
+      <a href="#acto-1">El recorrido</a>
+      <a href="#por-dentro">Por dentro</a>
       <a href="#historia">Historia</a>
       <a href="#contacto">Escríbenos</a>
       <p class="nav-panel-titulo">Otros proyectos</p>
@@ -68,110 +69,77 @@
   </header>
 
   <main id="contenido">
-    <!-- Portada: la foto real, de orilla a orilla -->
-    <section class="ub-portada tema-alba">
-      <figure class="ub-portada-foto">
-        <img src="../assets/unblind-en-la-calle.webp" alt="Max y Alan, cofundadores de Alba, prueban UNBLIND en la calle con Omar Ledezma, advisor de UNBLIND y persona con discapacidad visual, y su perro guía" width="640" height="800" fetchpriority="high">
-      </figure>
-      <div class="ub-portada-texto">
-        <h1 class="sub-title reveal"><span translate="no">UNBLIND.</span> Vemos <em>con el corazón.</em></h1>
-        <p class="sub-lead reveal">Lentes con inteligencia artificial para personas con discapacidad visual. Leen, describen, reconocen y te orientan con audio 3D, y se usan con la voz.</p>
-        <span class="status reveal"><i aria-hidden="true"></i>En desarrollo · todavía no está a la venta</span>
-        <div class="sub-cta reveal">
-          <a class="btn btn-solid" href="#escuchalo">Escúchalo con audífonos</a>
-          <a class="btn-text" href="#que-hace">Lo que hace</a>
+    <!-- A oscuras: la portada es el primer cuadro de un recorrido por la calle. El mundo aparece
+         en puntos conforme UNBLIND lo cuenta (unblind-recorrido.js), y al final los puntos se
+         vuelven la foto real. Sin 3D o con «menos movimiento», los actos se leen de corrido. -->
+    <section class="ub-recorrido tema-noche" data-recorrido aria-labelledby="ub-titulo">
+      <a class="ub-saltar" href="#por-dentro">Saltar el recorrido</a>
+      <div class="ub-r-pin">
+        <div class="ub-r-noche" aria-hidden="true"></div>
+        <canvas class="ub-r-lienzo" aria-hidden="true"></canvas>
+        <div class="ub-r-velo" aria-hidden="true"></div>
+        <div class="ub-r-marcas" aria-hidden="true"></div>
+        <p class="ub-r-lectura" aria-hidden="true"><span>Lo que percibe UNBLIND</span><b data-lectura></b></p>
+        <span class="ub-r-ilus" aria-hidden="true">Ilustración</span>
+        <button type="button" class="ub-r-sonido" data-sonido aria-pressed="false" hidden><i aria-hidden="true"></i><span>Escúchalo con audífonos</span></button>
+
+        <div class="ub-acto ub-portada" data-acto="0">
+          <h1 class="sub-title" id="ub-titulo"><span translate="no">UNBLIND.</span> Vemos <em>con el corazón.</em></h1>
+          <p class="sub-lead">Lentes con inteligencia artificial que le cuentan el mundo al oído a personas con discapacidad visual.</p>
+          <span class="status"><i aria-hidden="true"></i>En desarrollo · todavía no está a la venta</span>
+          <p class="ub-entrada">Acompáñalo en una caminata por la calle: cuatro preguntas y lo que responde.</p>
+          <a class="ub-bajar" href="#acto-1">Empieza el recorrido<span aria-hidden="true"> ↓</span></a>
         </div>
+
+        <article class="ub-acto" data-acto="1" id="acto-1">
+          <div class="ub-acto-texto">
+            <h2>¿Qué hay <em>frente a mí?</em></h2>
+            <p>La cámara mira lo que tienes enfrente y UNBLIND te lo describe al oído, en pocas palabras. Si quieres saber más, se lo preguntas.</p>
+            <p class="ub-con">Cámara · procesador</p>
+          </div>
+          <blockquote class="ub-dicho">«Calle peatonal, de día. A tu derecha hay una banca; a la izquierda, un árbol. Al fondo, gente que camina.»</blockquote>
+        </article>
+
+        <article class="ub-acto" data-acto="2" id="acto-2">
+          <div class="ub-acto-texto">
+            <h2>¿Hay algo <em>en mi camino?</em></h2>
+            <p>El LiDAR mide a qué distancia está cada cosa. Si algo se te atraviesa, un sonido te avisa desde donde está.</p>
+            <p class="ub-con">LiDAR · conducción ósea</p>
+          </div>
+          <blockquote class="ub-dicho">«Cuidado: un poste a dos pasos, un poco a tu derecha.»</blockquote>
+        </article>
+
+        <article class="ub-acto" data-acto="3" id="acto-3">
+          <div class="ub-acto-texto">
+            <h2>¿Hacia dónde <em>voy?</em></h2>
+            <p>Con audio 3D, cada cosa suena desde donde está: a tu izquierda, al frente o atrás. Sigues el sonido y llegas. Si hay un letrero, te lo lee.</p>
+            <p class="ub-con">Procesador · audio 3D</p>
+          </div>
+          <blockquote class="ub-dicho">«El letrero dice “Café”. La puerta está a tu izquierda, a seis metros.»</blockquote>
+        </article>
+
+        <article class="ub-acto" data-acto="4" id="acto-4">
+          <div class="ub-acto-texto">
+            <h2>¿Quién <em>llegó?</em></h2>
+            <p>Reconoce el rostro de las personas que tú registraste y te dice quién llegó. A las demás sólo las describe.</p>
+            <p class="ub-con">Cámara · procesador</p>
+          </div>
+          <blockquote class="ub-dicho">«Tres personas vienen hacia ti. Al centro, Omar, con su perro guía.»</blockquote>
+        </article>
+
+        <article class="ub-acto ub-real" data-acto="5" aria-labelledby="real-titulo">
+          <figure class="ub-real-foto">
+            <img src="../assets/unblind/calle-real.webp" alt="Max y Alan, cofundadores de Alba, prueban UNBLIND en la calle con Omar Ledezma, advisor de UNBLIND y persona con discapacidad visual, y su perro guía" width="854" height="1280" loading="lazy" decoding="async">
+          </figure>
+          <div class="ub-acto-texto">
+            <h2 id="real-titulo">Esta calle <em>es real.</em></h2>
+            <p>Aquí probamos UNBLIND con Omar Ledezma, advisor de UNBLIND, y su perro guía. Lo diseñamos con quienes lo van a usar.</p>
+            <p class="ub-con">También lee textos en voz alta y reconoce colores, productos y códigos. Mientras está en desarrollo, no sustituye al bastón ni al perro guía.</p>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section class="cita tema-alba" aria-label="La idea detrás de UNBLIND">
-      <div class="wrap">
-        <blockquote class="reveal">No se trata de ver con los ojos. Se trata de <em>percibir el mundo de otra manera.</em></blockquote>
-      </div>
-    </section>
-
-    <!-- El audio 3D: la demo -->
-    <section class="sub-seccion tema-alba ub-audio" id="escuchalo">
-      <div class="wrap">
-        <div class="dos">
-          <h2 class="reveal">Escucha <em>dónde están las cosas.</em></h2>
-          <div>
-            <p class="sub-intro reveal">El audio 3D de UNBLIND hace que cada persona y cada objeto suenen desde donde están: a tu izquierda, al frente o atrás. Y con el LiDAR, el mismo sonido te avisa dónde hay obstáculos.</p>
-            <p class="sub-intro reveal">Ponte audífonos y escucha cómo suena.</p>
-          </div>
-        </div>
-        <figure class="ub-demo reveal" data-cuarto>
-          <div class="ub-demo-vista" aria-label="Gira la cabeza con las flechas">
-            <span class="marca-ilus" id="notaAudio">Ilustración</span>
-            <div class="ub-demo-mundo">
-              <img src="../assets/unblind/audio-cuarto.webp" alt="" width="1396" height="616" loading="lazy" decoding="async">
-              <span class="ub-fuente" data-fuente="pared" style="--x:.11;--y:.52" aria-hidden="true"><i></i>Pared</span>
-              <span class="ub-fuente" data-fuente="puerta" style="--x:.295;--y:.56" aria-hidden="true"><i></i>Puerta</span>
-              <span class="ub-fuente" data-fuente="persona" style="--x:.75;--y:.5" aria-hidden="true"><i></i>Persona</span>
-            </div>
-          </div>
-          <div class="ub-demo-control">
-            <button type="button" class="ub-demo-boton" id="botonAudio" aria-pressed="false" aria-describedby="notaAudio"><i aria-hidden="true"></i><span>Escuchar la demo</span></button>
-            <span class="ub-demo-avance" aria-hidden="true"><i id="avanceAudio"></i></span>
-            <span class="ub-demo-pista" hidden>Arrastra la imagen para girar la cabeza</span>
-          </div>
-          <audio id="audioDemo" preload="none" src="../assets/unblind/audio-3d-demo.mp3"></audio>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Lo que hace: la misma foto, vista como la vería UNBLIND -->
-    <section class="sub-seccion tema-alba" id="que-hace">
-      <div class="wrap ub-hace">
-        <div>
-          <h2 class="reveal">Lo que hace, <em>visto como UNBLIND.</em></h2>
-          <p class="sub-intro reveal">La misma calle, contada de cinco maneras. Toca una o deja que cambie.</p>
-          <ul class="ub-funciones reveal">
-            <li><button type="button" data-funcion="0"><b>Describe el entorno</b><span>Te cuenta qué hay frente a ti y responde lo que le preguntes.</span><small>Cámara · procesador</small></button></li>
-            <li><button type="button" data-funcion="1"><b>Te orienta con audio 3D</b><span>Cada cosa suena desde donde está, para que sepas hacia dónde ir.</span><small>Procesador · conducción ósea</small></button></li>
-            <li><button type="button" data-funcion="2"><b>Te avisa de los obstáculos</b><span>El LiDAR mide la distancia y el sonido te dice dónde hay algo en tu camino.</span><small>LiDAR · conducción ósea</small></button></li>
-            <li><button type="button" data-funcion="3"><b>Reconoce rostros</b><span>Te dice quién llegó, entre las personas que tú registraste.</span><small>Cámara · procesador</small></button></li>
-            <li><button type="button" data-funcion="4"><b>Reconoce colores</b><span>Para elegir tu ropa o distinguir lo que tienes en la mano.</span><small>Cámara · procesador</small></button></li>
-          </ul>
-          <p class="nota reveal">También lee textos en voz alta y reconoce productos y códigos. Mientras está en desarrollo, no sustituye al bastón ni al perro guía.</p>
-        </div>
-        <figure class="ub-escena reveal">
-          <div class="ub-escena-foto">
-            <img src="../assets/unblind-en-la-calle.webp" alt="Foto real de una calle con tres personas y un perro guía; encima, ilustrado, lo que UNBLIND reconoce" width="640" height="800" loading="lazy" decoding="async">
-            <span class="marca-ilus">Ilustración</span>
-            <div class="capa" data-capa="0">
-              <span class="caja" style="--x:.01;--y:.18;--w:.36;--h:.8"></span>
-              <span class="caja" style="--x:.34;--y:.15;--w:.36;--h:.82"></span>
-              <span class="caja" style="--x:.75;--y:.13;--w:.25;--h:.84"></span>
-              <span class="caja" style="--x:.57;--y:.67;--w:.24;--h:.32"></span>
-              <p class="dicho">«Calle peatonal, de día. Tres personas caminan hacia ti; al centro, un perro guía.»</p>
-            </div>
-            <div class="capa" data-capa="1">
-              <span class="onda" style="--x:.18;--y:.42"></span><span class="etiqueta" style="--x:.06;--y:.36">Izquierda</span>
-              <span class="onda" style="--x:.52;--y:.4"></span><span class="etiqueta" style="--x:.44;--y:.34">Al frente</span>
-              <span class="onda" style="--x:.88;--y:.42"></span><span class="etiqueta" style="--x:.76;--y:.36">Derecha</span>
-            </div>
-            <div class="capa" data-capa="2">
-              <span class="caja caja-aviso" style="--x:.57;--y:.67;--w:.24;--h:.32"></span><span class="etiqueta etiqueta-aviso" style="--x:.5;--y:.62">Perro guía · muy cerca</span>
-              <span class="suelo" aria-hidden="true"></span>
-            </div>
-            <div class="capa" data-capa="3">
-              <span class="caja caja-rostro" style="--x:.12;--y:.18;--w:.17;--h:.13"></span>
-              <span class="caja caja-rostro" style="--x:.45;--y:.16;--w:.13;--h:.14"></span>
-              <span class="caja caja-rostro" style="--x:.81;--y:.14;--w:.14;--h:.13"></span>
-              <span class="etiqueta" style="--x:.4;--y:.11">Rostros registrados</span>
-            </div>
-            <div class="capa" data-capa="4">
-              <span class="etiqueta" style="--x:.42;--y:.44">Chaleco azul marino</span>
-              <span class="etiqueta" style="--x:.04;--y:.7">Pantalón gris</span>
-              <span class="etiqueta" style="--x:.62;--y:.84">Pelaje dorado</span>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- El sistema por dentro -->
     <!-- Por dentro: los lentes en 3D se separan pieza por pieza, se vuelven a armar y un pulso de luz
          cuenta cómo funcionan (ve → entiende → te lo dice). Guiado por el avance al bajar (unblind-3d.js). -->
     <section class="ub-despiece tema-dia" id="por-dentro" data-despiece aria-labelledby="despiece-titulo">
@@ -213,13 +181,13 @@
             <svg class="ub-guia" aria-hidden="true"><line></line><circle r="4"></circle><line></line><circle r="4"></circle></svg>
             <span class="ub-rotulo" aria-hidden="true"><b></b><small></small></span>
             <figure class="ub-ve" aria-hidden="true">
-              <img src="../assets/unblind-en-la-calle.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
-              <span class="caja" data-cosa="persona" style="--x:.01;--y:.18;--w:.36;--h:.8"></span>
-              <span class="caja" data-cosa="persona" style="--x:.34;--y:.15;--w:.36;--h:.82"></span>
-              <span class="caja" data-cosa="persona" style="--x:.75;--y:.13;--w:.25;--h:.84"></span>
-              <span class="caja" data-cosa="perro" style="--x:.57;--y:.67;--w:.24;--h:.32"></span>
+              <img src="../assets/unblind/calle-real.webp" alt="" width="854" height="1280" loading="lazy" decoding="async">
+              <span class="caja" data-cosa="persona" style="--x:.01;--y:.21;--w:.36;--h:.75"></span>
+              <span class="caja" data-cosa="persona" style="--x:.35;--y:.2;--w:.36;--h:.71"></span>
+              <span class="caja" data-cosa="persona" style="--x:.75;--y:.18;--w:.25;--h:.74"></span>
+              <span class="caja" data-cosa="perro" style="--x:.57;--y:.65;--w:.22;--h:.28"></span>
             </figure>
-            <p class="ub-dicho">«Tres personas y un perro guía caminan por la banqueta, hacia ti.»</p>
+            <p class="ub-dicho-3d">«Tres personas y un perro guía caminan por la banqueta, hacia ti.»</p>
             <span class="ub-ilus">Ilustración</span>
             <button type="button" class="ub-explorar-abrir" data-explorar-abrir hidden><i aria-hidden="true"></i>Explorar en 3D</button>
           </div>
@@ -227,11 +195,55 @@
       </div>
     </section>
 
-    <!-- Del prototipo a la calle -->
-    <!-- Hacia dónde vamos: cómo se verían el día que existan (concepto) -->
-    <section class="sub-seccion tema-alba concepto-uso ub-concepto" aria-labelledby="titulo-concepto">
+    <!-- Cómo llegamos aquí: los años, uno detrás de otro, con las fotos reales. En computadora y
+         celular la fila avanza al bajar; con «menos movimiento», se lee de corrido. -->
+    <section class="ub-historia tema-dia" id="historia" data-historia aria-labelledby="historia-titulo">
+      <div class="ub-h-pin">
+        <div class="wrap ub-h-cabeza">
+          <h2 id="historia-titulo">Empezó con <em>una pregunta.</em></h2>
+          <p class="sub-intro">En 2021 nos preguntamos cómo podría una persona ciega saber qué tiene enfrente. De esa pregunta salió UNBLIND, y de UNBLIND nació Alba: aprendimos a ver con máquinas.</p>
+        </div>
+        <ol class="ub-h-fila" data-fila>
+          <li style="--ar:1.333"><figure><img src="../assets/hitos/2021-samsung.webp" alt="El equipo junto al letrero de UNBLIND y su primer prototipo, en Solve for Tomorrow de Samsung" width="624" height="468" loading="lazy" decoding="async"></figure><span class="premio-año">2021</span><h3>El primer prototipo</h3><p>Lo presentamos en Solve for Tomorrow de Samsung, con una participación destacada.</p></li>
+          <li style="--ar:.8"><figure><img src="../assets/hitos/2022-ilan.webp" alt="Alan Soubran en Israel con la red ILAN" width="462" height="577" loading="lazy" decoding="async"></figure><span class="premio-año">2022</span><h3>Premio ILAN a la Innovación Universitaria</h3><p>Para Alan Soubran, con UNBLIND. Incluyó un viaje a Israel para conocer su ecosistema de innovación.</p><a class="btn-text" href="https://www.anahuac.mx/mexico/noticias/la-innovacion-nos-guiara-hacia-un-mundo-mejor-alan-soubran-premio-ilan-2022" target="_blank" rel="noopener" aria-label="Leer la nota del Premio ILAN en la Universidad Anáhuac">Leer la nota</a></li>
+          <li style="--ar:.8"><figure><img src="../assets/hitos/2023-unitec.webp" alt="Con el trofeo del Premio UNITEC" width="600" height="750" loading="lazy" decoding="async"></figure><span class="premio-año">2023</span><h3>Premio UNITEC</h3><p>Reconocimiento obtenido por UNBLIND.</p></li>
+          <li style="--ar:1.333"><figure><img src="../assets/hitos/2024-eawards.webp" alt="El equipo con el cheque de UNBLIND como ganador de los eAwards México" width="800" height="600" loading="lazy" decoding="async"></figure><span class="premio-año">2024</span><h3>eAwards México · Fundación NTT DATA</h3><p>Ganadores nacionales, con pase a la final global.</p><a class="btn-text" href="https://emprendedor.com/conoce-a-los-ganadores-de-los-eawards-mexico-2024-el-premio-de-la-fundacion-ntt-data/" target="_blank" rel="noopener" aria-label="Leer la nota de los eAwards en Emprendedor">Leer la nota</a></li>
+          <li style="--ar:.8"><figure><img src="../assets/hitos/2025-colombia.webp" alt="Stand de UNBLIND con los prototipos de lentes, en Qualinn 2025 en Cali, Colombia" width="600" height="750" loading="lazy" decoding="async"></figure><span class="premio-año">2025</span><h3>Qualinn, en Cali</h3><p>Con stand propio y los prototipos sobre la mesa, en Colombia.</p></li>
+          <li style="--ar:.8"><figure><img src="../assets/hitos/2026-phoenix-fire.webp" alt="Con el cheque del segundo lugar de Phoenix Fire, en el Centro Ricardo B. Salinas Pliego" width="600" height="750" loading="lazy" decoding="async"></figure><span class="premio-año">2026</span><h3>Phoenix Fire · Centro Ricardo B. Salinas Pliego</h3><p>Segundo lugar.</p></li>
+          <li style="--ar:1.333"><figure><img src="../assets/hitos/2026-premio-estatal-juventud.webp" alt="Alan Soubran, CEO de Alba, con el diploma del Premio Estatal de la Juventud 2026 del Estado de México" width="800" height="600" loading="lazy" decoding="async"></figure><span class="premio-año">2026</span><h3>Premio Estatal de la Juventud · Estado de México</h3><p>Para Alan Soubran, CEO de Alba, por una trayectoria en la que UNBLIND ha sido central. Modalidad «Innovación que transforma».</p></li>
+          <li class="ub-h-hoy" style="--ar:1.5"><figure><img src="../assets/unblind/lentes-armados.webp" alt="Los lentes UNBLIND: armazón azul marino con la cámara y el LiDAR en el puente y un módulo en cada patilla" width="1400" height="933" loading="lazy" decoding="async"><span class="marca-ilus">Ilustración</span></figure><span class="premio-año">Hoy</span><h3>Nuestros propios lentes</h3><p>Diseñamos la placa, el armazón y el sonido para que sean ligeros y de todos los días.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Con quién lo construimos -->
+    <section class="sub-seccion tema-dia ub-voces" aria-labelledby="voces-titulo">
       <div class="wrap">
-        <h2 class="reveal" id="titulo-concepto">Hacia dónde vamos: <em>unos lentes para todos los días.</em></h2>
+        <h2 class="reveal" id="voces-titulo">Lo construimos <em>con quienes lo usan.</em></h2>
+        <ul class="ub-voces-lista">
+          <li class="reveal"><blockquote>«Un verdadero avance para la comunidad.»</blockquote><p>Omar Ledezma, advisor de UNBLIND</p></li>
+          <li class="reveal"><blockquote>«Este dispositivo ayudará a igualar oportunidades.»</blockquote><p>Alicia Flores</p></li>
+          <li class="reveal"><blockquote>«Son muy fáciles de usar.»</blockquote><p>Hugo Carrasco</p></li>
+        </ul>
+        <div class="ub-aliados reveal">
+          <p>Trabajamos con</p>
+          <ul>
+            <li><img src="../assets/logos/biblioteca-vasconcelos.png" alt="Biblioteca Vasconcelos" width="955" height="120" loading="lazy" decoding="async"></li>
+            <li><img src="../assets/logos/alvaro-obregon.png" alt="Alcaldía Álvaro Obregón" width="333" height="120" loading="lazy" decoding="async"></li>
+            <li><img src="../assets/logos/ilumina.png" alt="Ilumina, Ceguera y Baja Visión" width="102" height="120" loading="lazy" decoding="async"></li>
+            <li><img src="../assets/logos/incluye.png" alt="Incluye" width="498" height="120" loading="lazy" decoding="async"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hacia dónde vamos: cómo se verían el día que existan (concepto) -->
+    <section class="sub-seccion tema-dia concepto-uso ub-concepto" aria-labelledby="titulo-concepto">
+      <div class="wrap">
+        <div class="ub-concepto-texto">
+          <h2 class="reveal" id="titulo-concepto">Hacia dónde vamos: <em>unos lentes para todos los días.</em></h2>
+          <p class="sub-intro reveal">Así los imaginamos el día que estén listos: ligeros, discretos y hechos para salir a la calle.</p>
+        </div>
         <figure class="concepto-foto reveal">
           <picture>
             <source media="(max-width: 760px)" srcset="../assets/unblind/concepto-en-uso-vertical.webp" width="720" height="900">
@@ -239,39 +251,6 @@
           </picture>
           <span class="marca-ilus">Concepto · Ilustración</span>
         </figure>
-      </div>
-    </section>
-
-    <section class="sub-seccion tema-alba" id="historia">
-      <div class="wrap">
-        <h2 class="reveal">Del primer prototipo <em>a la calle.</em></h2>
-        <p class="sub-intro reveal">En 2021 nos preguntamos cómo podría una persona ciega saber qué tiene enfrente. De esa pregunta salió UNBLIND, y de UNBLIND nació Alba: aprendimos a ver con máquinas.</p>
-        <ol class="ub-camino">
-          <li class="reveal"><figure><img src="../assets/hitos/2021-samsung.webp" alt="El equipo junto al letrero de UNBLIND y su primer prototipo, en Solve for Tomorrow de Samsung" width="624" height="468" loading="lazy" decoding="async"></figure><span class="premio-año">2021</span><p>El primer prototipo, en Solve for Tomorrow de Samsung.</p></li>
-          <li class="reveal"><figure><img src="../assets/hitos/2024-eawards.webp" alt="El equipo con el cheque de UNBLIND como ganador de los eAwards México" width="800" height="600" loading="lazy" decoding="async"></figure><span class="premio-año">2024</span><p>Ganadores nacionales de los eAwards México, con pase a la final global.</p></li>
-          <li class="reveal"><figure><img src="../assets/hitos/2025-colombia.webp" alt="Stand de UNBLIND con los prototipos de lentes, en Qualinn 2025 en Cali, Colombia" width="600" height="750" loading="lazy" decoding="async"></figure><span class="premio-año">2025</span><p>Con stand propio en Qualinn, en Cali, Colombia.</p></li>
-        </ol>
-        <ul class="premios">
-          <li class="reveal"><span class="premio-año">2026</span><div><h3>Premio Estatal de la Juventud · Estado de México</h3><p>Para Alan Soubran, CEO de Alba, por una trayectoria en la que UNBLIND ha sido central. Modalidad «Innovación que transforma».</p></div></li>
-          <li class="reveal"><span class="premio-año">2026</span><div><h3>Phoenix Fire · Centro Ricardo B. Salinas Pliego</h3><p>Segundo lugar.</p></div></li>
-          <li class="reveal"><span class="premio-año">2024</span><div><h3>eAwards México · Fundación NTT DATA</h3><p>Ganadores nacionales, con pase a la final global.</p><a class="btn-text" href="https://emprendedor.com/conoce-a-los-ganadores-de-los-eawards-mexico-2024-el-premio-de-la-fundacion-ntt-data/" target="_blank" rel="noopener" aria-label="Leer la nota de los eAwards en Emprendedor">Leer la nota</a></div></li>
-          <li class="reveal"><span class="premio-año">2023</span><div><h3>Premio UNITEC</h3><p>Reconocimiento obtenido por UNBLIND.</p></div></li>
-          <li class="reveal"><span class="premio-año">2022</span><div><h3>Premio ILAN a la Innovación Universitaria</h3><p>El premio incluyó un viaje a Israel para conocer su ecosistema de innovación.</p><a class="btn-text" href="https://www.anahuac.mx/mexico/noticias/la-innovacion-nos-guiara-hacia-un-mundo-mejor-alan-soubran-premio-ilan-2022" target="_blank" rel="noopener" aria-label="Leer la nota del Premio ILAN en la Universidad Anáhuac">Leer la nota</a></div></li>
-          <li class="reveal"><span class="premio-año">2021</span><div><h3>Solve for Tomorrow · Samsung</h3><p>Participación destacada con el primer prototipo.</p></div></li>
-        </ul>
-        <p class="reveal"><a class="btn-text" href="../#quienes-somos">Todos los hitos de Alba</a></p>
-      </div>
-    </section>
-
-    <!-- Lo que dicen -->
-    <section class="sub-seccion tema-alba ub-voces" aria-label="Lo que dicen quienes lo han probado">
-      <div class="wrap">
-        <ul class="voces">
-          <li class="reveal"><blockquote>«Son muy fáciles de usar.»</blockquote><p>Hugo Carrasco</p></li>
-          <li class="reveal"><blockquote>«Este dispositivo ayudará a igualar oportunidades.»</blockquote><p>Alicia Flores</p></li>
-          <li class="reveal"><blockquote>«Un verdadero avance para la comunidad.»</blockquote><p>Omar Ledezma, advisor de UNBLIND</p></li>
-        </ul>
-        <p class="ub-alianzas reveal">Trabajamos con <span>Biblioteca Vasconcelos</span>, <span>Alcaldía Álvaro Obregón</span>, <span>Ilumina, Ceguera y Baja Visión</span> e <span>Incluye</span>.</p>
       </div>
     </section>
 
@@ -288,7 +267,7 @@
     </div>
 
     <!-- Sigue explorando: el siguiente proyecto, los demás y volver a la portada -->
-    <section class="sigue tema-alba" aria-label="Sigue explorando">
+    <section class="sigue tema-dia" aria-label="Sigue explorando">
       <div class="wrap">
         <a class="sigue-siguiente" href="../visionops/">Sigue con <em translate="no">Vision Ops</em>&nbsp;<span aria-hidden="true">→</span></a>
         <p class="sigue-demas"><span>También</span><a href="../albaspace/" translate="no">Alba Space</a><a href="../orbita/" translate="no">Órbita</a><a href="../albalabs/" translate="no">Alba Labs</a><a href="../surfaceops/" translate="no">Surface Ops</a></p>

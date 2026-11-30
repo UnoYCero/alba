@@ -56,14 +56,14 @@
 .ub-rotulo small { font-size: 12px; color: #8fb2ff; }
 
 /* «Lo que ve»: la foto de la calle, los recuadros y la frase, durante el pulso */
-.ub-ve { position: absolute; left: 0; top: 2%; width: min(26%, 190px); aspect-ratio: 4 / 5; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(11,31,59,.18); opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.ub-ve { position: absolute; left: 0; top: 2%; width: min(24%, 170px); aspect-ratio: 2 / 3; margin: 0; border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px rgba(11,31,59,.18); opacity: 0; transform: translateY(10px) scale(.98); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .ub-ve img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .ub-ve .caja { border-radius: 6px; opacity: 0; transition: opacity .4s var(--ease); }
 .ub-ve.visible { opacity: 1; transform: none; }
 .ub-ve.cajas .caja { opacity: 1; }
 .ub-ve.cajas .caja:nth-of-type(2) { transition-delay: .15s; } .ub-ve.cajas .caja:nth-of-type(3) { transition-delay: .3s; } .ub-ve.cajas .caja:nth-of-type(4) { transition-delay: .45s; }
-.ub-dicho { position: absolute; left: 50%; bottom: 3%; width: max-content; max-width: min(92%, 440px); margin: 0; padding: 10px 16px; border-radius: 14px; background: #0b1f3b; color: #f4f6fa; font-size: 15px; line-height: 1.4; text-align: center; opacity: 0; transform: translate(-50%, 8px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
-.ub-dicho.visible { opacity: 1; transform: translate(-50%, 0); }
+.ub-dicho-3d { position: absolute; left: 50%; bottom: 3%; width: max-content; max-width: min(92%, 440px); margin: 0; padding: 10px 16px; border-radius: 14px; background: #0b1f3b; color: #f4f6fa; font-size: 15px; line-height: 1.4; text-align: center; opacity: 0; transform: translate(-50%, 8px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.ub-dicho-3d.visible { opacity: 1; transform: translate(-50%, 0); }
 .ub-ilus { position: absolute; right: 0; top: 2%; padding: 2px 9px; border-radius: 999px; background: rgba(11,31,59,.08); color: rgba(11,31,59,.7); font-size: 11px; letter-spacing: .02em; }
 /* Te lo dice: el botón para oír la calle con audífonos (unblind.js) y el recuadro que suena */
 .ub-oir { justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: var(--s3); min-height: 44px; margin-top: var(--s3); padding: 0 var(--s5) 0 var(--s4); border: 1px solid rgba(11,31,59,.18); border-radius: 999px; background: none; color: #0b1f3b; font: inherit; font-size: 14px; cursor: pointer; transition: background .3s, transform .2s var(--ease); }
@@ -95,7 +95,7 @@
   .ub-partes li > b { font-size: 22px; }
   .ub-ve { width: 30%; }
   /* La frase va arriba del botón de explorar, para no encimarse */
-  .ub-dicho { bottom: 52px; font-size: 13.5px; padding: 8px 12px; }
+  .ub-dicho-3d { bottom: 52px; font-size: 13.5px; padding: 8px 12px; }
 }
 /* Teléfonos bajitos: la escena un poco más chica para que el texto y el botón quepan */
 @media (max-width: 760px) and (max-height: 700px) {
@@ -114,7 +114,7 @@
 .corrida .ub-taller, html:not(.js) .ub-taller { display: none; }
 .corrida .ub-respaldo-armado, html:not(.js) .ub-respaldo-armado { display: none; }
 .corrida .ub-respaldo-despiece, html:not(.js) .ub-respaldo-despiece { display: block; opacity: 1; }
-.corrida :is(.ub-lienzo, .ub-guia, .ub-rotulo, .ub-ve, .ub-dicho), html:not(.js) :is(.ub-lienzo, .ub-guia, .ub-rotulo, .ub-ve, .ub-dicho) { display: none; }
+.corrida :is(.ub-lienzo, .ub-guia, .ub-rotulo, .ub-ve, .ub-dicho-3d), html:not(.js) :is(.ub-lienzo, .ub-guia, .ub-rotulo, .ub-ve, .ub-dicho-3d) { display: none; }
 @media (max-width: 760px) { .corrida .ub-despiece-escena, html:not(.js) .ub-despiece-escena { height: 70vw; } }
 @media (prefers-reduced-motion: reduce) { .ub-pista::after { animation: none; } }
 
