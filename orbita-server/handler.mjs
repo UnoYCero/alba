@@ -3,6 +3,7 @@ import {receiveWebhook} from './webhook.mjs';
 import {equalSecret,boundedBody,sealCredentials,openCredentials,canonicalPhone} from './security.mjs';
 import {runOneJob} from './engine.mjs';
 import {verifyDurableMetaCredential} from './meta-credentials.mjs';
+import {isSankalpaPreviewChannel,sankalpaPreviewChannel} from './sankalpa-preview-channel.mjs';
 const UUID = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
 const json = (data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 export function createHandler({env,database,fetcher=fetch,waitUntil,scheduleJob}={}) {
@@ -52,11 +53,17 @@ export function createHandler({env,database,fetcher=fetch,waitUntil,scheduleJob}
         if (activate && UUID.test(activate[1]) && data.verify === true) {
           const channel = await db.rpc('orbita_operator_channel',{p_id:activate[1]});
           if (!channel) return json({error:'CHANNEL_NOT_FOUND'},404);
+          const previewOnly = isSankalpaPreviewChannel(channel);
+          if (previewOnly && (data.previewOnly!==true || data.coexistence!==true ||
+            channel.tenantId!==sankalpaPreviewChannel.tenantId))
+            return json({error:'PREVIEW_ONLY'},409);
+          if (!previewOnly && data.previewOnly===true) return json({error:'PREVIEW_CHANNEL_INVALID'},400);
           const previous = await openCredentials(channel.credentials,env.ORBITA_CREDENTIAL_KEY,channel.tenantId,channel.id);
           const credentials = await verifyDurableMetaCredential({...previous,...(typeof data.metaAccessToken==='string'?{metaAccessToken:data.metaAccessToken}:{})},
             {...channel,coexistence:data.coexistence===true || previous.coexistence===true},env,fetcher);
           if (credentials.coexistence===true) await db.rpc('orbita_configure_coexistence',{p_channel_id:channel.id,p_business_phone:canonicalPhone(credentials.businessPhone)});
           const ciphertext = await sealCredentials(credentials,env.ORBITA_CREDENTIAL_KEY,channel.tenantId,channel.id);
+          if (previewOnly) return json(await db.rpc('orbita_prepare_sankalpa_preview',{p_channel:channel.id,p_credentials:ciphertext}));
           return json(await db.rpc('orbita_activate_channel',{p_id:channel.id,p_credentials:ciphertext}));
         }
         const conversation = path.match(/^\/operator\/channels\/([a-f0-9-]{36})\/conversation-state$/i);

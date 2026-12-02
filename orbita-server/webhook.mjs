@@ -1,4 +1,5 @@
 import {canonicalPhone,validSignature,boundedBody,equalSecret} from './security.mjs';
+import {isSankalpaPreviewChannel} from './sankalpa-preview-channel.mjs';
 export function extractEvents(payload) {
   if (payload?.object !== 'whatsapp_business_account') return [];
   const events = [];
@@ -15,8 +16,9 @@ export function extractEvents(payload) {
         const body = message.type === 'text' ? message.text?.body : message.type === 'button' ? message.button?.text :
           message.type === 'interactive' ? (message.interactive?.button_reply?.title || message.interactive?.list_reply?.title) : '';
         const media = ['image','document','video','audio'].includes(message.type) ? String(message[message.type]?.id || '').slice(0,220) : null;
+        const caption = media && isSankalpaPreviewChannel({wabaId:String(entry.id),phoneNumberId}) ? message[message.type]?.caption : null;
         events.push({kind:'inbound',wabaId:String(entry.id),phoneNumberId,id:message.id,from,name:String(contact?.profile?.name || 'Cliente').slice(0,80),
-          body:String(body || '').trim().slice(0,4000),mediaId:media || null,type:String(message.type || 'unknown').slice(0,30),receivedAt:new Date(time*1000).toISOString()});
+          body:String(body || caption || '').trim().slice(0,4000),mediaId:media || null,type:String(message.type || 'unknown').slice(0,30),receivedAt:new Date(time*1000).toISOString()});
       }
       for (const status of Array.isArray(value.statuses)?value.statuses:[]) {
         if (typeof status.id !== 'string' || status.id.length > 220 || !['sent','delivered','read','failed'].includes(status.status)) continue;
@@ -69,9 +71,18 @@ export async function receiveWebhook(request, env, database) {
   let payload;
   try { payload = JSON.parse(new TextDecoder().decode(bytes)); } catch { return new Response('Invalid JSON',{status:400}); }
   // Tenant ownership comes from the server registry, never the customer text.
-  const coexistence=extractCoexistenceEvents(payload);
+  const incoming = extractEvents(payload);
+  const echoes = extractCoexistenceEvents(payload);
+  const previews = [...incoming, ...echoes].filter(event =>
+    ['inbound','manual'].includes(event.kind) && isSankalpaPreviewChannel(event));
+  const preview = previews.length && env.ORBITA_SANKALPA_PREVIEW_ENABLED === 'true'
+    ? await database.rpc('orbita_ingest_preview', {p_app_id:env.ORBITA_META_APP_ID,p_events:previews})
+    : {added:0};
+  const coexistence=echoes.filter(event=>!isSankalpaPreviewChannel(event));
   if (coexistence.length) await database.rpc('orbita_ingest_coexistence',{p_app_id:env.ORBITA_META_APP_ID,p_events:coexistence});
-  const events = extractEvents(payload);
-  const result = await database.rpc('orbita_ingest',{p_app_id:env.ORBITA_META_APP_ID,p_events:events});
-  return Response.json({received:true,added:result.added},{headers:{'Cache-Control':'no-store'}});
+  const events = incoming.filter(event=>!isSankalpaPreviewChannel(event));
+  const result = events.length>0 || previews.length===0
+    ? await database.rpc('orbita_ingest',{p_app_id:env.ORBITA_META_APP_ID,p_events:events})
+    : {added:0};
+  return Response.json({received:true,added:result.added+preview.added},{headers:{'Cache-Control':'no-store'}});
 }

@@ -1,4 +1,5 @@
 import {sealCredentials,openCredentials} from './security.mjs';
+import {sankalpaPreviewChannel} from './sankalpa-preview-channel.mjs';
 export function createCommerceStore(database,key,app) {
  const seal=(value,scope,id)=>sealCredentials(value,key,scope,id);
  const open=(value,scope,id)=>openCredentials(value,key,scope,id);
@@ -29,7 +30,9 @@ export function createCommerceStore(database,key,app) {
   },
   async inbox(tenant) {
    const rows=await database.rpc('orbita_commerce_inbox',{p_tenant_id:tenant});
-   return Promise.all(rows.map(async r=>({channelId:r.channel_id,held:r.held,needsHuman:r.needs_human,delivery:r.delivery,
+   return Promise.all(rows.map(async r=>({id:r.id,channelId:r.channel_id,held:r.held,needsHuman:r.needs_human,delivery:r.delivery,
+     previewChannel:r.phone_number_id===sankalpaPreviewChannel.phoneNumberId,
+     awaitingReply:r.awaiting_reply??(!r.held&&['preview','expired','pending','rejected'].includes(r.delivery)),
      message:await open(r.body,'orbita-inbound-v1',`${app}:${r.phone_number_id}:${r.provider_id}`)})));
   },
   async reviewClaim(tenant,id,revision,owner,review) {

@@ -1,8 +1,11 @@
+import { isSofiaMetaTrial, prepareSofiaMetaTrial, outboundReply } from './sofia-trial/index.mjs';
 import {openCredentials,canonicalPhone} from './security.mjs';
 import {classify,intentRequest,MODEL} from './jev.mjs';
 import {createSankalpaConnector,prepareSankalpaReply} from './sankalpa.mjs';
 import {prepareCommerceReply,createCommerceConnector,commerceStoreFor} from './commerce.mjs';
+import {sankalpaPreviewChannel} from './sankalpa-preview-channel.mjs';
 export async function sendReply(job, reply, credentials, fetcher = fetch) {
+  if (job.phoneNumberId === sankalpaPreviewChannel.phoneNumberId) return {status:'rejected',error:'PREVIEW_ONLY'};
   const age = Date.now()-Date.parse(job.message.receivedAt);
   if (!Number.isFinite(age) || age < -300000 || age >= 24*60*60*1000) return {status:'expired',error:'REPLY_WINDOW_CLOSED'};
   if (!/^\d{6,30}$/.test(job.phoneNumberId) || !/^\d{10,15}$/.test(canonicalPhone(job.message.from))) throw new Error('SEND_CONTEXT_INVALID');
@@ -12,7 +15,7 @@ export async function sendReply(job, reply, credentials, fetcher = fetch) {
     response = await fetcher(`https://graph.facebook.com/v25.0/${job.phoneNumberId}/messages`, {method:'POST',redirect:'error',
       headers:{Authorization:`Bearer ${credentials.metaAccessToken}`,'Content-Type':'application/json'},
       body:JSON.stringify({messaging_product:'whatsapp',recipient_type:'individual',to:canonicalPhone(job.message.from),
-        context:{message_id:job.message.id},type:'text',text:{preview_url:false,body:reply.slice(0,4000)}}),signal:AbortSignal.timeout(10000)});
+        context:{message_id:job.message.id},...(isSofiaMetaTrial(job)?outboundReply(reply):{type:'text',text:{preview_url:false,body:reply.slice(0,4000)}})}),signal:AbortSignal.timeout(10000)});
     const result = await response.json();
     if (!response.ok) return {status:response.status >= 500?'unknown':'rejected',error:'META_SEND_FAILED',code:Number.isSafeInteger(result?.error?.code)?result.error.code:null};
     const messageId = result?.messages?.[0]?.id;
@@ -34,8 +37,16 @@ export async function runOneJob(env, database, {fetcher=fetch}={}) {
       if(context.held){await database.rpc('orbita_commerce_skip',{p_message_id:job.id,p_owner:owner});return {processed:1,status:'held'};}
     }
     const credentials = await openCredentials(job.credentials,env.ORBITA_CREDENTIAL_KEY,job.tenantId,job.channelId);
+    let reply = job.reply;
+    if (!reply && isSofiaMetaTrial(job)) {
+      const result = await prepareSofiaMetaTrial(job, { env, database, owner, credentials, fetcher, store: commerceStoreFor(database,env) });
+      if (result?.held) return {processed:1,status:'held'};
+      if (!result?.reply) throw Error('SOFIA_META_TRIAL_REPLY_REQUIRED');
+      reply = result.reply;
+      await database.rpc('orbita_prepare_reply',{p_message_id:job.id,p_owner:owner,p_reply:reply});
+    }
     let decision = job.decision;
-    if (!job.reply && !decision && !job.message.mediaId && job.message.body && job.jevEnabled) {
+    if (!reply && !decision && !job.message.mediaId && job.message.body && job.jevEnabled) {
       const estimateTokens = new TextEncoder().encode(JSON.stringify(intentRequest(job.message.body,job.tenantName))).length+512;
       const reservation = await database.rpc('orbita_reserve_usage',{p_message_id:job.id,p_owner:owner,p_tokens:estimateTokens});
       if (reservation) {
@@ -44,7 +55,6 @@ export async function runOneJob(env, database, {fetcher=fetch}={}) {
         await database.rpc('orbita_save_decision',{p_message_id:job.id,p_owner:owner,p_decision:decision});
       } else decision = {status:'budget_blocked',model:MODEL,routable:false};
     }
-    let reply = job.reply;
     if (!reply) {
       if (job.connector === 'sankalpa-guided-v1') {
         if (env.ORBITA_COMMERCE_ENABLED==='true') {

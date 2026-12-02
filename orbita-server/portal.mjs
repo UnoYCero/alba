@@ -2,6 +2,8 @@ import {boundedBody,equalSecret,openCredentials} from './security.mjs';
 import {isPublishedProduction} from './netlify-runtime.mjs';
 import {commerceStoreFor,createCommerceConnector} from './commerce.mjs';
 import {portalPage} from './portal-page.mjs';
+import {latestReplyTarget,prepareReplyPreview} from './reply-preview.mjs';
+import {isSankalpaPreviewChannel,sankalpaPreviewChannel} from './sankalpa-preview-channel.mjs';
 const ROOT='/orbita/panel',ORIGIN='https://albavision.tech',COOKIE='orbita_portal';
 const uuid=s=>/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i.test(s||'');
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY',
@@ -55,7 +57,16 @@ export function createPortalHandler({env,database,fetcher=fetch,now=Date.now,pro
    const tenant=admin?(body?.tenantId||selected):s.account.tenantId,store=commerceStoreFor(database,env);
    if(route==='/session'&&request.method==='GET')return json({name:s.account.name,role:role(s.account),tenantId:admin?null:tenant,csrf:s.csrf,commerceEnabled});
    if(route==='/logout'&&request.method==='POST')return json({signedOut:true},200,{'Set-Cookie':cookie('')});
-   if(route==='/agents'&&request.method==='GET')return json(await database.rpc('orbita_management_summary',{p_tenant_id:admin?null:tenant}));
+   if(route==='/agents'&&request.method==='GET'){
+    const summary=await database.rpc('orbita_management_summary',{p_tenant_id:admin?null:tenant});
+    const sankalpa=summary.tenants?.find(row=>row.id===sankalpaPreviewChannel.tenantId);
+    if(sankalpa&&env.ORBITA_SANKALPA_PREVIEW_ENABLED==='true'){
+     const channelId=await database.rpc('orbita_preview_channel_id',{p_tenant_id:sankalpa.id});
+     const channel=sankalpa.agents?.find(row=>row.id===channelId);
+     if(channel)channel.previewOnly=true;
+    }
+    return json(summary);
+   }
    if(['/tenant-settings','/clients'].includes(route)&&!admin)return json({error:'ADMIN_REQUIRED'},403);
    if(route==='/clients'&&request.method==='POST') {
     if(Object.keys(body).some(k=>!['name','slug','budgetUsd'].includes(k))||typeof body.name!=='string'||!body.name.trim()||body.name.length>80||!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(body.slug||'')||
@@ -70,6 +81,10 @@ export function createPortalHandler({env,database,fetcher=fetch,now=Date.now,pro
    if(route==='/agent-state'&&request.method==='POST') {
     if(!admin&&body.jevEnabled!==undefined)return json({error:'ADMIN_REQUIRED'},403);
     if(Object.keys(body).some(k=>!['tenantId','channelId','enabled','jevEnabled'].includes(k))||!uuid(body.channelId)||typeof body.enabled!=='boolean'||(body.jevEnabled!==undefined&&typeof body.jevEnabled!=='boolean'))return json({error:'INVALID_AGENT'},400);
+    if(tenant===sankalpaPreviewChannel.tenantId&&body.enabled){
+     const channel=await database.rpc('orbita_operator_channel',{p_id:body.channelId});
+     if(channel?.tenantId===tenant&&isSankalpaPreviewChannel(channel))return json({error:'PREVIEW_ONLY'},409);
+    }
     return json(await database.rpc('orbita_management_agent',{p_tenant_id:tenant,p_channel_id:body.channelId,p_enabled:body.enabled,p_jev_enabled:body.jevEnabled??null,p_actor:s.account.id}));
    }
    if(route==='/requests'&&request.method==='GET')return json({requests:await store.list(tenant)});
@@ -78,6 +93,25 @@ export function createPortalHandler({env,database,fetcher=fetch,now=Date.now,pro
     const channel=url.searchParams.get('channel');if(!uuid(channel))return json({error:'INVALID_CHANNEL'},400);
     const sender=url.searchParams.get('sender');if(sender!==null && !/^\d{10,15}$/.test(sender))return json({error:'INVALID_CONVERSATION'},400);
     return json({messages:await store.conversations(tenant,channel,sender)});
+   }
+   if(route==='/reply-preview'&&request.method==='POST') {
+    if(tenant!==sankalpaPreviewChannel.tenantId)return json({error:'TENANT_FORBIDDEN'},403);
+    if(Object.keys(body).some(k=>!['tenantId','channelId','sender','messageId'].includes(k))||
+     !uuid(body.channelId)||!uuid(body.messageId)||typeof body.sender!=='string'||!/^\d{10,15}$/.test(body.sender))
+     return json({error:'INVALID_CONVERSATION'},400);
+    const {channelId,sender,messageId}=body;
+    const channel=await database.rpc('orbita_operator_channel',{p_id:channelId});
+    if(channel?.tenantId!==tenant)return json({error:'TENANT_FORBIDDEN'},403);
+    const messages=await store.conversations(tenant,channelId,sender);
+    if(latestReplyTarget(messages)?.id!==messageId)return json({error:'PREVIEW_STALE'},409);
+    try {
+     const credentials=await openCredentials(channel.credentials,env.ORBITA_CREDENTIAL_KEY,tenant,channel.id);
+     const draft=await prepareReplyPreview({tenant,channel:channel.id,messages,env,credentials,fetcher});
+     if(!draft)return json({error:'PREVIEW_UNAVAILABLE'},503);
+     const current=await store.conversations(tenant,channelId,sender);
+     if(latestReplyTarget(current)?.id!==messageId)return json({error:'PREVIEW_STALE'},409);
+     return json({draft});
+    }catch{return json({error:'PREVIEW_UNAVAILABLE'},503);}
    }
    if(route==='/hold'&&request.method==='POST') {
     if(!uuid(body.channelId)||typeof body.sender!=='string'||!/^\d{10,15}$/.test(body.sender)||typeof body.held!=='boolean')return json({error:'INVALID_CONVERSATION'},400);
