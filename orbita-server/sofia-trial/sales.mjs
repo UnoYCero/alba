@@ -109,7 +109,7 @@ const acceptsMenu=text=>/^(?:si[, ]+)?(?:(?:(?:quiero|quisiera|me gustaria) (?:v
 const declinesMenu=text=>/^(?:no|no gracias|ahora no|todavia no|no[, ]+(?:quiero|me interesa) ver (?:el |ese )?menu(?: anterior)?)[.!\s]*$/.test(text);
 function catalogView(text,focused){
  if(/\b(?:no hay|ya no hay|ya no tienen|ya no dan|sigue habiendo|siguen dando|hay) servicio\b|\bsiguen (?:operando|trabajando)\b/.test(text))return 'service';
- if(/\bcuando\b.*\b(?:pedir|abren|sale|publican)\b.*\b(?:la otra semana|la semana que viene|la proxima semana)\b/.test(text))return 'next';
+ if(/\bcuando\b.*\b(?:pedir|abre[n]?|sale|publica[n]?)\b.*\b(?:la otra semana|la semana que viene|la proxima semana)\b/.test(text))return 'next';
  if(/\b(?:proxima semana|semana (?:que viene|siguiente))\b/.test(text)&&(focused||mentionsMenu(text)))return 'next';
  if((focused||mentionsMenu(text))&&/\b(?:el que viene|menu (?:que viene|siguiente|proximo)|proximo menu|cuando (?:sale|publican|abren|se publica|estara))\b/.test(text))return 'next';
  if(mentionsMenu(text)&&/\b(?:anterior|pasado|de referencia)\b/.test(text)&&!/\bno (?:quiero|me interesa)\b/.test(text))return 'previous';
@@ -190,7 +190,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  const save=async (reply,kind,followUp)=>{
   const question=followUp??(state.stage==='review'?(reviewQuestions[state.review?.reason]??'¿Qué otro detalle te gustaría que el equipo tome en cuenta?'):
    state.stage==='payment'?'¿Qué te gustaría aclarar sobre el pago de tu pedido?':'¿Qué más te gustaría que revisemos?');
-  if(isSofia){
+  if(isSofia&&followUp!==false){
    const closing=withClosingQuestion(reply,question);
    const adapted=await adapt(closing.reply,kind,{frustrated});
    const finalReply=adapted===closing.reply?closing:withClosingQuestion(adapted,question);
@@ -203,7 +203,8 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   await persist();return {reply,alert:pendingAlert()};
  };
  const handoff=async(reason,reply)=>{state.review={reason,messageId:job.message.id,requestedAt:new Date(clock()).toISOString()};
-  state.stage='review';await database.rpc('orbita_handoff',{p_message_id:job.id,p_owner:owner});return save(reply);};
+  state.stage='review';await database.rpc('orbita_handoff',{p_message_id:job.id,p_owner:owner});
+  return save(reply,undefined,reason==='customer_request'?false:undefined);};
  const requestOrderConfirmation=(reply,needsExplicit=false)=>{
   delete state.confirmationInterrupted;
   state.orderConfirmationTurn=state.conversationTurn;
@@ -241,7 +242,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
  const salutation=cleanTurn(t);
  const greeting=/^(?:hol+a+|holi+s?|hey|buenas|buenos dias|buenas tardes|buenas noches)$/.test(salutation);
  const thanks=/^(?:(?:muchas |mil )?gracias)(?: por (?:todo|la ayuda|tu ayuda|la informacion))?$/.test(salutation);
- const goodbye=/^(?:(?:muchas |mil )?gracias[, ]+)?(?:adios|hasta luego|hasta pronto|nos vemos|bye|que tengas (?:un )?(?:buen dia|buena noche|buena tarde|excelente dia))$/.test(salutation);
+ const goodbye=/^(?:(?:muchas |mil )?gracias(?: por (?:todo|la ayuda|tu ayuda|la informacion))?[, ]+)?(?:adios|hasta luego|hasta pronto|nos vemos|bye|ya con eso|eso es todo|que tengas (?:un )?(?:buen dia|buena noche|buena tarde|excelente dia))$/.test(salutation);
  const idle=activityAt-state.lastActivityAt>draftIdleMs;
  if(checkoutStages.has(state.stage)&&(greeting||thanks||goodbye||idle)){
   state.pausedStage=state.stage;state.stage='paused';
@@ -252,7 +253,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   delete state.offeredMenu;delete state.offeredPurchase;
   delete state.catalogFocus;delete state.archiveOffer;
   delete state.lastQuotedPackageCount;
-  if(goodbye)return save('¡Gracias por escribirnos! Que tengas un excelente día 💚',undefined,'¿Te queda alguna duda antes de despedirnos?');
+  if(goodbye)return save('¡Gracias por escribirnos! Que tengas un excelente día 💚',undefined,false);
   if(thanks)return save('¡Con mucho gusto! 😊');
   if(state.cityId||state.conversationTurn>1)return save(isSofia?'¡Qué gusto leerte de nuevo! 😊 ¿En qué te puedo ayudar hoy?':'¡Hola de nuevo! ¿En qué te puedo ayudar?');
   const hello=isSofia?'¡Hola! 👋 Soy Sofía de Sankalpa. Qué gusto saludarte.':`¡Hola! Soy el asistente de ${profile.businessName}.`;
@@ -299,7 +300,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   if(checkoutStages.has(state.stage)&&!state.order){state.pausedStage=state.stage;state.stage='paused';}
   state.purchaseOfferDeclined=true;
   delete state.offeredMenu;delete state.offeredPurchase;delete state.awaitingPackageQuote;delete state.confirmationInterrupted;
-  return save(state.stage==='paused'?'Claro, dejamos tu selección en pausa. Puedes retomarla cuando quieras.':'Claro, con calma 😊 Si te surge alguna duda, aquí estoy.');
+  return save(state.stage==='paused'?'Claro, dejamos tu selección en pausa. Puedes retomarla cuando quieras.':'Claro, con calma 😊 Si te surge alguna duda, aquí estoy.',undefined,false);
  }
  if(state.stage==='discovery'&&state.purchaseOfferDeclined&&yes(text))return save('Claro 😊 Aquí estoy si te surge alguna duda.');
  if(/\b(?:quiero|quisiera|me gustaria) (?:pedir|comprar|ordenar)\b/.test(t)){
@@ -326,7 +327,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    return handoff('payment_status','No puedo verificar ese pago desde este chat. Dejé tu caso para que el equipo revise qué pasó con el pedido.');
   }
   state.paymentInquiryTurn=state.conversationTurn;
-  return save('Entiendo. ¿Tienes el folio del pedido a la mano? Con eso el equipo podrá localizarlo más fácilmente.');
+  return save('Entiendo que te preocupe que tu pedido no haya llegado. Con el folio, el equipo podrá localizarlo más fácilmente. ¿Lo tienes a la mano?');
  }
  if(/\b(?:guarnici[oó]n|adicional|extra)\b.*\b(?:aparte|por separado)\b/.test(t)&&/\b(?:puedo|se puede|tiene que)\b/.test(t))
   return profile.faq.adicionales?save(profile.faq.adicionales):handoff('product_question','No tengo confirmado si la guarnición se puede pedir por separado. Dejé la pregunta para que el equipo la revise.');
@@ -415,11 +416,12 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
   return save(wantsMenu&&branch.menuImage?.menuId===menu.id?menuImageReply(branch.menuImage.url,message):message,undefined,'¿Cuántos paquetes te gustaría consultar?');
  }
  const coverageFollowUp=state.coverageTurn&&state.coverageTurn.cityId===state.cityId&&state.conversationTurn-state.coverageTurn.turn<=2;
+ const cityAnswer=salutation.replace(/^(?:si[, ]+)?(?:es en |en |soy de |estoy en )?/,'');
+ const cityOnly=cityJustSelected&&(yes(text)||branch&&[branch.id,branch.name,...branch.aliases].some(name=>normalize(name)===cityAnswer));
  const followUpZone=coverageFollowUp&&/^(?:y )?(?:a|en|hasta)\s+(?!(?:cuanto|que)\b)\S/.test(salutation);
  const followUpPostal=coverageFollowUp&&state.coverageTurn.needsPostal&&/^\d{5}$/.test(salutation);
  const pendingCoverage=state.pendingCoverage;
- const zoneQuery=cityJustSelected&&pendingCoverage&&state.conversationTurn-pendingCoverage.turn<=3&&
-  (yes(text)||[branch.id,branch.name,...branch.aliases].some(value=>normalize(value)===salutation.replace(/^(?:en |soy de |es en |estoy en )/,'')))
+ const zoneQuery=cityOnly&&pendingCoverage&&state.conversationTurn-pendingCoverage.turn<=3
   ?pendingCoverage.text:t;
  if(deliveryZoneRequest.test(zoneQuery)||deliveryPriceRequest.test(zoneQuery)||followUpZone||followUpPostal){
   interruptConfirmation();
@@ -694,8 +696,6 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    await database.rpc('orbita_save_decision',{p_message_id:job.id,p_owner:owner,p_decision:decision});
   }else plan=fallbackPlan(text);
  }
- const cityAnswer=t.replace(/^(?:si[, ]+)?(?:es en |en |soy de |estoy en )/,'').replace(/[.!]+$/,'');
- const cityOnly=cityJustSelected&&(yes(text)||branch&&[branch.id,branch.name,...branch.aliases].some(name=>normalize(name)===cityAnswer));
  if(cityOnly&&state.pendingTopic&&!['comprar','cantidad'].includes(plan.topic)){plan.topic=state.pendingTopic;delete state.pendingTopic;}
  const asksPolicy=/[¿?]|\b(?:puedo|podemos|se puede|es posible|hacen|manejan|ofrecen|tienen|quisiera saber|su comida|soy celiac)\b/.test(t);
  const directChange=/\b(?:cambia|quita|retira|elimina)\s+(?:mi|mis|el|la)\b/.test(t);
@@ -737,7 +737,7 @@ export async function prepareSalesReply(job,{env,database,owner,connector,store,
    const price=priceRequest?`Aún no tengo un precio confirmado para el próximo menú de ${branch.name}. `:'';
    const timing=nextOpening?`Según el calendario de ${branch.name}, los pedidos del próximo menú abren el ${nextOpening}.`:
     `Todavía no tengo una fecha confirmada para el próximo menú de ${branch.name}.`;
-   return save(price+timing);
+   return save(price+timing,undefined,nextOpening?'¿Te explico cómo pedir cuando abra?':false);
   }
   if(view==='service'){
    const service=`El servicio de ${profile.businessName} es semanal.`;

@@ -9,12 +9,42 @@ import { sendReply } from '../orbita-server/engine.mjs';
 import { createPortalHandler } from '../orbita-server/portal.mjs';
 import { commerceStoreFor } from '../orbita-server/commerce.mjs';
 import { sankalpaPreviewChannel } from '../orbita-server/sankalpa-preview-channel.mjs';
+import { prepareReplyPreview } from '../orbita-server/reply-preview.mjs';
 
 const { tenantId, phoneNumberId, wabaId } = sankalpaPreviewChannel;
 const channelId = '11111111-0000-4000-8000-000000000001';
 const siteBase = 'https://lajstcbseugkjmkasnjd.supabase.co/functions/v1/orbita-integration';
 const metaSecret = 'synthetic-webhook-signature-test';
 const origin = 'https://albavision.tech';
+
+test('the draft uses the Sofía model on the latest turn and keeps prior delivered text',async()=>{
+  const replies=[];
+  const row=(id,body,reply)=>({id,reply,direction:'customer',delivery:'preview',
+    message:{id,body,from:sender,receivedAt:new Date().toISOString()}});
+  const messages=[row('latest','Oye, ¿cómo funciona Sankalpa?'),row('earlier','Hola','¡Hola de parte de Sankalpa!')];
+  const env={ORBITA_CREDENTIAL_KEY:'ab'.repeat(32),ORBITA_OPENAI_API_KEY:'fixture-not-an-api-key',
+   ORBITA_SALES_PROFILES:JSON.stringify({[tenantId]:{
+    version:1,mode:'production',businessName:'Sankalpa',branches:[{id:'cdmx',name:'CDMX',aliases:[]}],
+    faq:{funcionamiento:'Ofrecemos menús semanales en Sankalpa.'},capabilities:{},
+   }})};
+  const draft=await prepareReplyPreview({tenant:tenantId,channel:channelId,messages,env,credentials:{siteBase,siteToken:'fixture'},
+    fetcher:async(url,options)=>{
+      assert.equal(String(url),'https://api.openai.com/v1/responses');
+      const request=JSON.parse(options.body);
+      replies.push(request);
+      const plan={topic:'funcionamiento',reply:'Te cuento cómo funciona.'};
+      return Response.json({object:'response',status:'completed',model:request.model,
+        output:[{type:'message',role:'assistant',content:[{type:'output_text',text:JSON.stringify(plan)}]}],
+        usage:{input_tokens:42,output_tokens:13}});
+    }});
+  assert.equal(replies.length,1);
+  assert.equal(replies[0].model,'gpt-6-luna');
+  assert.equal(replies[0].store,false);
+  const input=JSON.parse(replies[0].input[0].content);
+  assert.equal(input.history.at(-1).text,'¡Hola de parte de Sankalpa!');
+  assert.equal(draft.messageId,'latest');
+  assert.match(draft.text,/menús semanales/);
+});
 
 function webhook(field, detail) {
   const payload = JSON.stringify({ object: 'whatsapp_business_account', entry: [{
