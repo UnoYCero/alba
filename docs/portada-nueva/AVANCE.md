@@ -77,3 +77,9 @@ Regeneré sólo la portada con `python scripts/version-en/generar_en.py --portad
 Axe no detectó infracciones en los cuatro anchos. Revisé teclado, contraste de la paleta, lectura simulada con Guidepup en los dos idiomas, menos movimiento y respaldo ante fallos. El menú móvil indica el capítulo sin necesidad de abrirlo. Corregí el retorno de las imágenes al terminar una descarga lenta, la óptica de la imagen quieta y la espera de las imágenes para las capturas. Las cuatro transiciones de producto se activaron en Chrome. El revisor de diseño se usó sólo para leer las capturas.
 
 Queda validar con lector de pantalla de sistema, audífonos y teléfonos físicos. En 360 px la portada animada ocupa unas 8,4 pantallas. Para conservar la legibilidad y los dos intervalos de 60 svh, preferí aceptar ese largo y dejar una propuesta en la revisión. Sigue el PR en borrador.
+
+## Fase 6 · PR en borrador · 12 de diciembre
+
+Abrí el [PR 54](https://github.com/UnoYCero/alba/pull/54) desde `maxmerida77/alba:portada-nueva` hacia `UnoYCero/alba:main`. La rama local sigue la del fork. Revisé el destino de escritura y la lista de cambios frente a la base. No aparece ningún archivo de las guías locales, Órbita o Netlify. No hubo despliegue.
+
+Quedan para Max y Alan el titular, la mención de ACLAI SPACE y el uso y destino de Quarks. Alan revisa el rediseño y Max decide sobre la vista previa. El PR queda en borrador.
