@@ -63,3 +63,9 @@ Al cruzar el titular, los puntos bajan de intensidad. La luz más larga deja una
 El ojo se abre durante 1,1 s una vez por sesión y se puede saltar. El desplazamiento guía las formas, la retícula, el trazo y la luz. El imán tarda 1,3 s. Sumé inclinación limitada a 2,5°, lectura opcional con el audio existente, palabras que ganan contraste y puertas que responden al foco. Para el ajuste 8 conecté cada título con la firma de su página mediante cuatro líneas de CSS en cada destino. Se conservan los enlaces normales.
 
 GSAP y ScrollTrigger 3.15.1 se sirven localmente al empezar a bajar. Lenis 1.3.30 se limita a equipos sin tacto y con puntero fino. Ante un salto largo manda la posición real del navegador para que la imagen alcance al texto. En Chrome comprobé el salto de apertura, el enlace a UNBLIND, el indicador de capítulo y la activación y detención de audio. Al activar menos movimiento se retiraron Lenis y el lienzo. Queda revisar en dispositivos físicos el giro y la escucha con audífonos.
+
+## Fase 4 · Historia, puertas e inglés · 12 de diciembre
+
+Completé las cinco fotos con una capa de puntos y recuadros manuales, un lente de 120 px y «Ver como Alba» para teclado y tacto. «También hacemos», las menciones de la historia y el pie conservan sus enlaces. El mensaje de cada puerta queda visible desde antes del toque, para que se sepa qué abrirá WhatsApp.
+
+Regeneré sólo la portada con `python scripts/version-en/generar_en.py --portada`. Las 114 cadenas tienen correspondencia. En Chrome comprobé los cinco controles de foto por idioma, el selector y los ocho mensajes frente a sus enlaces, sin enviarlos. El detector de español señala el selector ES intencional y una cita previa de UNBLIND. Se conserva el nombre de revisión en una variable y el destino de Labs. Falta la revisión conjunta.

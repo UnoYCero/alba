@@ -126,3 +126,15 @@ if (location.protocol !== "file:" && "speechSynthesis" in window && "AudioContex
   document.addEventListener("visibilitychange", () => { if (document.hidden) detenerAudio(); });
   addEventListener("pagehide", detenerAudio);
 }
+
+if ("IntersectionObserver" in window && location.protocol !== "file:") {
+  const fotos = new IntersectionObserver(entradas => {
+    for (const { target, isIntersecting } of entradas) {
+      if (!isIntersecting) continue;
+      fotos.unobserve(target);
+      import("./portada-lente.js").then(({ prepararLente }) => prepararLente(target, ingles))
+        .catch(() => { /* Si falta la capa ilustrada se conserva la foto original. */ });
+    }
+  }, { rootMargin: "75% 0px" });
+  document.querySelectorAll(".historia .equipo img, .hitos img").forEach(img => fotos.observe(img));
+}

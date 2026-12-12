@@ -26,6 +26,8 @@ PAGINAS = {
 }
 
 WA = {
+    "Hola, me interesa IA Local.": "Hi, I’m interested in local AI.",
+    "Hola, busco una solución a la medida.": "Hi, I’m looking for a custom solution.",
     "Hola, vengo de albavision.tech y me gustaría colaborar con Alba Labs.": "Hi, I'm coming from albavision.tech and I'd like to collaborate with Alba Labs.",
     "Hola, vengo de albavision.tech y me gustaría platicar.": "Hi, I'm coming from albavision.tech and I'd like to talk.",
     "Hola, vengo de albavision.tech y me interesa UNBLIND.": "Hi, I'm coming from albavision.tech and I'm interested in UNBLIND.",
@@ -61,6 +63,9 @@ def raiz(url, carpeta):
 
 def selector(html, a_href, lang_otro, texto_corto, texto_largo):
     """Agrega el cambio de idioma al menú flotante y al menú del celular."""
+    if 'class="idioma"' in html:
+        return re.sub(r'<a class="idioma"[^>]*>EN</a>',
+                      f'<a class="idioma" href="{a_href}" hreflang="{lang_otro}" lang="{lang_otro}" aria-label="{texto_corto} · {texto_largo}">{texto_corto}</a>', html, count=1)
     corto = f'<a class="nav-idioma" href="{a_href}" hreflang="{lang_otro}" lang="{lang_otro}" aria-label="{texto_largo}">{texto_corto}</a>'
     largo = f'<a href="{a_href}" hreflang="{lang_otro}" lang="{lang_otro}">{texto_largo}</a>'
     html, n = re.subn(r'(\s*)(<button class="nav-toggle")', lambda m: f"{m.group(1)}{corto}{m.group(1)}{m.group(2)}", html, count=1)
@@ -114,10 +119,14 @@ def traducir(origen, destino, es_pub, en_pub):
     # Vision Ops en inglés
     html = html.replace('href="https://ops.albavision.tech"', 'href="https://ops.albavision.tech/en"')
     # Mensajes de WhatsApp en inglés
+    mensajes = dict(WA)
+    if origen == "index.html":
+        html = re.sub(r'href="/(unblind|albalabs|visionops|surfaceops|orbita)/"', r'href="/en/\1/"', html)
+        mensajes.update((es, en) for es, en in zip(es_txt, en_txt) if es.startswith("Hola,"))
     def wa(m):
         texto = up.unquote(m.group(1))
-        assert texto in WA, f"falta traducir el mensaje de WhatsApp: {texto}"
-        return "wa.me/525616908570?text=" + up.quote(WA[texto], safe="")
+        assert texto in mensajes, f"falta traducir el mensaje de WhatsApp: {texto}"
+        return "wa.me/525616908570?text=" + up.quote(mensajes[texto], safe="")
     html = re.sub(r'wa\.me/525616908570\?text=([^"]+)', wa, html)
 
     html = html.replace("assets/surfaceops/compartir-es.jpg", "assets/surfaceops/compartir-en.jpg")
@@ -147,6 +156,8 @@ def preparar_espanol(origen, es_pub, en_pub):
 
 
 if __name__ == "__main__":
+    if "--portada" in sys.argv:
+        PAGINAS = {"index.html": PAGINAS["index.html"]}
     for origen, (destino, es_pub, en_pub) in PAGINAS.items():
         faltan = traducir(origen, destino, es_pub, en_pub)
         print(destino, "· sin colocar:", faltan if faltan else "ninguno")
