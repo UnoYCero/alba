@@ -72,6 +72,8 @@ JavaScript y entre 5 y 33 ms por cuadro, aun sin tarjeta gráfica.
 
 ## Veredicto
 
+**Max dio el OK el 12-dic-2026 («OK, con ajustes»).** Codex sigue con la fase 2 y las siguientes.
+
 **OK para seguir a la fase 2**, con estos nueve ajustes como parte de ella. Los ajustes 1 a 3 son
 los que hacen que el viaje se sienta de primer nivel; no hace falta otra parada para verlos: se
 revisan con las capturas de la fase 5.
