@@ -29,6 +29,10 @@ Borrador para el OK de Max, 12-dic-2026. Sale de una entrevista de cinco rondas 
 | Quarks: dónde vive | **Pendiente.** Mientras tanto, la portada enlaza a la página de Labs de hoy (`/albalabs/`) |
 | Idiomas | **El español es la fuente** y el inglés se genera con `scripts/version-en/` |
 | Lo que no | **Líneas o cortes** entre secciones, **lo que se ve hecho con IA** (degradados de adorno, cajitas, íconos genéricos, frases de folleto) y **etiquetas o números arriba** de cada sección |
+| Estilo del 3D | **Puntos que se transforman:** una sola nube de puntos que pasa de la calle a los lentes y a la cocina |
+| Efectos de luz | **Brillo sólo en lo que se enciende** (lo que UNBLIND o Alba reconoce); en celular, un brillo que no cuesta |
+| Cursor y dedo | **El lente de Alba:** sobre las fotos, el cursor muestra cómo ve Alba; en el viaje, inclina un poco la cámara |
+| Revisión | **Guion visual primero:** Codex entrega cuadros y un prototipo del movimiento; Max aprueba y luego construye |
 
 ## Por qué se rehace (la portada de hoy)
 
@@ -181,6 +185,91 @@ El pie de hoy, ajustado al sistema nuevo, sólo en la portada.
 - La escena fija no esconde texto: lo que dice cada capítulo es texto real, legible con lector de
   pantalla y en orden.
 
+## Diseño de interfaz, movimiento y 3D
+
+### El sistema de movimiento
+
+Todo vive en un solo lugar: variables de CSS y un archivo `movimiento.js` con los mismos valores.
+
+| Qué | Duración | Curva |
+|---|---|---|
+| Cursor encima o foco (enlaces, puertas) | 160 ms | Salida suave, la `--ease` de hoy: `cubic-bezier(.16,1,.3,1)` |
+| Interfaz (menú, pastillas, lente) | 320 ms | La misma |
+| Entrada de un texto | 600 a 800 ms, palabra por palabra con 60 a 90 ms entre una y otra | La misma |
+| Cambio de forma de los puntos | Va con el scroll (`scrub: 0.8`) | `cubic-bezier(.65,0,.35,1)` (entra y sale suave) |
+| El imán de Quarks | ~1.3 s | Un solo asentamiento, sin rebote doble |
+| La apertura del ojo | 3 s o menos, una vez por sesión | Salida suave |
+| El objeto que viaja | ~400 ms | Salida suave |
+
+**La coreografía:**
+
+- **Una cosa a la vez.** Primero se mueve el objeto, que explica; luego entra el texto, que confirma.
+- **Los textos** se encienden palabra por palabra (de tenue a pleno, como el origen de hoy). Nunca
+  letra por letra: se lee mal y estorba al lector de pantalla.
+- **Nada entra en diagonal** desde fuera de la pantalla. Sin parpadeos ni sacudidas.
+- **Con «menos movimiento»:** se ven los estados finales; los cambios de forma se vuelven fundidos de
+  200 ms; sin Lenis y sin inclinación de cámara.
+
+### El 3D: una sola nube de puntos que cambia de forma
+
+- **Una nube**, de unos 50 000 puntos en computadora y 20 000 a 25 000 en celular, que va tomando
+  formas:
+  1. **El ojo:** los trazos de `assets/simbolo.svg`, en puntos.
+  2. **La calle de UNBLIND:** la del generador de `unblind-recorrido.js`, más ligera.
+  3. **Los lentes de Quarks:** muestreados de la superficie de
+     `..lba-labs\lentes-labs\material\maqueta-patilla\labs-v5-patillas.glb`.
+  4. **La cocina de Vision Ops:** muestreada de `assets/visionops/restaurante.glb`.
+- **El cambio de forma** no es una línea recta de A a B. Cada punto sale con un pequeño retraso según
+  su lugar y se ondula a medio camino, como arena que se reacomoda. Se hace en el sombreador, con
+  dos posiciones por punto y una mezcla.
+- **Las formas se calculan antes, no en el navegador.** Un script del repo muestrea cada modelo y
+  guarda las posiciones en archivos chicos (`assets/portada/puntos-*.bin`, números de 16 bits). La
+  portada no descarga ni lee los GLB completos.
+- **El color:** azul claro `#8FB2FF` en reposo; papel `#F4F6FA` con brillo en lo que se reconoce.
+  Sin otros colores.
+- **El brillo:** en computadora, un resplandor suave sólo en los puntos encendidos (un umbral alto).
+  En celular, un halo dibujado en cada punto, sin pasada extra.
+- **La cámara:**
+  - entra por el centro del ojo;
+  - en cada capítulo se mueve lento y con calma;
+  - el cursor la inclina 2 o 3 grados;
+  - en Android también el giro del teléfono; en iPhone no se pide permiso, queda quieta.
+- **Lo que se dibuja encima es HTML:** recuadros, pastillas con nombres, lecturas como «Poste · 1.7
+  m · a tu derecha» y los recorridos de la cocina. Es el mismo lenguaje de la página de UNBLIND.
+- **Imágenes de respaldo:** una por capítulo, sacada de la escena real con Playwright, en WebP de
+  120 KB o menos.
+
+### La interfaz y cómo responde
+
+- **El lente de Alba.** Con mouse, sobre las fotos de la historia y del equipo, el cursor se vuelve
+  un lente redondo de unos 120 px.
+  - **Adentro se ve cómo vería Alba la foto:** la foto en puntos, con recuadros y nombres.
+  - **Los recuadros se marcan a mano** en un JSON por foto: no corre ninguna IA en la página. Lleva la
+    pastilla «Ilustración».
+  - **Con teclado o con el dedo,** un botón «Ver como Alba» en cada foto muestra la capa completa.
+- **El menú:** la pastilla de hoy. Durante el viaje marca el capítulo en el que vas; incluye «Saltar
+  el viaje».
+- **Las puertas son palabras grandes, no cajas.** Con el cursor encima o con el foco, la palabra se
+  corre unos píxeles y aparece debajo el mensaje que se va a abrir en WhatsApp («Hola, tengo un
+  negocio y…»). Así se sabe qué pasa antes de tocar.
+- **Sin pantalla de carga:** el texto aparece de inmediato y el 3D entra con un fundido de 600 ms
+  cuando está listo.
+- **El cursor es el normal del sistema,** salvo el lente sobre las fotos.
+- **Sonido opcional:** en el capítulo de UNBLIND, un «Escúchalo con audífonos» que reusa
+  `unblind-audio.js`, apagado por omisión. Nada suena solo.
+
+### Los recursos
+
+| Qué | Hay | Falta producir (Codex) |
+|---|---|---|
+| El ojo | `ojo.js`, `trazos-suaves.js`, `assets/simbolo.svg`, `assets/alba-vision-letras.webp` | Sus puntos (`puntos-ojo.bin`) |
+| UNBLIND | `unblind-recorrido.js` (el generador de la calle), `assets/unblind/calle-real.webp`, `assets/unblind/lentes.glb` | `puntos-calle.bin`, la frase y su lectura, el respaldo |
+| Quarks | `labs-v5-patillas.glb` y la identidad con el logo C10 en `..lba-labs\sitio-lentes\identidad\logoinal\` (se leen, no se tocan) | `puntos-quarks.bin`, el módulo que entra con imán, el respaldo |
+| Vision Ops | `assets/visionops/restaurante.glb`, `restaurante-caminos.json`, `restaurante-aerea.webp` | `puntos-cocina.bin`, los recorridos y el hallazgo encima, el respaldo |
+| La historia | `assets/hitos/*.webp`, `assets/equipo.webp`, `assets/logos/*` | Los JSON de recuadros del lente |
+| ACLAI SPACE | Su marca vive fuera de `alba-vision` | Sólo texto y enlace, sin logo, salvo que Max lo dé |
+| El guion visual | — | Los cuadros, el prototipo y `movimiento.md` (ver la ruta) |
+
 ## Rendimiento y técnica
 
 - **Lo primero que se pinta es el titular** (texto): nada de 3D antes. three.js se pide después de
@@ -256,11 +345,13 @@ El pie de hoy, ajustado al sistema nuevo, sólo en la portada.
 - La rama `unblind-audio-pro` es otro trabajo, sólo local: no la toques.
 - Cada fase cierra con un commit y una entrada en `docs/portada-nueva/AVANCE.md` (qué hiciste, qué
   mediste, qué falta).
+- **Hay una sola parada antes del PR:** al terminar el guion visual (fase 1b), espera el OK de Max.
 
 | Fase | Qué | Entrega |
 |---|---|---|
 | 0. Línea base | Instala en este proyecto las skills de `jakubkrehel/skills` y deja `design-taste-frontend` sólo como revisor, sin su `gate.mjs`. Mide la portada de hoy: Lighthouse móvil y escritorio, axe y capturas a 1440, 1024, 390 y 360 | `docs/portada-nueva/linea-base/` |
 | 1. La versión quieta | Las seis secciones con su contenido real, sin movimiento: el HTML, los estilos y el cielo pintado. Así debe verse con «menos movimiento». Propón 2 o 3 titulares | La portada leíble de punta a punta, con capturas |
+| 1b. El guion visual (**parada**) | Los cuadros de cada momento (1440 × 900 y 390 × 844), sacados de código y 3D reales, no de imágenes generadas. Un prototipo corto en `guion/prototipo.html`: la nube que pasa de la calle a los lentes y a la cocina, y el imán. `movimiento.md` con los valores. Espera el OK de Max | `docs/portada-nueva/guion/` |
 | 2. El viaje | Un lienzo 3D: el ojo → UNBLIND → Quarks → Vision Ops → amanece, con imágenes de respaldo y la versión ligera para celular | El viaje funcionando, con capturas por capítulo |
 | 3. El movimiento | GSAP ScrollTrigger, Lenis en computadora, la apertura del ojo y las View Transitions (con las líneas mínimas en UNBLIND y Vision Ops) | Los 8 momentos de la tabla |
 | 4. Lo demás | También hacemos, la historia, las puertas con sus mensajes de WhatsApp, el pie y el inglés generado | La página completa en ES y EN |
