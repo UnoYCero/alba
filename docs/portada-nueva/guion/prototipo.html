@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alba Vision · Ensayo de la nube de puntos</title>
+  <link rel="stylesheet" href="../../../public/portada.css">
+  <style>
+    body { min-height:100svh; display:grid; grid-template-rows:auto 1fr auto; align-items:center; }
+    header, footer { padding:24px var(--margen); }
+    header { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+    header img { width:150px; }
+    header a { font-size:16px; color:var(--claro); padding-block:10px; }
+    main { position:relative; display:grid; grid-template-columns:36% 62%; justify-content:space-between; align-items:center; }
+    h1 { font-size:clamp(42px,5vw,72px); }
+    #frase { margin-top:22px; max-width:29ch; font-size:clamp(20px,2vw,31px); font-style:italic; color:var(--claro); line-height:1.24; }
+    figure { position:relative; width:100%; aspect-ratio:1.28; display:grid; place-items:center; }
+    canvas, figure svg, figure img { position:absolute; width:100%; height:100%; inset:0; object-fit:contain; }
+    #foto { border-radius:16px; width:auto; max-width:100%; margin:auto; }
+    figcaption { position:absolute; bottom:2%; right:0; font-size:14px; background:var(--fondo); padding:5px 13px; border-radius:22px; }
+    footer { display:flex; align-items:center; gap:24px; padding-bottom:42px; }
+    button { background:var(--papel); color:var(--marino); font:inherit; border:none; border-radius:32px; min-width:142px; padding:10px 20px; cursor:pointer; }
+    input { min-width:0; flex:1; accent-color:var(--claro); height:44px; cursor:pointer; }
+    output { min-width:90px; font-variant-numeric:tabular-nums; font-size:16px; text-align:right; }
+    #aviso { color:var(--claro); }
+    [hidden] { display:none; }
+    @media(max-width:760px) {
+      main { grid-template-columns:1fr; gap:24px; }
+      figure { grid-row:1; aspect-ratio:1.12; max-height:45svh; }
+      header img { width:120px; }
+      header a { font-size:14px; }
+      footer { flex-wrap:wrap; gap:10px; padding-bottom:24px; }
+      input { order:-1; flex-basis:100%; }
+      output { margin-left:auto; }
+      #frase { margin-top:14px; min-height:3.8em; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="../../../public/assets/alba-vision-lockup-on-dark.webp" alt="Alba Vision">
+    <a href="index.html">Ver los cuadros</a>
+  </header>
+  <main class="ancho">
+    <div>
+      <h1>Alba Vision</h1>
+      <p id="frase">Más allá de lo visible.</p>
+      <p id="aviso" hidden>Vista quieta. Puedes recorrer los momentos con la barra.</p>
+    </div>
+    <figure>
+      <canvas aria-hidden="true"></canvas>
+      <img id="respaldo" alt="" src="../../../public/assets/portada/ojo.webp">
+      <svg aria-hidden="true" preserveAspectRatio="none"><path fill="none" stroke="#f4f6fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+      <img id="foto" hidden src="../../../public/assets/unblind/calle-real.webp" alt="Omar con su perro guía entre Max y Alan.">
+      <figcaption hidden></figcaption>
+    </figure>
+  </main>
+  <footer>
+    <button type="button">Reproducir</button>
+    <input type="range" min="0" max="12000" value="0" step="10" aria-label="Recorrer el guion">
+    <output>0,0 / 12 s</output>
+  </footer>
+  <script src="puntos.js"></script>
+  <script src="nube.js"></script>
+  <script src="prototipo.js"></script>
+</body>
+</html>

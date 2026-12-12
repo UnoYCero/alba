@@ -29,3 +29,19 @@ La altura es de 6,7 pantallas a 1440 × 900 y 7,1 a 390 × 844. A 360 × 800 se 
 3. **Empezamos con unos lentes.** Abre desde el origen humano. Le seguiría «Hoy desarrollamos visión artificial e IA para personas y negocios».
 
 El nombre para revisión se controla en `marcaModular` en `public/portada.js`. El contenido base dice Alba Labs y enlaza a `/albalabs/`. Antes de publicar quedan la búsqueda de marca, el destino de Quarks, el titular y la confirmación de Alan sobre ACLAI SPACE y el rediseño. El inglés se regenera en la fase 4.
+
+## Fase 1b · Guion visual · 12 de diciembre de 2026
+
+**En espera del OK de Max.** Revisar los [16 pares de cuadros](guion/index.html), el [ensayo interactivo](guion/prototipo.html) y los [tiempos y alternativas](guion/movimiento.md). El ensayo se abre en Chrome y se reproduce al pulsar el botón. Para ver el imán en detalle, recorrer de 6,9 a 8,2 segundos.
+
+El ensayo usa el símbolo de Alba, el generador de la calle, la foto de Omar, las patillas V5, el frente ilustrado de Quarks y el restaurante con su ruta a caja. La V5 sólo tiene patillas. El frente se tomó del grupo `Frente` de la escena de presentación de Alba Labs para que se reconozca el concepto completo. El módulo se separa hacia abajo y afuera para distinguirlo de la patilla incluso en celular.
+
+Comprobé las 32 imágenes en sus dos resoluciones, la carga de los enlaces del guion, reproducción completa de 12 segundos en Chrome, pausa, vuelta al inicio, barra, vista quieta y ausencia de errores de JavaScript durante el ensayo. Los WebP pesan 107 136 bytes para el ojo, 66 900 para la calle, 80 566 para los lentes y 105 196 para la cocina. Queda medir el rendimiento de la portada animada en la fase 5.
+
+### Decisiones de uso y rendimiento
+
+- El prototipo incluye 2,13 MB de datos para abrirlo desde el disco. Están fuera de la portada pública. Para el viaje conviene servir por separado los puntos precalculados de cada objeto. Descargar además los modelos completos duplicaría el trabajo y la transferencia.
+- La foto de UNBLIND y la vista aérea de Vision Ops están fuera de la primera pantalla de destino. Llevar a la persona hasta ellas saltaría el inicio de esas historias. Los cuadros ensayan la salida del objeto mediante un fundido sobre la llegada. En la fase 3 usar la transición compartida sólo si el destino está visible y mantener la navegación habitual en los demás casos.
+- El detector estático señaló posibles cruces de marino con marino y azul con azul claro en el cielo. La transición ocupa espacio libre. El contraste calculado sobre papel es 4,78 a 1 para azul y 15,24 a 1 para marino. Sobre noche, el azul claro da 9,47 a 1. Axe deja la comprobación del degradado para revisión manual. Repetirla en los estados animados.
+
+El siguiente paso autorizado después del OK es la fase 2. El PR en borrador desde el fork corresponde a la fase 6.
