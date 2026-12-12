@@ -1,5 +1,7 @@
 import { crearNube } from "./portada-nube.js";
 
+import { animar, tiempos } from "./movimiento.js";
+
 const formas = ["ojo", "calle", "quarks", "cocina"];
 const tramo = (n, a, b) => Math.max(0, Math.min(1, (n - a) / (b - a)));
 const suave = x => x * x * (3 - 2 * x);
@@ -59,7 +61,13 @@ export function montar() {
   let activo = false, fallo = false, listo = false;
   let centros, origen, destino, finViaje;
   let pendiente = 0, inicioIman = null, iman = 1;
-  let apertura = 1, giro = [0, 0];
+  let apertura = 1, giro = [0, 0], desplazamiento = null, detener;
+  function actualizar(estado) {
+    if ("y" in estado) desplazamiento = estado.y;
+    if ("apertura" in estado) apertura = estado.apertura;
+    if ("giro" in estado) giro = estado.giro;
+    solicitar();
+  }
   const cargar = indice => nube.cargar(formas[indice]);
 
   function medir() {
@@ -91,7 +99,9 @@ export function montar() {
     pendiente = 0;
     if (!activo || !listo) return;
     const y = scrollY;
-    const p = progreso(y);
+    // Los saltos de teclado y las anclas no deben esperar a la animación.
+    const p = progreso(desplazamiento == null || Math.abs(desplazamiento - y) > innerHeight * .25 ? y : desplazamiento);
+    capitulos.forEach((el, i) => el.classList.toggle("encendido", p >= i + .75 && p < i + 1.48));
     const salida = Math.max(0, y + innerHeight - finViaje);
     escenario.hidden = salida >= innerHeight;
     if (escenario.hidden) return;
@@ -109,7 +119,7 @@ export function montar() {
       iman = 1;
     } else if (p >= 1.78 && iman !== 0) {
       inicioIman ??= ahora;
-      const t = tramo(ahora - inicioIman, 0, 1300);
+      const t = tramo(ahora - inicioIman, 0, tiempos.iman);
       iman = 1 - suave(tramo(t, 0, .82)) - .018 * Math.sin(Math.PI * tramo(t, .82, 1));
       if (t < 1) solicitar();
       else iman = 0;
@@ -141,6 +151,7 @@ export function montar() {
 
   function pausar() {
     activo = false;
+    detener?.();
     cancelAnimationFrame(pendiente);
     pendiente = 0;
     document.body.classList.remove("con-nube", "respaldo");
@@ -160,6 +171,7 @@ export function montar() {
       document.body.classList.add("con-nube");
       medir();
       listo = true;
+      detener = animar(actualizar);
       solicitar();
       if (!puntos) {
         const proximos = new IntersectionObserver(entradas => {

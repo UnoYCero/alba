@@ -185,3 +185,8 @@ html.js .ub-recorrido:not(.fija):not(.corrida) .ub-acto:not(.ub-portada) { visib
   .fija .ub-acto, .fija .ub-acto.activo, .fija .ub-dicho span, .fija .ub-acto.activo .ub-dicho span { transition: opacity .3s; transform: none; }
   .ub-r-onda::before, .ub-r-onda::after { animation: none; opacity: .8; transform: scale(1.2); }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav-brand-hija { view-transition-name: nombre-unblind; }
+  ::view-transition-group(*) { animation-duration: 400ms; animation-timing-function: cubic-bezier(.16,1,.3,1); } }

@@ -57,3 +57,9 @@ Apliqué los ajustes 1 a 7. Emparejé regiones vecinas antes de exportar los pun
 Probé en Chrome a 1440 y 390 px con WebGL por software. [Calle](viaje/calle-1440.webp), [foto](viaje/foto-390.webp), [cámara separada](viaje/modulo-390.webp), [acople](viaje/lentes-1440.webp) y [cocina](viaje/cocina-390.webp). Se reproducen con `python scripts/portada/viaje.py viaje`. Cada forma ocupa 400 000 bytes en computadora y 192 000 en celular. Three.js se usa para preparar los datos. En la portada basta WebGL 2 y se evita descargar los modelos. Hay respaldo si falta aceleración o se pierde el contexto.
 
 Al cruzar el titular, los puntos bajan de intensidad. La luz más larga deja unas 7,1 pantallas en computadora y 8,1 en celular. Para acercarnos a siete se puede compactar el espacio entre bloques. Conservé el tamaño del texto y los dos pasos de luz solicitados. Falta afinar el ritmo, hacer viajar los nombres (ajuste 8) y medir la entrega completa.
+
+## Fase 3 · Los ocho momentos · 12 de diciembre
+
+El ojo se abre durante 1,1 s una vez por sesión y se puede saltar. El desplazamiento guía las formas, la retícula, el trazo y la luz. El imán tarda 1,3 s. Sumé inclinación limitada a 2,5°, lectura opcional con el audio existente, palabras que ganan contraste y puertas que responden al foco. Para el ajuste 8 conecté cada título con la firma de su página mediante cuatro líneas de CSS en cada destino. Se conservan los enlaces normales.
+
+GSAP y ScrollTrigger 3.15.1 se sirven localmente al empezar a bajar. Lenis 1.3.30 se limita a equipos sin tacto y con puntero fino. Ante un salto largo manda la posición real del navegador para que la imagen alcance al texto. En Chrome comprobé el salto de apertura, el enlace a UNBLIND, el indicador de capítulo y la activación y detención de audio. Al activar menos movimiento se retiraron Lenis y el lienzo. Queda revisar en dispositivos físicos el giro y la escucha con audífonos.

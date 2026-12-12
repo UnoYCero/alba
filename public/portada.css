@@ -276,3 +276,36 @@ img { display: block; max-width: 100%; height: auto; }
   .marcas small { bottom: 0; }
   .remate { margin-bottom: 14px; }
 }
+
+:root {
+  --ease: cubic-bezier(.16,1,.3,1);
+  --enlace: 160ms;
+  --interfaz: 320ms;
+  --entrada: 700ms;
+  --fundido: 600ms;
+  --pagina: 400ms;
+}
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; border: 0; background: transparent; padding: 0; cursor: pointer; }
+.menu nav a[aria-current]:not(:last-child) { color: var(--claro); text-decoration: underline; text-underline-offset: .35em; }
+.con-nube .inicio .saltar-ojo { position: absolute; top: 92px; right: var(--margen); min-height: 44px; padding: 0 14px; }
+.escuchar { min-height: 44px; font-size: 16px; text-decoration: underline; text-underline-offset: .25em; margin: -12px 0 8px; }
+.escuchar:is(:hover,:focus-visible), .saltar-ojo:is(:hover,:focus-visible) { color: var(--claro); }
+.relato h2 { width: fit-content; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  #unblind { view-transition-name: nombre-unblind; }
+  #ops { view-transition-name: nombre-ops; }
+  ::view-transition-group(*) { animation-duration: var(--pagina); animation-timing-function: var(--ease); }
+  .con-nube:not(.respaldo) .escenario { animation: aparecer var(--fundido) var(--ease); }
+  @keyframes aparecer { from { opacity: 0; } }
+  .con-nube .relato blockquote span { opacity: .77; transition: opacity var(--entrada) var(--ease); }
+  .con-nube .encendido blockquote span { opacity: 1; }
+  .menu, .abrir span { transition: transform var(--interfaz) var(--ease), border-radius var(--interfaz) var(--ease); }
+  a, button, .opciones > a > span { transition: color var(--enlace) var(--ease), transform var(--enlace) var(--ease); }
+  .opciones a:is(:hover, :focus-visible) > span { transform: translateX(4px); }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  .menu, .menu nav { gap: 14px; font-size: 15px; }
+  .menu .marca { width: 122px; }
+}
