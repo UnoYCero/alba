@@ -217,7 +217,7 @@ Todo vive en un solo lugar: variables de CSS y un archivo `movimiento.js` con lo
   1. **El ojo:** los trazos de `assets/simbolo.svg`, en puntos.
   2. **La calle de UNBLIND:** la del generador de `unblind-recorrido.js`, más ligera.
   3. **Los lentes de Quarks:** muestreados de la superficie de
-     `..lba-labs\lentes-labs\material\maqueta-patilla\labs-v5-patillas.glb`.
+     `..\alba-labs\lentes-labs\material\maqueta-patilla\labs-v5-patillas.glb`.
   4. **La cocina de Vision Ops:** muestreada de `assets/visionops/restaurante.glb`.
 - **El cambio de forma** no es una línea recta de A a B. Cada punto sale con un pequeño retraso según
   su lugar y se ondula a medio camino, como arena que se reacomoda. Se hace en el sombreador, con
@@ -264,7 +264,7 @@ Todo vive en un solo lugar: variables de CSS y un archivo `movimiento.js` con lo
 |---|---|---|
 | El ojo | `ojo.js`, `trazos-suaves.js`, `assets/simbolo.svg`, `assets/alba-vision-letras.webp` | Sus puntos (`puntos-ojo.bin`) |
 | UNBLIND | `unblind-recorrido.js` (el generador de la calle), `assets/unblind/calle-real.webp`, `assets/unblind/lentes.glb` | `puntos-calle.bin`, la frase y su lectura, el respaldo |
-| Quarks | `labs-v5-patillas.glb` y la identidad con el logo C10 en `..lba-labs\sitio-lentes\identidad\logoinal\` (se leen, no se tocan) | `puntos-quarks.bin`, el módulo que entra con imán, el respaldo |
+| Quarks | `labs-v5-patillas.glb` y la identidad con el logo C10 en `..\alba-labs\sitio-lentes\identidad\logo\final\` (se leen, no se tocan) | `puntos-quarks.bin`, el módulo que entra con imán, el respaldo |
 | Vision Ops | `assets/visionops/restaurante.glb`, `restaurante-caminos.json`, `restaurante-aerea.webp` | `puntos-cocina.bin`, los recorridos y el hallazgo encima, el respaldo |
 | La historia | `assets/hitos/*.webp`, `assets/equipo.webp`, `assets/logos/*` | Los JSON de recuadros del lente |
 | ACLAI SPACE | Su marca vive fuera de `alba-vision` | Sólo texto y enlace, sin logo, salvo que Max lo dé |
