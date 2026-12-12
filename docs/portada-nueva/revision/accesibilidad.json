@@ -1,0 +1,226 @@
+{
+  "es-1440": {
+    "ancho": 1440,
+    "alto": 900,
+    "anchoTotal": 1440,
+    "pantallas": 7.22,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, La visión que acompaña el trabajo., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, También hacemos, level 2",
+      "heading, Empezamos con unos lentes., level 2",
+      "heading, ¿Qué quieres ver?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "es-1024": {
+    "ancho": 1024,
+    "alto": 768,
+    "anchoTotal": 1024,
+    "pantallas": 7.41,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, La visión que acompaña el trabajo., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, También hacemos, level 2",
+      "heading, Empezamos con unos lentes., level 2",
+      "heading, ¿Qué quieres ver?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "es-390": {
+    "ancho": 390,
+    "alto": 844,
+    "anchoTotal": 390,
+    "pantallas": 8.1,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, La visión que acompaña el trabajo., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, También hacemos, level 2",
+      "heading, Empezamos con unos lentes., level 2",
+      "heading, ¿Qué quieres ver?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "es-360": {
+    "ancho": 360,
+    "alto": 800,
+    "anchoTotal": 360,
+    "pantallas": 8.52,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, La visión que acompaña el trabajo., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, También hacemos, level 2",
+      "heading, Empezamos con unos lentes., level 2",
+      "heading, ¿Qué quieres ver?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "en-1440": {
+    "ancho": 1440,
+    "alto": 900,
+    "anchoTotal": 1440,
+    "pantallas": 7.16,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, Vision that works alongside you., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, Other projects, level 2",
+      "heading, We started with a pair of glasses., level 2",
+      "heading, What would you like to see?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "en-1024": {
+    "ancho": 1024,
+    "alto": 768,
+    "anchoTotal": 1024,
+    "pantallas": 7.44,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, Vision that works alongside you., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, Other projects, level 2",
+      "heading, We started with a pair of glasses., level 2",
+      "heading, What would you like to see?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "en-390": {
+    "ancho": 390,
+    "alto": 844,
+    "anchoTotal": 390,
+    "pantallas": 8.18,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, Vision that works alongside you., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, Other projects, level 2",
+      "heading, We started with a pair of glasses., level 2",
+      "heading, What would you like to see?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  },
+  "en-360": {
+    "ancho": 360,
+    "alto": 800,
+    "anchoTotal": 360,
+    "pantallas": 8.49,
+    "infracciones": [],
+    "pendientes": [
+      "color-contrast"
+    ],
+    "enlacesRotos": [],
+    "mensajes": 4,
+    "quieta": true,
+    "titulos": [
+      "heading, Vision that works alongside you., level 1",
+      "heading, UNBLIND, level 2",
+      "heading, Quarks, level 2",
+      "heading, Vision Ops, level 2",
+      "heading, Other projects, level 2",
+      "heading, We started with a pair of glasses., level 2",
+      "heading, What would you like to see?, level 2"
+    ],
+    "fin": "end of document",
+    "botones": 5,
+    "controlesChicos": [],
+    "salto": "#contenido",
+    "destino": "#capacidades",
+    "errores": []
+  }
+}

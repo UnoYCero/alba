@@ -1,0 +1,54 @@
+{
+  "1440": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 1440,
+    "alto": 900,
+    "anchoDocumento": 1440,
+    "altoDocumento": 6047,
+    "reglasSuperadas": 23,
+    "pendientes": [
+      "color-contrast"
+    ],
+    "infracciones": []
+  },
+  "1024": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 1024,
+    "alto": 768,
+    "anchoDocumento": 1024,
+    "altoDocumento": 5300,
+    "reglasSuperadas": 23,
+    "pendientes": [
+      "color-contrast"
+    ],
+    "infracciones": []
+  },
+  "390": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 390,
+    "alto": 844,
+    "anchoDocumento": 390,
+    "altoDocumento": 5965,
+    "reglasSuperadas": 24,
+    "pendientes": [
+      "color-contrast"
+    ],
+    "infracciones": []
+  },
+  "360": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 360,
+    "alto": 800,
+    "anchoDocumento": 360,
+    "altoDocumento": 6009,
+    "reglasSuperadas": 24,
+    "pendientes": [
+      "color-contrast"
+    ],
+    "infracciones": []
+  }
+}

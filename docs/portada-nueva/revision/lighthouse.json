@@ -1,0 +1,80 @@
+{
+  "movil": {
+    "version": "13.8.0",
+    "corridas": [
+      {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 1085.9007,
+        "largest-contentful-paint": 2776.9007,
+        "total-blocking-time": 164,
+        "cumulative-layout-shift": 0.0007,
+        "total-byte-weight": 929292
+      },
+      {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 902.2878,
+        "largest-contentful-paint": 2702.2878,
+        "total-blocking-time": 159.8561,
+        "cumulative-layout-shift": 0.0007,
+        "total-byte-weight": 929292
+      },
+      {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 1140.2306,
+        "largest-contentful-paint": 2777.2306,
+        "total-blocking-time": 56,
+        "cumulative-layout-shift": 0.0007,
+        "total-byte-weight": 929292
+      }
+    ],
+    "mediana": 94
+  },
+  "escritorio": {
+    "version": "13.8.0",
+    "corridas": [
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 316.2018,
+        "largest-contentful-paint": 562.2018,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.0006,
+        "total-byte-weight": 1367797
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 313.7432,
+        "largest-contentful-paint": 601.7432,
+        "total-blocking-time": 0,
+        "cumulative-layout-shift": 0.0006,
+        "total-byte-weight": 1367797
+      },
+      {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100,
+        "first-contentful-paint": 299.2207,
+        "largest-contentful-paint": 562.2207,
+        "total-blocking-time": 3.0,
+        "cumulative-layout-shift": 0.0006,
+        "total-byte-weight": 1367797
+      }
+    ],
+    "mediana": 100
+  }
+}

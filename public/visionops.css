@@ -289,3 +289,8 @@
 /* Sobre el azul, la letra chica azul va un tono más oscuro para leerse bien; los titulares no cambian */
 .fondo-continuo .tema-dia { --soft: #1d4ed8; }
 .fondo-continuo .tema-dia :is(.btn-text, .vo-piloto-resumen dt) { color: #1d4ed8; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav-brand-hija { view-transition-name: nombre-ops; }
+  ::view-transition-group(*) { animation-duration: 400ms; animation-timing-function: cubic-bezier(.16,1,.3,1); } }
