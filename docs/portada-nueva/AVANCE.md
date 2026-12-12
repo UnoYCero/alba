@@ -45,3 +45,7 @@ Comprobé las 32 imágenes en sus dos resoluciones, la carga de los enlaces del 
 - El detector estático señaló posibles cruces de marino con marino y azul con azul claro en el cielo. La transición ocupa espacio libre. El contraste calculado sobre papel es 4,78 a 1 para azul y 15,24 a 1 para marino. Sobre noche, el azul claro da 9,47 a 1. Axe deja la comprobación del degradado para revisión manual. Repetirla en los estados animados.
 
 El siguiente paso autorizado después del OK es la fase 2. El PR en borrador desde el fork corresponde a la fase 6.
+
+## Fase 2 · Preparación local, ajuste 9
+
+Max aprobó el guion con los [nueve ajustes](REVISION-GUION.md). Retiré del índice los 100 archivos de `.agents/` y añadí `/.agents/` a `.git/info/exclude`. Verifiqué que siguen en disco y Git reconoce la exclusión. El cambio neto del PR debe omitirlos. Siguen los ajustes del viaje.
