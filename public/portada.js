@@ -67,6 +67,10 @@ const ingles = document.documentElement.lang.startsWith("en");
 const proyectos = menu.querySelector('a[href="#alba-vision"]');
 const omitir = menu.querySelector(".omitir");
 const original = proyectos.textContent;
+const capituloMovil = document.createElement("span");
+capituloMovil.className = "actual";
+capituloMovil.setAttribute("aria-hidden", "true");
+menu.querySelector(".marca").after(capituloMovil);
 const secciones = [...document.querySelectorAll(".capitulo")];
 const historia = document.querySelector(".historia");
 const contacto = document.querySelector(".puertas");
@@ -81,6 +85,7 @@ function indicar() {
   proyectos.textContent = seccion?.querySelector("h2").textContent || original;
   proyectos.hash = seccion?.id || "alba-vision";
   omitir.hidden = !seccion;
+  capituloMovil.textContent = seccion ? proyectos.textContent : "";
   for (const a of menu.querySelectorAll("nav a")) {
     if (seccion ? a === proyectos : a.hash === zona) a.setAttribute("aria-current", "location");
     else a.removeAttribute("aria-current");
@@ -99,7 +104,7 @@ function detenerAudio() {
   motor = null;
   escuchar.textContent = etiqueta;
 }
-if (location.protocol !== "file:" && "speechSynthesis" in window && "AudioContext" in window) {
+if ("IntersectionObserver" in window && location.protocol !== "file:" && "speechSynthesis" in window && "AudioContext" in window) {
   const cerca = new IntersectionObserver(async entradas => {
     if (!entradas.some(e => e.isIntersecting)) return;
     cerca.disconnect();

@@ -69,3 +69,11 @@ GSAP y ScrollTrigger 3.15.1 se sirven localmente al empezar a bajar. Lenis 1.3.3
 Completé las cinco fotos con una capa de puntos y recuadros manuales, un lente de 120 px y «Ver como Alba» para teclado y tacto. «También hacemos», las menciones de la historia y el pie conservan sus enlaces. El mensaje de cada puerta queda visible desde antes del toque, para que se sepa qué abrirá WhatsApp.
 
 Regeneré sólo la portada con `python scripts/version-en/generar_en.py --portada`. Las 114 cadenas tienen correspondencia. En Chrome comprobé los cinco controles de foto por idioma, el selector y los ocho mensajes frente a sus enlaces, sin enviarlos. El detector de español señala el selector ES intencional y una cita previa de UNBLIND. Se conserva el nombre de revisión en una variable y el destino de Labs. Falta la revisión conjunta.
+
+## Fase 5 · Revisión · 12 de diciembre
+
+[Capturas, resultados, observaciones y cómo repetir las pruebas](revision/LEEME.md). Repetí Lighthouse tras los ajustes. Móvil dio **94, 94 y 96** (mediana **94**, antes 90). Escritorio dio **100, 100 y 100** (antes 98). El contenido principal móvil pasó de 3,27 a 2,78 s de mediana. Son mediciones locales.
+
+Axe no detectó infracciones en los cuatro anchos. Revisé teclado, contraste de la paleta, lectura simulada con Guidepup en los dos idiomas, menos movimiento y respaldo ante fallos. El menú móvil indica el capítulo sin necesidad de abrirlo. Corregí el retorno de las imágenes al terminar una descarga lenta, la óptica de la imagen quieta y la espera de las imágenes para las capturas. Las cuatro transiciones de producto se activaron en Chrome. El revisor de diseño se usó sólo para leer las capturas.
+
+Queda validar con lector de pantalla de sistema, audífonos y teléfonos físicos. En 360 px la portada animada ocupa unas 8,4 pantallas. Para conservar la legibilidad y los dos intervalos de 60 svh, preferí aceptar ese largo y dejar una propuesta en la revisión. Sigue el PR en borrador.
