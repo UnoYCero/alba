@@ -1,6 +1,6 @@
 # Dirección: la portada nueva de albavision.tech
 
-Borrador para el OK de Max, 12-dic-2026. Sale de una entrevista de cinco rondas con Max
+**Aprobado por Max el 12-dic-2026.** Sale de una entrevista de cinco rondas con Max
 (Claude preguntó; Max eligió). **Lo construye Codex** siguiendo la ruta del final. Manda sobre
 `DESIGN.md` y `PRODUCT.md` en lo que los contradiga, **sólo para la portada**.
 
