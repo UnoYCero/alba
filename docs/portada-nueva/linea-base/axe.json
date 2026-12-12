@@ -1,0 +1,98 @@
+{
+  "1440": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 1440,
+    "alto": 900,
+    "anchoDocumento": 1440,
+    "altoDocumento": 8310,
+    "reglasSuperadas": 29,
+    "pendientes": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "infracciones": [
+      {
+        "regla": "label-content-name-mismatch",
+        "impacto": "serious",
+        "elementos": [
+          [
+            ".nav-idioma"
+          ]
+        ]
+      }
+    ]
+  },
+  "1024": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 1024,
+    "alto": 768,
+    "anchoDocumento": 1024,
+    "altoDocumento": 8106,
+    "reglasSuperadas": 29,
+    "pendientes": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "infracciones": [
+      {
+        "regla": "label-content-name-mismatch",
+        "impacto": "serious",
+        "elementos": [
+          [
+            ".nav-idioma"
+          ]
+        ]
+      }
+    ]
+  },
+  "390": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 390,
+    "alto": 844,
+    "anchoDocumento": 390,
+    "altoDocumento": 7741,
+    "reglasSuperadas": 29,
+    "pendientes": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "infracciones": [
+      {
+        "regla": "label-content-name-mismatch",
+        "impacto": "serious",
+        "elementos": [
+          [
+            ".nav-idioma"
+          ]
+        ]
+      }
+    ]
+  },
+  "360": {
+    "axe": "4.14.1",
+    "chrome": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "ancho": 360,
+    "alto": 800,
+    "anchoDocumento": 360,
+    "altoDocumento": 7755,
+    "reglasSuperadas": 29,
+    "pendientes": [
+      "aria-prohibited-attr",
+      "color-contrast"
+    ],
+    "infracciones": [
+      {
+        "regla": "label-content-name-mismatch",
+        "impacto": "serious",
+        "elementos": [
+          [
+            ".nav-idioma"
+          ]
+        ]
+      }
+    ]
+  }
+}
