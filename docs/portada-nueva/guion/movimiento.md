@@ -13,8 +13,8 @@ El ensayo se abre desde el disco. Pulsa **Reproducir** o mueve la barra en ambos
 | UNBLIND | Se iluminan Omar y el perro entre los demás puntos. La foto ocupa la escena de 3,35 a 5 s, con pausa de lectura al centro. | La persona controla la revelación. El audio sólo se activará al pedirlo. | Foto y frase completas. |
 | Quarks | Entre 5 y 6,9 s aparecen los lentes. El módulo recorre la distancia hasta la patilla y se asienta una vez. | Imán de 6,9 a 8,2 s. El avance ocupa el 82 % y el ajuste final el 18 %, con una desviación máxima del 1,8 % del recorrido. | Módulo puesto. |
 | Vision Ops | De 8,5 a 10,4 s se forma el restaurante. De 10,4 a 11,6 s se dibuja la ruta de la fila a la caja. El hallazgo queda hasta los 12 s. | Cambio de forma reversible. La ruta usa las coordenadas de la recreación. | Vista aérea con la ruta y el hallazgo. |
-| Amanecer | El marino pasa por azul claro y llega al papel antes del siguiente texto. A la salida de la historia se invierte. | Espacio libre de 24 % de la altura de pantalla, entre 120 y 260 px. En celular, 132 px. | El mismo fondo estático. |
-| Cambio de página | El objeto acompaña la navegación. Los cuadros de llegada son composiciones de prueba sobre la primera pantalla real de cada destino. | 400 ms si hay destino visible. Si queda fuera de la primera pantalla, fundido de salida sin desplazar la página de llegada. | Navegación normal. |
+| Amanecer | En la portada el marino se mezcla con papel y llega al día antes del siguiente texto. A la salida de la historia se invierte. | Tras la revisión se reservan 60 svh en cada sentido. El ensayo original mostraba 24 svh. | El mismo fondo estático. |
+| Cambio de página | El nombre del producto acompaña la navegación, según el ajuste 8. Los cuadros de llegada son composiciones de prueba sobre la primera pantalla real de cada destino. | 400 ms si hay destino visible. Si queda fuera de la primera pantalla, fundido de salida sin desplazar la página de llegada. | Navegación normal. |
 | Puertas | La opción con foco cambia de color. La persona puede leer el mensaje antes de abrir WhatsApp. | 160 ms y 4 px en escritorio. En táctil el mensaje queda visible. | Foco visible sin desplazamiento. |
 
 ## Ritmo para la integración
@@ -33,6 +33,6 @@ El prototipo dibuja una geometría en WebGL 2. Cada forma contiene 50 000 posici
 
 Desde la raíz de `sitio-web`, con el entorno de [la línea base](../AVANCE.md) y los modelos de Alba Labs disponibles, se reproducen los materiales en este orden.
 
-1. `python scripts/portada/preparar.py` muestrea las superficies con Three.js 0.160.0 y su lector de Meshopt.
+1. `python scripts/portada/preparar.py --guion` muestrea las superficies con Three.js 0.160.0 y su lector de Meshopt. Sin el argumento se regeneran los binarios de la portada con NumPy.
 2. `python scripts/portada/respaldos.py` exporta el ojo, los lentes y la cocina a WebP. Para UNBLIND se usa la fotografía existente.
 3. `python scripts/portada/cuadros.py` recorre el prototipo y la portada en Chrome a 1440 × 900 y 390 × 844. Las llegadas se componen sólo en memoria.

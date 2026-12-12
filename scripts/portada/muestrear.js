@@ -106,15 +106,26 @@ async function ojo() {
   return puntos;
 }
 
-export async function generar() {
+export async function generar(portada = false) {
   const v5 = await modelo("patillas.glb");
   const completo = await modelo("lentes.glb");
   const cocina = await modelo("restaurante.glb");
   const frente = completo.getObjectByName("Frente");
   const vistaLentes = orientar(new T.Vector3(-.78, .34, -.55), new T.Vector3(.062, -.010, -.016), 9.1);
   const vistaCocina = orientar(new T.Vector3(.35, 1, .55), new T.Vector3(0, .5, 0), .083);
-  const lentes = superficies([v5, frente], vistaLentes, m => {
+  const piezas = [v5, frente];
+  if (portada) piezas.push(completo.getObjectByName("Camara"));
+  const lentes = superficies(piezas, vistaLentes, m => {
     if (m.name.startsWith("F_mica")) return [.06, .28];
+    if (portada) {
+      // El cuarto componente identifica el acople y separa el aro de la óptica.
+      if (m.parent.name === "Camara") {
+        if (/Aro|Canto|Luz/.test(m.name)) return [5, 1.5];
+        if (/Vidrio|Diafragma/.test(m.name)) return [.35, 1.06];
+        return [1.1, 1.32];
+      }
+      if (/modulo|portalente|privacidad/.test(m.name)) return [0, 0];
+    }
     if (/modulo|portalente|privacidad/.test(m.name)) return [2.7, 1];
     return [1, .65];
   });

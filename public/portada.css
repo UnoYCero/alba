@@ -20,7 +20,7 @@
   --azul: #2563eb;
   --claro: #8fb2ff;
   --margen: clamp(20px, 4.5vw, 64px);
-  --luz: clamp(120px, 24svh, 260px);
+  --luz: 60svh;
   font: 300 18px/1.48 "Hanken Grotesk", sans-serif;
   background: var(--noche);
   color: var(--papel);
@@ -110,18 +110,18 @@ img { display: block; max-width: 100%; height: auto; }
 .ruta { position: absolute; inset: 0; width: 100%; pointer-events: none; }
 .calle { width: min(100%, 47svh, 470px); justify-self: center; }
 .calle img { border-radius: 16px; }
-.calle figcaption { position: absolute; bottom: 18px; left: 18px; padding: 5px 14px; font-size: 16px; background: rgb(3 8 26 / .82); border-radius: 24px; }
+.remate { font-size: clamp(30px, 3.2vw, 50px); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 22px; }
 .objeto figcaption { position: absolute; bottom: 0; right: 0; color: var(--papel); font-size: 14px; padding: 4px 12px; background: rgb(143 178 255 / .14); border-radius: 30px; }
 
 /* Las dos transiciones de luz se reservan en el espacio libre del mismo fondo. */
 .dia {
   color: var(--marino);
   padding-block: var(--luz);
-  background: linear-gradient(to bottom,
-    var(--noche), var(--marino) calc(var(--luz) * .23),
-    var(--claro) calc(var(--luz) * .67), var(--papel) var(--luz),
-    var(--papel) calc(100% - var(--luz)), var(--claro) calc(100% - var(--luz) * .67),
-    var(--marino) calc(100% - var(--luz) * .23), var(--noche));
+  --cielo: var(--noche), var(--marino) 17%, color-mix(in srgb, var(--marino), var(--papel) 18%) 32%,
+    color-mix(in srgb, var(--marino), var(--papel) 54%) 51%,
+    color-mix(in srgb, var(--marino), var(--papel) 88%) 74%, var(--papel);
+  background: linear-gradient(to bottom, var(--cielo)) top / 100% var(--luz) no-repeat,
+    linear-gradient(to top, var(--cielo)) bottom / 100% var(--luz) no-repeat, var(--papel);
 }
 .dia em, .dia a { color: var(--azul); }
 .dia :focus-visible { outline-color: var(--azul); }
@@ -169,7 +169,7 @@ img { display: block; max-width: 100%; height: auto; }
   .footer-links { margin-left: 0; }
 }
 @media (max-width: 760px) {
-  :root { font-size: 17px; --luz: 132px; }
+  :root { font-size: 17px; }
   .menu { width: calc(100% - 28px); top: 12px; min-height: 56px; padding: 6px 9px 6px 20px; gap: 12px; flex-wrap: wrap; }
   .menu .marca { width: 137px; }
   .menu nav { order: 4; width: 100%; justify-content: center; gap: 14px; font-size: 14px; flex-wrap: wrap; }
@@ -180,7 +180,7 @@ img { display: block; max-width: 100%; height: auto; }
   .menu nav a:last-child { padding-inline: 12px; }
   .interactivo .abrir { display: grid; width: 44px; height: 44px; align-content: center; justify-content: center; gap: 6px; background: none; border: 0; color: inherit; }
   .abrir span { display: block; width: 18px; height: 1px; background: currentColor; }
-  .abierto .abrir span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .abierto .abrir span:first-of-type { transform: translateY(3.5px) rotate(45deg); }
   .abierto .abrir span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
   .inicio { padding-block: 108px 56px; }
   .ojo { width: 112%; max-width: 100vw; margin-bottom: 40px; }
@@ -214,4 +214,65 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 360px) {
   .atajos a::after { display: none; }
   .menu .marca { width: 120px; }
+}
+
+/* El texto conserva el flujo del documento mientras el objeto comparte un solo plano. */
+.escenario {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  transform-origin: center;
+  overflow: clip;
+}
+.escenario canvas, .marcas, .revelado { position: absolute; inset: 0; width: 100%; height: 100%; }
+.escenario canvas { mask-image: radial-gradient(ellipse, black 57%, transparent 78%); }
+.revelado { display: grid; grid-template: 100% / 100%; place-items: center; }
+.revelado img, .revelado .reticula {
+  grid-area: 1 / 1;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+}
+.revelado img { mask-image: radial-gradient(circle, black var(--radio), transparent calc(var(--radio) + .6px)); mask-size: 8px 8px; }
+.marcas { opacity: 0; }
+.marcas span, .marcas small {
+  position: absolute;
+  width: max-content;
+  font-size: clamp(13px, 1.1vw, 16px);
+  background: rgb(7 20 39 / .91);
+  border-radius: 24px;
+  padding: 5px 12px;
+}
+.marcas small { bottom: 3%; right: 2%; font-size: 13px; }
+.marcas span { left: var(--x); top: var(--y); transform: translate(-50%, calc(-100% - 24px)); }
+.marcas span::before, .marcas span::after { content: ""; position: absolute; left: 50%; top: 100%; background: var(--papel); }
+.marcas span::before { width: 1px; height: 24px; opacity: .76; }
+.marcas span::after { width: 6px; height: 6px; border-radius: 50%; transform: translate(-50%, 21px); }
+.marcas span:nth-child(2):last-of-type { transform: translate(-50%, 22px); }
+.marcas span:nth-child(2):last-of-type::before { top: -22px; height: 22px; }
+.marcas span:nth-child(2):last-of-type::after { top: -22px; transform: translate(-50%, -50%); }
+.marcas[data-forma="cocina"] span:first-of-type { transform: translate(-109%, -50%); }
+.marcas[data-forma="cocina"] span:first-of-type::before { display: none; }
+.marcas[data-forma="cocina"] span:first-of-type::after { left: 109%; top: 50%; transform: translate(-50%, -50%); }
+.marcas .ruta { height: 100%; }
+.con-nube .capitulo figure, .con-nube .ojo { opacity: 0; }
+.con-nube .inicio > :not(.ojo) { position: relative; z-index: 2; }
+.con-nube .remate { opacity: var(--foto, 0); }
+.con-nube .capitulo { min-height: 85svh; padding-block: 44px; }
+.respaldo .escenario { display: none; }
+.respaldo .capitulo figure, .respaldo .ojo, .respaldo .remate { opacity: 1; }
+.con-nube .relato { z-index: 2; }
+@media (max-width: 760px) {
+  .con-nube .capitulo { padding-top: 45svh; padding-bottom: 36px; align-content: start; }
+  .con-nube .capitulo { position: relative; }
+  .con-nube .capitulo figure { position: absolute; top: 0; height: 40svh; width: 100%; }
+  .con-nube figure img { height: 100%; object-fit: contain; }
+  .con-nube .relato { padding-block: 12px; box-shadow: 0 0 20px 12px var(--noche); background: var(--noche); }
+  .marcas span { font-size: 13px; padding: 4px 9px; }
+  .marcas small { bottom: 0; }
+  .remate { margin-bottom: 14px; }
 }

@@ -42,3 +42,23 @@ menu.addEventListener("focusout", evento => {
   if (!menu.contains(evento.relatedTarget)) abrir(false);
 });
 movil.addEventListener("change", () => abrir(false));
+
+const reducir = matchMedia("(prefers-reduced-motion: reduce)");
+const espacio = matchMedia("(min-height: 700px)");
+let viaje;
+async function iniciar() {
+  if (reducir.matches || !espacio.matches || navigator.connection?.saveData || location.protocol === "file:") {
+    viaje?.pausar();
+    return;
+  }
+  try {
+    const { montar } = await import("./portada-viaje.js");
+    viaje ??= montar();
+    if (!reducir.matches && espacio.matches) viaje.activar();
+  } catch (error) {
+    console.warn("Se conserva la vista quieta.", error);
+  }
+}
+reducir.addEventListener("change", iniciar);
+espacio.addEventListener("change", iniciar);
+requestAnimationFrame(() => requestAnimationFrame(iniciar));

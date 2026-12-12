@@ -49,3 +49,11 @@ El siguiente paso autorizado después del OK es la fase 2. El PR en borrador des
 ## Fase 2 · Preparación local, ajuste 9
 
 Max aprobó el guion con los [nueve ajustes](REVISION-GUION.md). Retiré del índice los 100 archivos de `.agents/` y añadí `/.agents/` a `.git/info/exclude`. Verifiqué que siguen en disco y Git reconoce la exclusión. El cambio neto del PR debe omitirlos. Siguen los ajustes del viaje.
+
+## Fase 2 · El viaje · 12 de diciembre
+
+Apliqué los ajustes 1 a 7. Emparejé regiones vecinas antes de exportar los puntos y mantuve encendida la estrella al abrirse. La calle pierde los bordes, pasa por una retícula de luminosidad y revela la foto y el remate. Las tres escenas conservan descripción, estado y enlace. Agregué las marcas HTML y el módulo de la maqueta con aumento mientras está separado. Los dos cambios de luz ocupan 60 svh cada uno.
+
+Probé en Chrome a 1440 y 390 px con WebGL por software. [Calle](viaje/calle-1440.webp), [foto](viaje/foto-390.webp), [cámara separada](viaje/modulo-390.webp), [acople](viaje/lentes-1440.webp) y [cocina](viaje/cocina-390.webp). Se reproducen con `python scripts/portada/viaje.py viaje`. Cada forma ocupa 400 000 bytes en computadora y 192 000 en celular. Three.js se usa para preparar los datos. En la portada basta WebGL 2 y se evita descargar los modelos. Hay respaldo si falta aceleración o se pierde el contexto.
+
+Al cruzar el titular, los puntos bajan de intensidad. La luz más larga deja unas 7,1 pantallas en computadora y 8,1 en celular. Para acercarnos a siete se puede compactar el espacio entre bloques. Conservé el tamaño del texto y los dos pasos de luz solicitados. Falta afinar el ritmo, hacer viajar los nombres (ajuste 8) y medir la entrega completa.
