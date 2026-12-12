@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="Alba Vision: ingenieros en visión e inteligencia artificial. Creamos soluciones que acercan la tecnología a todos, en la Tierra con Alba Vision y en el espacio con Alba Space.">
+  <meta name="description" content="Alba Vision desarrolla visión artificial e IA. Conoce los lentes para personas ciegas, los lentes modulares y Vision Ops para negocios.">
   <meta name="theme-color" content="#050d1c">
   <title>Alba Vision — Inteligencia visual con visión artificial e IA</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -18,451 +18,143 @@
   <meta property="og:site_name" content="Alba Vision">
   <meta property="og:url" content="https://albavision.tech/">
   <meta property="og:title" content="Alba Vision — Inteligencia visual con visión artificial e IA">
-  <meta property="og:description" content="Ingenieros en visión e inteligencia artificial. Soluciones que acercan la tecnología a todos: Alba Vision y Alba Space.">
+  <meta property="og:description" content="Alba Vision desarrolla visión artificial e IA. Conoce los lentes para personas ciegas, los lentes modulares y Vision Ops para negocios.">
   <meta property="og:image" content="https://albavision.tech/assets/og-alba-vision.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Logotipo de Alba Vision">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="landing.css">
-  <link rel="stylesheet" href="amanecer.css">
-  <link rel="stylesheet" href="celular.css" media="(max-width: 760px)">
-  <link rel="stylesheet" href="ronda24.css?v=20261027b">
-  <link rel="stylesheet" href="ritmo.css?v=20261027b">
-  <script type="module" src="ronda24.js?v=20261027a"></script>
-  <script>document.documentElement.classList.add('js')</script>
-  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-  <script type="module" src="landing.js"></script>
-  <script type="module" src="integral.js?v=20261027b"></script>
+  <link rel="stylesheet" href="portada.css">
+  <script defer src="portada.js"></script>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
-  <div class="cielo-alba" data-cielo-alba aria-hidden="true"></div>
-  <div class="ojo-escena" data-ojo aria-hidden="true"><canvas></canvas><img class="ojo-respaldo" src="assets/simbolo.svg" alt=""></div>
-
-  <header class="nav" data-nav>
-    <div class="nav-pill">
-      <a class="nav-brand" href="#inicio" aria-label="Alba Vision, inicio">
-        <img class="logo-noche" src="assets/alba-vision-lockup-on-dark.webp" alt="Alba Vision" width="504" height="69" fetchpriority="high">
-        <img class="logo-dia" src="assets/alba-vision-lockup-on-light.webp" alt="" width="504" height="69">
-      </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#quienes-somos" data-spy="quienes-somos">Quiénes somos</a>
-        <a href="#alba-vision" data-spy="alba-vision">Alba Vision</a>
-        <a href="#alba-space" data-spy="alba-space">Alba Space</a>
-        <i class="nav-marker" aria-hidden="true"></i>
-      </nav>
-      <a class="btn btn-solid btn-small nav-cta" href="#contacto">Hablemos</a>
-      <a class="nav-idioma" href="/en/" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span></button>
-    </div>
-    <div class="nav-panel" id="menu-movil" data-nav-panel>
-      <a href="/en/" hreflang="en" lang="en">English version</a>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="menu">
+    <a class="marca" href="#inicio" aria-label="Alba Vision, inicio">
+      <img src="assets/alba-vision-lockup-on-dark.webp" width="504" height="69" alt="Alba Vision">
+    </a>
+    <nav id="navegacion" aria-label="Navegación principal">
+      <a href="#alba-vision">Proyectos</a>
       <a href="#quienes-somos">Quiénes somos</a>
-      <a href="#capacidades">Lo que hacemos</a>
-      <a href="#alba-vision">Alba Vision</a>
-      <a href="#alba-space">Alba Space</a>
       <a href="#contacto">Hablemos</a>
-      <a href="surfaceops/" translate="no">Surface Ops</a>
-    </div>
+    </nav>
+    <a class="idioma" href="/en/" hreflang="en" lang="en" aria-label="EN · English version">EN</a>
+    <button class="abrir" type="button" aria-controls="navegacion" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span></button>
   </header>
-
   <main id="contenido">
-    <!-- Portada -->
-    <section class="hero tema-noche r24-hero" id="inicio">
-      <div class="hero-veil" aria-hidden="true"></div>
-      <div class="wrap hero-inner r24-entrada">
-        <div>
-        <h1 class="hero-title">
-          <span class="line"><span>La visión que</span></span>
-          <span class="line"><span><em>acompaña el trabajo.</em></span></span>
-        </h1>
-        <a class="hero-prueba" href="#quienes-somos"><i aria-hidden="true"></i>Ganadores de los eAwards México · Premio Estatal de la Juventud 2026</a>
-        <p class="hero-sub">Somos ingenieros en visión e inteligencia artificial. Creamos soluciones que acercan la tecnología a todos.</p>
-        <div class="hero-cta">
-          <a class="btn btn-solid magnetic" href="#contacto">Hablemos</a>
-          <a class="btn-text" href="#capacidades">Lo que hacemos</a>
-        </div>
-        </div>
-        <div class="r24-puertas" data-puertas>
-          <p class="r24-pregunta">¿Qué quieres hacer con visión?</p>
-          <div class="r24-opciones" role="group" aria-label="Encuentra tu proyecto">
-            <button type="button" data-puerta="0" aria-pressed="true" aria-controls="puerta-acompanar">Acompañar</button>
-            <button type="button" data-puerta="1" aria-pressed="false" aria-controls="puerta-operacion">Entender una operación</button>
-            <button type="button" data-puerta="2" aria-pressed="false" aria-controls="puerta-espacio">Orientarse en el espacio</button>
-          </div>
-          <div aria-live="polite">
-            <article class="r24-puerta" id="puerta-acompanar">
-              <img src="assets/unblind-en-la-calle.webp" width="1400" height="933" alt="Max y Alan prueban UNBLIND con Omar Ledezma y su perro guía">
-              <p class="status">UNBLIND · En desarrollo</p>
-              <p>Visión e IA para acompañar a personas con discapacidad visual.</p>
-              <a class="btn-text" href="unblind/">Conoce UNBLIND</a>
-            </article>
-            <article class="r24-puerta" id="puerta-operacion" hidden>
-              <img src="assets/visionops/restaurante-aerea.webp" width="1400" height="933" alt="Ilustración de un restaurante visto desde arriba">
-              <p class="status">Vision Ops · En operación</p>
-              <p>De las cámaras de tu negocio a tiempos, esperas y decisiones.</p>
-              <p class="r24-nota">Ilustración · Ejemplo de operación</p>
-              <a class="btn-text" href="visionops/">Explora Vision Ops</a>
-            </article>
-            <article class="r24-puerta" id="puerta-espacio" hidden>
-              <img src="assets/space/concepto-en-orbita.webp" width="1800" height="1200" alt="Concepto de un CubeSat sobre la Tierra">
-              <p class="status">Alba Space · En laboratorio</p>
-              <p>Un instrumento óptico, tres funciones para una misión.</p>
-              <p class="r24-nota">Concepto · Ilustración de integración</p>
-              <a class="btn-text" href="albaspace/">Explora Alba Space</a>
-            </article>
-          </div>
-          <noscript><p><a class="btn-text" href="visionops/">Vision Ops</a> · <a class="btn-text" href="albaspace/">Alba Space</a></p></noscript>
-        </div>
-      </div>
-      <div class="wrap hero-doors">
-        <a class="door" href="#alba-vision"><span class="door-name" translate="no">Alba Vision</span><span class="door-line">Visión e IA aplicada en la Tierra</span></a>
-        <a class="door" href="#alba-space"><span class="door-name" translate="no">Alba Space</span><span class="door-line">Visión para orientarse en el espacio</span></a>
-        <span class="tagline"><i aria-hidden="true"></i>Más allá de lo visible</span>
-      </div>
+    <section class="inicio ancho" id="inicio" aria-labelledby="titular">
+      <img class="ojo" src="assets/portada/ojo.webp" alt="" width="1240" height="650" fetchpriority="high">
+      <h1 id="titular">La visión que <em>acompaña el trabajo.</em></h1>
+      <p>En Alba Vision desarrollamos visión artificial e IA. Empezamos con unos lentes para personas ciegas.</p>
+      <nav class="atajos" aria-label="Ir a cada proyecto">
+        <a href="#proyecto-unblind" translate="no">UNBLIND</a>
+        <a href="#proyecto-alba-labs" translate="no" data-marca>Alba Labs</a>
+        <a href="#proyecto-vision-ops" translate="no">Vision Ops</a>
+      </nav>
     </section>
-
-    <!-- Origen, misión y visión: una pantalla -->
-    <section class="origen tema-noche" id="origen" aria-label="Nuestro origen, misión y visión">
-      <div class="origen-pin">
-        <div class="wrap origen-inner">
-          <p class="origen-text" data-scrub>Alba nació intentando que una persona ciega supiera qué tiene enfrente. Ahí aprendimos a ver con máquinas; hoy llevamos esa visión a negocios, laboratorios y satélites.</p>
+    <div id="alba-vision" class="viaje">
+      <a class="saltar" href="#capacidades">Saltar el viaje</a>
+      <section class="capitulo ancho" id="proyecto-unblind" aria-labelledby="unblind">
+        <div class="relato">
+          <h2 id="unblind" translate="no">UNBLIND</h2>
+          <p>Lentes que les cuentan a las personas ciegas lo que tienen enfrente.</p>
+          <blockquote>«Tres personas vienen hacia ti. Al centro, Omar, con su perro guía.»</blockquote>
+          <p class="estado">En desarrollo. No sustituyen al bastón ni al perro guía.</p>
+          <a class="enlace" href="/unblind/">Conoce UNBLIND</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Misión y visión: una cortina entre lo que ves y lo que ve Alba -->
-    <section class="mas-alla tema-noche" id="mision" aria-label="Misión y visión" data-cortina>
-      <div class="mas-alla-pin">
-        <div class="wrap mas-alla-grid">
-          <div class="mas-alla-texto">
-            <h2>Más allá <em>de lo visible.</em></h2>
-            <dl class="mv">
-              <div data-mv="0" class="activa"><dt>Misión</dt><dd>Creamos soluciones de visión e inteligencia artificial que acercan la tecnología a todos.</dd></div>
-              <div data-mv="1"><dt>Visión</dt><dd>Un futuro en el que la tecnología nos permita ver más allá de lo que alcanzan nuestros ojos.</dd></div>
-            </dl>
-          </div>
-          <div class="cortina-bloque">
-          <figure class="cortina" data-vista="ves">
-            <div class="cortina-capa cortina-normal">
-              <img src="assets/unblind-en-la-calle.webp" alt="Max y Alan, cofundadores de Alba, prueban UNBLIND en la calle con Omar Ledezma, advisor de UNBLIND y persona con discapacidad visual, y su perro guía" width="640" height="800" loading="lazy" decoding="async">
-              <span class="cortina-rotulo">Lo que ves</span>
-            </div>
-            <div class="cortina-capa cortina-alba" aria-hidden="true">
-              <img src="assets/unblind-en-la-calle.webp" alt="" width="640" height="800" loading="lazy" decoding="async">
-              <i class="cortina-malla"></i>
-              <b class="caja" style="--x:1%;--y:17%;--w:34%;--h:82%"><span>persona</span></b>
-              <b class="caja" style="--x:36%;--y:15%;--w:37%;--h:84%"><span>persona</span></b>
-              <b class="caja caja-der" style="--x:74%;--y:12%;--w:25%;--h:87%"><span>persona</span></b>
-              <b class="caja caja-texto" style="--x:57%;--y:65%;--w:22%;--h:34%"><span>perro guía</span></b>
-              <p class="cortina-voz">«Tres personas y un perro guía caminan por la banqueta, hacia ti.»</p>
-              <span class="cortina-rotulo cortina-rotulo-alba">Lo que ve Alba <small>· ejemplo</small></span>
-            </div>
-          </figure>
-          <div class="vistas">
-            <button type="button" data-vista="ves" aria-pressed="true">Lo que ves</button>
-            <button type="button" data-vista="alba" aria-pressed="false">Lo que ve Alba</button>
-          </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quiénes somos: historia, equipo y collage de hitos -->
-    <section class="about tema-alba" id="quienes-somos">
-      <div class="wrap about-head">
-        <div class="about-copy">
-          <h2 class="reveal">Empezamos con unos lentes. <em>Seguimos viendo más allá.</em></h2>
-          <p class="about-lead reveal">Somos un equipo de ingenieros. Empezamos con UNBLIND, lentes para personas con discapacidad visual, y hoy llevamos esa misma visión a negocios, a la industria y al espacio.</p>
-          <p class="about-lead reveal">Desde 2021 ganamos los eAwards México y el Premio ILAN, que nos llevó a Israel; presentamos en Colombia, tuvimos mentoría de Simón Cohen, de Shark Tank México, y este año Alan Soubran, nuestro CEO, recibió el Premio Estatal de la Juventud en innovación.</p>
-          <p class="about-prensa reveal">En la prensa: <a href="https://emprendedor.com/conoce-a-los-ganadores-de-los-eawards-mexico-2024-el-premio-de-la-fundacion-ntt-data/" target="_blank" rel="noopener">Emprendedor</a> y <a href="https://www.anahuac.mx/mexico/noticias/la-innovacion-nos-guiara-hacia-un-mundo-mejor-alan-soubran-premio-ilan-2022" target="_blank" rel="noopener">Universidad Anáhuac</a></p>
-        </div>
-        <figure class="about-foto reveal">
-          <img src="assets/equipo.webp" alt="El equipo de Alba en una gala de premiación" width="600" height="750" loading="lazy" decoding="async">
+        <figure class="calle">
+          <img src="assets/unblind/calle-real.webp" width="854" height="1280" alt="Omar Ledezma camina con su perro guía entre Max y Alan." loading="lazy">
+          <figcaption>Esta calle es real.</figcaption>
         </figure>
-      </div>
-      <div class="wrap collage-bar">
-        <button type="button" class="collage-pause" data-pausa aria-pressed="false">Pausar</button>
-      </div>
-      <div class="collage" data-collage tabindex="0" aria-label="Hitos de Alba; desfilan solos, puedes pausarlos o moverlos con las flechas del teclado">
-        <ul class="collage-row" data-marquee>
-          <li class="postal">
-            <img src="assets/hitos/2021-samsung.webp" alt="El equipo junto al letrero de UNBLIND y su primer prototipo, en Solve for Tomorrow de Samsung" width="624" height="468" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2021</span><b>Solve for Tomorrow · Samsung</b><span class="postal-nota">Participación destacada con el primer prototipo de UNBLIND.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2022-ilan.webp" alt="Alan Soubran en Israel con la red ILAN" width="462" height="577" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2022</span><b>Premio ILAN a la Innovación Universitaria</b><span class="postal-nota">Por UNBLIND. El premio incluyó un viaje a Israel.</span><a class="postal-enlace" href="https://www.anahuac.mx/mexico/noticias/la-innovacion-nos-guiara-hacia-un-mundo-mejor-alan-soubran-premio-ilan-2022" target="_blank" rel="noopener" aria-label="Leer la nota en la Universidad Anáhuac">Leer la nota</a></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2023-unitec.webp" alt="Con el trofeo del Premio UNITEC" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2023</span><b>Premio UNITEC</b><span class="postal-nota">Reconocimiento obtenido por UNBLIND.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/simon-cohen.webp" alt="El equipo con Simón Cohen" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2024</span><b>Simón Cohen · Shark Tank México</b><span class="postal-nota">Mentoría con Simón Cohen, inversionista de Shark Tank México, poco antes de ganar los eAwards.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2024-eawards.webp" alt="El equipo con el cheque de UNBLIND como ganador de los eAwards México" width="800" height="600" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2024</span><b>eAwards México · Fundación NTT DATA</b><span class="postal-nota">Ganadores nacionales, con pase a la final global.</span><a class="postal-enlace" href="https://emprendedor.com/conoce-a-los-ganadores-de-los-eawards-mexico-2024-el-premio-de-la-fundacion-ntt-data/" target="_blank" rel="noopener" aria-label="Leer la nota en Emprendedor">Leer la nota</a></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2025-talent-land.webp" alt="Con Juan del Cerro en Talent Land" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2025</span><b>Talent Land</b><span class="postal-nota">Ganadores en innovación tecnológica. En la foto, con Juan del Cerro.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2025-colombia.webp" alt="Stand de UNBLIND con los prototipos de lentes, en Qualinn 2025 en Cali" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2025</span><b>Qualinn · Cali, Colombia</b><span class="postal-nota">Presentamos UNBLIND con stand propio.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2026-copartank.webp" alt="El equipo con el director de Coparmex" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2026</span><b>Copartank · Coparmex</b><span class="postal-nota">Galardonados a la innovación. En la foto, con el director de Coparmex.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2026-hult-prize.webp" alt="En el Hult Prize" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2026</span><b>Hult Prize</b><span class="postal-nota">Galardonados a la innovación.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2026-innovafest.webp" alt="El equipo en InnovaFest Querétaro" width="800" height="600" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2026</span><b>InnovaFest Querétaro</b><span class="postal-nota">Llevamos a Alba con stand propio.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2026-phoenix-fire.webp" alt="Con el cheque del segundo lugar de Phoenix Fire, en el Centro Ricardo B. Salinas Pliego" width="600" height="750" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2026</span><b>Phoenix Fire · Centro Ricardo B. Salinas Pliego</b><span class="postal-nota">Segundo lugar con UNBLIND.</span></div>
-          </li>
-          <li class="postal">
-            <img src="assets/hitos/2026-premio-estatal-juventud.webp" alt="Alan Soubran, CEO de Alba, con el diploma del Premio Estatal de la Juventud 2026 del Estado de México" width="800" height="600" loading="lazy" decoding="async">
-            <div class="postal-texto"><span class="postal-year">2026</span><b>Premio Estatal de la Juventud · Estado de México</b><span class="postal-nota">Alan Soubran, CEO de Alba, ganó la modalidad «Innovación que transforma».</span></div>
-          </li>
-        </ul>
-      </div>
-      <!-- Donde hemos estado: los logos, como continuación de los hitos -->
-      <div class="logos" id="reconocidos" role="group" aria-labelledby="logos-titulo">
-        <div class="wrap"><h3 class="logos-titulo" id="logos-titulo">Donde hemos participado <em>y quienes nos han impulsado</em></h3></div>
-        <div class="logos-pista">
-          <div class="logos-lista">
-            <ul><li><img src="assets/logos/samsung.png" alt="Samsung" style="--alto:20px" loading="lazy" decoding="async"></li><li><span class="logo-texto">ILAN</span></li><li><img src="assets/logos/unitec.png" alt="UNITEC" style="--alto:30px" loading="lazy" decoding="async"></li><li><img src="assets/logos/ntt-data.png" alt="Fundación NTT DATA" style="--alto:22px" loading="lazy" decoding="async"></li><li><img src="assets/logos/talent-land.png" alt="Talent Land" style="--alto:34px" loading="lazy" decoding="async"></li><li><img src="assets/logos/coparmex.png" alt="Coparmex" style="--alto:22px" loading="lazy" decoding="async"></li><li><img src="assets/logos/hult-prize.png" alt="Hult Prize" style="--alto:20px" loading="lazy" decoding="async"></li><li><span class="logo-texto">Centro Ricardo B. Salinas Pliego</span></li><li><img src="assets/logos/edomex.png" alt="Gobierno del Estado de México" style="--alto:36px" loading="lazy" decoding="async"></li><li><img src="assets/logos/anahuac.png" alt="Universidad Anáhuac" style="--alto:42px" loading="lazy" decoding="async"></li><li><img src="assets/logos/biblioteca-vasconcelos.png" alt="Biblioteca Vasconcelos" style="--alto:26px" loading="lazy" decoding="async"></li><li><img src="assets/logos/alvaro-obregon.png" alt="Alcaldía Álvaro Obregón" style="--alto:32px" loading="lazy" decoding="async"></li><li><img src="assets/logos/ilumina.png" alt="Ilumina, Ceguera y Baja Visión" style="--alto:42px" loading="lazy" decoding="async"></li><li><img src="assets/logos/incluye.png" alt="Incluye" style="--alto:22px" loading="lazy" decoding="async"></li></ul>
-            <ul aria-hidden="true"><li><img src="assets/logos/samsung.png" alt="" style="--alto:20px" loading="lazy" decoding="async"></li><li><span class="logo-texto">ILAN</span></li><li><img src="assets/logos/unitec.png" alt="" style="--alto:30px" loading="lazy" decoding="async"></li><li><img src="assets/logos/ntt-data.png" alt="" style="--alto:22px" loading="lazy" decoding="async"></li><li><img src="assets/logos/talent-land.png" alt="" style="--alto:34px" loading="lazy" decoding="async"></li><li><img src="assets/logos/coparmex.png" alt="" style="--alto:22px" loading="lazy" decoding="async"></li><li><img src="assets/logos/hult-prize.png" alt="" style="--alto:20px" loading="lazy" decoding="async"></li><li><span class="logo-texto">Centro Ricardo B. Salinas Pliego</span></li><li><img src="assets/logos/edomex.png" alt="" style="--alto:36px" loading="lazy" decoding="async"></li><li><img src="assets/logos/anahuac.png" alt="" style="--alto:42px" loading="lazy" decoding="async"></li><li><img src="assets/logos/biblioteca-vasconcelos.png" alt="" style="--alto:26px" loading="lazy" decoding="async"></li><li><img src="assets/logos/alvaro-obregon.png" alt="" style="--alto:32px" loading="lazy" decoding="async"></li><li><img src="assets/logos/ilumina.png" alt="" style="--alto:42px" loading="lazy" decoding="async"></li><li><img src="assets/logos/incluye.png" alt="" style="--alto:22px" loading="lazy" decoding="async"></li></ul>
-          </div>
+      </section>
+      <section class="capitulo ancho" id="proyecto-alba-labs" aria-labelledby="labs">
+        <div class="relato">
+          <h2 id="labs" translate="no" data-marca>Alba Labs</h2>
+          <p>Unos lentes modulares para quienes quieren construir sus propios dispositivos.</p>
+          <blockquote>Un imán uniría la cámara a la patilla. Podrías cambiar de módulo según lo que quieras hacer.</blockquote>
+          <p class="estado">Concepto en desarrollo. Aún no se ha fabricado.</p>
+          <a class="enlace" href="/albalabs/">Explora Alba Labs</a>
         </div>
-      </div>
-    </section>
-
-    <!-- El corazón: lo que nuestra visión sabe hacer -->
-    <section class="caps tema-dia" id="capacidades">
-      <div class="wrap">
-        <h2 class="caps-title reveal">Enseñamos a las máquinas <em>a ver y a entender.</em></h2>
-        <ul class="caps-grid">
-          <li class="cap reveal">
-            <div class="viz viz-describir" aria-hidden="true">
-              <span class="viz-ejemplo">Ejemplo</span>
-              <img src="assets/capacidades/describir.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-              <b class="caja" style="--x:4%;--y:3%;--w:48%;--h:55%;--d:.2s"><span>laptop</span></b>
-              <b class="caja" style="--x:54%;--y:13%;--w:14%;--h:26%;--d:.6s"><span>vaso</span></b>
-              <b class="caja caja-texto caja-der" style="--x:56%;--y:36%;--w:39%;--h:31%;--d:1s"><span>«The Little Prince»</span></b>
-              <p class="viz-voz">«Una laptop, un vaso de agua y <i>El Principito</i>.»</p>
-            </div>
-            <h3>Ver y describir</h3>
-            <p>Lee textos, describe escenas y reconoce productos y códigos.</p>
-            <small>En UNBLIND y Alba Labs</small>
-          </li>
-          <li class="cap reveal">
-            <div class="viz viz-detectar" aria-hidden="true">
-              <span class="viz-ejemplo">Ejemplo</span>
-              <img src="assets/capacidades/detectar.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-              <b class="caja" style="--x:2.5%;--y:22.5%;--w:47.5%;--h:27.5%;--d:.2s"><span>piezas</span></b>
-              <b class="caja" style="--x:33%;--y:8%;--w:19.5%;--h:17.5%;--d:.5s"><span>visor</span></b>
-              <b class="caja caja-der" style="--x:51%;--y:12%;--w:44%;--h:33.5%;--d:.8s"><span>tableta</span></b>
-              <b class="caja caja-texto caja-der" style="--x:45.5%;--y:46%;--w:53%;--h:13%;--d:1.2s"><span>lentes</span></b>
-            </div>
-            <h3>Detectar e inspeccionar</h3>
-            <p>Encuentra objetos, piezas y defectos, y sigue lo que se mueve.</p>
-            <small>En Vision Ops y soluciones a la medida</small>
-          </li>
-          <li class="cap reveal">
-            <div class="viz viz-medir" aria-hidden="true">
-              <span class="viz-ejemplo">Ejemplo</span>
-              <img src="assets/capacidades/medir.webp" alt="" width="480" height="480" loading="lazy" decoding="async">
-              <b class="caja" style="--x:21%;--y:9%;--w:59%;--h:47%;--d:.2s"><span>corte del bache</span></b>
-              <b class="caja caja-der" style="--x:2%;--y:60%;--w:96%;--h:25%;--d:1s"><span>medido con una foto</span></b>
-            </div>
-            <h3>Medir y contar</h3>
-            <p>Convierte una imagen en medidas, tiempos y conteos con evidencia.</p>
-            <small>En Vision Ops y Surface Ops</small>
-          </li>
-          <li class="cap reveal">
-            <div class="viz viz-orientar" aria-hidden="true">
-              <span class="viz-ejemplo">Ejemplo</span>
-              <svg viewBox="0 0 200 200"><g class="viz-fondo"><circle cx="18" cy="22" r="0.7"/><circle cx="34" cy="150" r="0.6"/><circle cx="22" cy="92" r="0.8"/><circle cx="170" cy="30" r="0.7"/><circle cx="184" cy="118" r="0.6"/><circle cx="160" cy="196" r="0.8"/><circle cx="30" cy="188" r="0.6"/><circle cx="120" cy="10" r="0.6"/><circle cx="66" cy="70" r="0.5"/><circle cx="140" cy="92" r="0.6"/><circle cx="176" cy="72" r="0.5"/><circle cx="12" cy="128" r="0.5"/><circle cx="44" cy="40" r="0.5"/><circle cx="150" cy="140" r="0.5"/><circle cx="108" cy="150" r="0.6"/><circle cx="60" cy="140" r="0.5"/><circle cx="190" cy="170" r="0.6"/><circle cx="82" cy="190" r="0.5"/><circle cx="128" cy="186" r="0.5"/><circle cx="100" cy="60" r="0.5"/></g><g transform="translate(20 36) scale(.8)"><g class="viz-figura"><line x1="98.6" y1="16" x2="56" y2="37.4" pathLength="1"/><line x1="98.6" y1="16" x2="119.8" y2="46.4" pathLength="1"/><line x1="56" y1="37.4" x2="86.6" y2="116.9" pathLength="1"/><line x1="119.8" y1="46.4" x2="105.2" y2="103" pathLength="1"/><line x1="86.6" y1="116.9" x2="96.3" y2="110.6" pathLength="1"/><line x1="96.3" y1="110.6" x2="105.2" y2="103" pathLength="1"/><line x1="86.6" y1="116.9" x2="71.7" y2="182.6" pathLength="1"/><line x1="105.2" y1="103" x2="142.4" y2="170.1" pathLength="1"/></g><g class="viz-estrellas"><circle cx="56" cy="37.4" r="3.4"/><circle cx="119.8" cy="46.4" r="2.4"/><circle cx="98.6" cy="16" r="1.4"/><circle cx="86.6" cy="116.9" r="2.3"/><circle cx="96.3" cy="110.6" r="2.3"/><circle cx="105.2" cy="103" r="2"/><circle cx="71.7" cy="182.6" r="2"/><circle cx="142.4" cy="170.1" r="3.6"/></g></svg>
-              <span class="viz-nombre" style="--x:20%;--y:37%">Betelgeuse</span>
-              <span class="viz-nombre" style="--x:67%;--y:89%">Rigel</span>
-              <p class="viz-voz viz-voz-corta">Orión identificada</p>
-            </div>
-            <h3>Orientarse</h3>
-            <p>Reconoce estrellas y entornos para saber dónde está y hacia dónde mira.</p>
-            <small>En Alba Space</small>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Alba Vision: los proyectos como lista, con su vista previa -->
-    <section class="proyectos tema-dia" id="alba-vision" aria-label="Alba Vision">
-      <div class="wrap">
-        <header class="proyectos-head">
-          <h2 class="reveal" translate="no">Alba Vision</h2>
-          <p class="reveal">Visión e inteligencia artificial aplicada, de un laboratorio a un negocio.</p>
-        </header>
-        <div class="proyectos-grid">
-          <ol class="proyectos-lista" aria-label="Proyectos de Alba Vision">
-          <li class="proyecto activo" id="proyecto-unblind" data-proyecto="0">
-            <button type="button" class="proyecto-nombre" aria-expanded="true" aria-controls="detalle-0"><span translate="no">UNBLIND</span><small>En desarrollo</small></button>
-            <div class="proyecto-detalle" id="detalle-0"><div>
-              <p>Lentes con inteligencia artificial para personas con discapacidad visual: leen, describen y te orientan con audio 3D. Aquí empezó Alba.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="unblind/">Conoce UNBLIND</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-vision-ops" data-proyecto="1">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-1"><span translate="no">Vision Ops</span><small>En producción</small></button>
-            <div class="proyecto-detalle" id="detalle-1"><div>
-              <p>Analítica de datos con visión: del vídeo de tus cámaras a tiempos, zonas y hallazgos, con el fotograma que respalda cada número. Empezamos por restaurantes. Sin reconocimiento facial.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="visionops/">Conoce Vision Ops</a><a class="btn-text" href="https://ops.albavision.tech" target="_blank" rel="noopener">Prueba con un vídeo</a><a class="btn-text" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20me%20interesa%20Vision%20Ops%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Platícanos tu negocio por WhatsApp">Platícanos tu negocio</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-soluciones" data-proyecto="2">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-2"><span>Soluciones y asesoría</span><small>Bajo pedido</small></button>
-            <div class="proyecto-detalle" id="detalle-2"><div>
-              <p>Diseñamos sistemas de visión a la medida y asesoramos en visión, IA y emprendimiento. Para la Universidad Anáhuac integramos visión a una máquina de laboratorio: el resultado, una inspección de muestras consistente y trazable.</p><ol class="pasos" aria-label="Cómo trabajamos, paso a paso"><li>Diagnóstico</li><li>Piloto</li><li>Integración</li><li>Escalamiento</li></ol>
-              <p class="proyecto-enlaces"><a class="btn-text" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20tengo%20un%20reto%20que%20quiz%C3%A1%20se%20resuelva%20con%20visi%C3%B3n." target="_blank" rel="noopener" aria-label="Cuéntanos tu reto por WhatsApp">Cuéntanos tu reto</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-orbita" data-proyecto="3">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-3"><span translate="no">Órbita</span><small>En piloto</small></button>
-            <div class="proyecto-detalle" id="detalle-3"><div>
-              <p>IA aplicada a la atención por WhatsApp. Órbita contesta a tus clientes, consulta tu menú y tus precios, arma la cotización y, cuando el cliente confirma, deja la solicitud lista para que tu equipo la revise. Hoy en piloto con Sankalpa.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="orbita/">Conoce Órbita</a><a class="btn-text" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20me%20interesa%20%C3%93rbita%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Pregunta por Órbita por WhatsApp">Pregunta por Órbita</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-ia-local" data-proyecto="4">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-4"><span>IA Local</span><small>En desarrollo</small></button>
-            <div class="proyecto-detalle" id="detalle-4"><div>
-              <p>Inteligencia artificial que corre en tus propios equipos y no en la nube: tu información se queda dentro de tu negocio. Para empresas que quieren usar IA sin compartir sus datos.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20me%20interesa%20IA%20Local%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Pregunta por IA Local por WhatsApp">Pregunta por IA Local</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-alba-labs" data-proyecto="5">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-5"><span translate="no">Alba Labs</span><small>En desarrollo</small></button>
-            <div class="proyecto-detalle" id="detalle-5"><div>
-              <p>Lentes abiertos con cámara para crear tus propias aplicaciones de visión e IA. Y estamos diseñando lentes industriales para mantenimiento, inspección y documentación; por ahora van como piloto bajo pedido.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="albalabs/">Entra al laboratorio</a></p>
-            </div></div>
-          </li>
-          <li class="proyecto" id="proyecto-surface-ops" data-proyecto="6">
-            <button type="button" class="proyecto-nombre" aria-expanded="false" aria-controls="detalle-6"><span translate="no">Surface Ops</span><small>En pruebas</small></button>
-            <div class="proyecto-detalle" id="detalle-6"><div>
-              <p>Mide un bache con una foto: la oficina recibe el contorno, el área, el corte y la ubicación, con marcador impreso o cinta como escala. Funciona sin señal y entrega PDF y archivos para AutoCAD.</p>
-              <p class="proyecto-enlaces"><a class="btn-text" href="surfaceops/">Explora Surface Ops</a></p>
-            </div></div>
-          </li>
-          </ol>
-          <div class="proyectos-visor">
-            <div class="visor-imagenes" aria-hidden="true">
-          <div class="proy-visual activa" data-visual="0">
-                  <figure class="marco" style="--ar: 4 / 5">
-                    <img src="assets/unblind-en-la-calle.webp" alt="Max y Alan, cofundadores de Alba, prueban UNBLIND en la calle con Omar Ledezma, advisor de UNBLIND y persona con discapacidad visual, y su perro guía" loading="lazy" decoding="async" width="640" height="800">
-                  </figure>
-          </div>
-          <div class="proy-visual" data-visual="1">
-                  <div class="kitchen">
-                    <img class="kitchen-aerea" src="assets/visionops/restaurante-aerea-transparente.webp" alt="Ilustración de un restaurante visto desde arriba: cocina, barra de entrega, caja y mesas" width="1200" height="835" loading="lazy" decoding="async">
-                  </div>
-                  <div class="report">
-                    <p class="report-head"><span>Reporte del turno</span><span class="pill">Ejemplo</span></p>
-                    <div class="bar"><span>Plancha</span><i style="--v:.82"></i></div>
-                    <div class="bar"><span>Mesa de armado</span><i style="--v:.64"></i></div>
-                    <div class="bar"><span>Freidora</span><i style="--v:.38"></i></div>
-                  </div>
-          </div>
-          <div class="proy-visual" data-visual="2">
-                  <figure class="marco" style="--ar: 1400 / 802">
-                    <img src="assets/anahuac-concepto.webp" alt="Ilustración conceptual de un sistema de visión de laboratorio; no representa la máquina real" loading="lazy" decoding="async" width="1400" height="802">
-                    <span class="etiqueta">Ilustración</span>
-                  </figure>
-          </div>
-          <div class="proy-visual" data-visual="3">
-                  <div class="chat">
-                    <p class="chat-cabeza"><span>Atención por WhatsApp</span><span class="pill">Ejemplo</span></p>
-                    <p class="msg msg-cliente">Hola, ¿me das dos menús del día para recoger?</p>
-                    <p class="msg msg-orbita">Claro. Dos menús del día para recoger en sucursal Centro; te paso el desglose. ¿Confirmas?</p>
-                    <p class="msg msg-cliente">Sí, confirmo</p>
-                    <p class="msg msg-sistema">Solicitud lista · el equipo la revisa antes de prepararla</p>
-                  </div>
-          </div>
-          <div class="proy-visual" data-visual="4">
-                  <figure class="marco marco-claro" style="--ar: 1200 / 900">
-                    <img src="assets/ia-local/ia-local.svg" alt="Ilustración: un equipo propio con un chip de inteligencia artificial; documentos, cámaras y conversaciones llegan a él y nada sale a la nube" loading="lazy" decoding="async" width="1200" height="900">
-                    <span class="etiqueta">Ilustración</span>
-                  </figure>
-          </div>
-          <div class="proy-visual" data-visual="5">
-                  <figure class="marco marco-claro" style="--ar: 1400 / 684">
-                    <img src="assets/labs/labs-acoplado.webp" alt="Los lentes del Dev Kit de Alba Labs (ilustración)" loading="lazy" decoding="async" width="1400" height="684">
-                    <span class="etiqueta">Ilustración</span>
-                  </figure>
-          </div>
-          <div class="proy-visual" data-visual="6">
-                  <figure class="marco marco-telefono" style="--ar: 520 / 1012">
-                    <img src="assets/surface-ops-resultado.webp" alt="Captura de la app de Surface Ops: el plano del corte de un bache con sus medidas, sobre una foto de prueba" loading="lazy" decoding="async" width="520" height="1012">
-                    <span class="etiqueta">Ejemplo</span>
-                  </figure>
-          </div>
-            </div>
-            <div class="visor-texto" data-visor-texto aria-live="polite"></div>
-          </div>
+        <figure class="objeto lentes">
+          <img src="assets/portada/lentes.webp" width="1120" height="780" loading="lazy" alt="Lentes en puntos con el módulo de cámara unido a la patilla derecha.">
+          <figcaption>Concepto</figcaption>
+        </figure>
+      </section>
+      <section class="capitulo ancho" id="proyecto-vision-ops" aria-labelledby="ops">
+        <div class="relato">
+          <h2 id="ops" translate="no">Vision Ops</h2>
+          <p>Del video de un turno sacamos tiempos de espera y recorridos para que sepas dónde se detiene la operación.</p>
+          <blockquote>Una persona esperó 41 segundos en la fila y se fue.</blockquote>
+          <p class="estado">En producción.</p>
+          <a class="enlace" href="/visionops/">Conoce Vision Ops</a>
         </div>
-      </div>
-    </section>
-
-    <!-- Alba Space: la segunda cabeza -->
-    <section class="space tema-noche" id="alba-space">
-      <canvas class="space-canvas" data-3d="cielo" aria-hidden="true"></canvas>
-      <div class="space-veil" aria-hidden="true"></div>
-      <figure class="space-instrumento">
-        <img src="assets/space/star-tracker-armado.webp" alt="Ark Light 1, el Star Tracker de Alba Space, con su baffle plegado" width="1047" height="1100" loading="lazy" decoding="async">
-        <span class="marca-ilus">Ilustración · Propuesta de diseño</span>
-      </figure>
-      <div class="wrap space-inner">
-        <h2 class="reveal"><span translate="no">Alba Space.</span> <em>Percepción más allá.</em></h2>
-        <p class="space-lead reveal">Un instrumento 3 en 1 para satélites pequeños: una sola cámara que se orienta con las estrellas, detecta basura espacial y guía el acoplamiento con otro vehículo.</p>
-        <ul class="systems">
-          <li class="reveal"><svg class="sistema-dibujo sistema-orientarse" viewBox="0 0 160 90" aria-hidden="true"><g class="estrellas"><circle cx="14" cy="18" r="1.6"/><circle cx="40" cy="62" r="1.2"/><circle cx="58" cy="24" r="2.2"/><circle cx="86" cy="54" r="1.4"/><circle cx="104" cy="16" r="1.8"/><circle cx="128" cy="66" r="1.3"/><circle cx="148" cy="30" r="2"/><circle cx="24" cy="78" r="1"/><circle cx="70" cy="82" r="1.1"/><circle cx="118" cy="40" r="1"/></g><path class="trazo" pathLength="1" d="M58 24 L104 16 L86 54 Z M86 54 L148 30 L104 16"/><g class="centros"><circle cx="58" cy="24" r="6"/><circle cx="104" cy="16" r="6"/><circle cx="86" cy="54" r="6"/><circle cx="148" cy="30" r="6"/></g></svg><h3>Orientarse con las estrellas</h3><p>Fotografía el cielo, reconoce las estrellas y calcula hacia dónde apunta el satélite, sin saber nada antes.</p></li>
-          <li class="reveal"><svg class="sistema-dibujo sistema-basura" viewBox="0 0 160 90" aria-hidden="true"><g class="estrellas"><circle cx="14" cy="18" r="1.6"/><circle cx="40" cy="62" r="1.2"/><circle cx="58" cy="24" r="2.2"/><circle cx="86" cy="54" r="1.4"/><circle cx="104" cy="16" r="1.8"/><circle cx="128" cy="66" r="1.3"/><circle cx="148" cy="30" r="2"/><circle cx="24" cy="78" r="1"/><circle cx="70" cy="82" r="1.1"/><circle cx="118" cy="40" r="1"/></g><g class="objeto"><path d="M-22 6 L0 0" class="estela"/><circle r="2.2"/><circle r="9" class="aro"/></g></svg><h3>Detectar basura espacial</h3><p>Compara fotos seguidas, aísla lo que se mueve entre las estrellas y reporta su trayectoria.</p></li>
-          <li class="reveal"><svg class="sistema-dibujo sistema-acoplarse" viewBox="0 0 160 90" aria-hidden="true"><g class="vehiculo"><rect x="72" y="38" width="16" height="14" rx="1.5"/><rect x="52" y="42" width="17" height="6"/><rect x="91" y="42" width="17" height="6"/><circle cx="80" cy="45" r="2.4" class="luz"/></g><g class="mira"><path d="M50 22 h10 M50 22 v10 M110 22 h-10 M110 22 v10 M50 68 h10 M50 68 v-10 M110 68 h-10 M110 68 v-10"/></g></svg><h3>Acercarse y acoplarse</h3><p>Al extender su baffle cambia la distancia focal y pasa del cielo completo a una vista cercana del objetivo.</p></li>
-        </ul>
-        <p class="space-estado reveal"><span class="status"><i aria-hidden="true"></i><span><span translate="no">Star Tracker Ark Light 1</span> · diseño de vuelo, en integración de laboratorio</span></span></p>
-        <div class="space-actions reveal"><a class="btn btn-ghost" href="albaspace/">Explora Alba Space</a><a class="btn-text" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20quiero%20platicar%20de%20una%20misi%C3%B3n%20con%20Alba%20Space." target="_blank" rel="noopener" aria-label="Hablemos de tu misión por WhatsApp">Hablemos de tu misión</a></div>
-      </div>
-      <p class="space-hud" aria-hidden="true"><span>Identificando estrellas</span><span data-hud>—</span></p>
-      <span class="visual-note space-note">Arrastra para mirar</span>
-    </section>
-
-    <!-- Contacto -->
-    <section class="contact tema-noche" id="contacto">
-      <div class="contact-orbits" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
-      <div class="wrap contact-inner">
-        <h2 class="contact-title reveal">¿Qué quieres <em>ver?</em></h2>
-        <p class="contact-lead reveal">Platícanos tu reto y te decimos con honestidad si lo podemos resolver con visión.</p>
-        <div class="contact-actions reveal">
-          <a class="btn btn-solid magnetic" href="https://wa.me/525616908570?text=Hola%2C%20vengo%20de%20albavision.tech%20y%20me%20gustar%C3%ADa%20platicar." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp al 56 1690 8570">Escríbenos por WhatsApp</a>
-          <a class="btn btn-ghost" href="mailto:contacto@albavision.tech?subject=Hola%20Alba%20Vision">Escríbenos un correo</a>
+        <figure class="objeto cocina">
+          <img src="assets/portada/cocina.webp" width="1120" height="880" loading="lazy" alt="Vista aérea de un restaurante con cocina, mostrador y mesas.">
+          <svg class="ruta" viewBox="0 0 1120 880" aria-hidden="true">
+            <path d="M670 726 771 593 656 532" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="670" cy="726" r="7" fill="currentColor"/>
+            <circle cx="656" cy="532" r="10" fill="var(--marino)" stroke="currentColor" stroke-width="4"/>
+          </svg>
+          <figcaption>Recreación</figcaption>
+        </figure>
+      </section>
+    </div>
+    <div class="dia">
+      <section class="tambien ancho" id="capacidades" aria-labelledby="otros">
+        <h2 id="otros">También <em>hacemos</em></h2>
+        <div class="lista">
+          <p id="proyecto-orbita"><a href="/orbita/">Órbita</a> · Atención por WhatsApp con IA. En piloto con Sankalpa.</p>
+          <p id="proyecto-ia-local"><a href="https://wa.me/525616908570?text=Hola%2C%20me%20interesa%20IA%20Local.">IA Local</a> · IA en los equipos del negocio. En desarrollo.</p>
+          <p id="proyecto-soluciones"><a href="https://wa.me/525616908570?text=Hola%2C%20busco%20una%20soluci%C3%B3n%20a%20la%20medida.">Soluciones a la medida</a> · Integramos la inspección de muestras en una máquina de la Universidad Anáhuac.</p>
+          <p id="proyecto-surface-ops"><a href="/surfaceops/">Surface Ops</a> · Medición de baches con una foto. En pruebas.</p>
+          <p id="alba-space">Nuestra marca hermana, <a href="https://aclai.space/">ACLAI SPACE</a>, desarrolla instrumentos para satélites.</p>
         </div>
+      </section>
+      <section id="quienes-somos" class="historia ancho" aria-labelledby="origen">
+        <div class="equipo">
+          <div>
+            <h2 id="origen">Empezamos con <em>unos lentes.</em></h2>
+            <p>En 2021, Max y Alan empezaron a diseñar unos lentes para que una persona ciega supiera qué tenía enfrente. Los dos cofundadores de Alba Vision trabajan hoy junto con Alfonso.</p>
+          </div>
+          <img src="assets/equipo.webp" width="600" height="750" alt="El equipo de Alba Vision en una gala de premiación." loading="lazy">
+        </div>
+        <ol class="hitos" aria-label="Reconocimientos">
+          <li><img src="assets/hitos/2022-ilan.webp" width="462" height="577" loading="lazy" alt="Alan Soubran con la red ILAN en Israel."><a href="https://www.anahuac.mx/mexico/noticias/la-innovacion-nos-guiara-hacia-un-mundo-mejor-alan-soubran-premio-ilan-2022">Premio ILAN · 2022</a></li>
+          <li><img src="assets/hitos/2024-eawards.webp" width="800" height="600" loading="lazy" alt="El equipo ganador de eAwards México."><a href="https://emprendedor.com/conoce-a-los-ganadores-de-los-eawards-mexico-2024-el-premio-de-la-fundacion-ntt-data/">eAwards México · 2024</a><span>Ganadores nacionales y pase a la final global</span></li>
+          <li><img src="assets/hitos/2026-premio-estatal-juventud.webp" width="800" height="600" loading="lazy" alt="Alan recibe el diploma en el Estado de México.">Premio Estatal de la Juventud · 2026<span>Alan Soubran, por innovación</span></li>
+          <li><img src="assets/hitos/2026-phoenix-fire.webp" width="600" height="750" loading="lazy" alt="El equipo en Phoenix Fire.">Phoenix Fire · 2026<span>Segundo lugar con UNBLIND</span></li>
+        </ol>
+        <ul class="logos" aria-label="Dónde hemos estado">
+          <li><img src="assets/logos/samsung.png" alt="Samsung" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/unitec.png" alt="UNITEC" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/ntt-data.png" alt="Fundación NTT DATA" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/talent-land.png" alt="Talent Land" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/coparmex.png" alt="Coparmex" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/hult-prize.png" alt="Hult Prize" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/edomex.png" alt="Gobierno del Estado de México" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/anahuac.png" alt="Universidad Anáhuac" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/biblioteca-vasconcelos.png" alt="Biblioteca Vasconcelos" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/alvaro-obregon.png" alt="Alcaldía Álvaro Obregón" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/ilumina.png" alt="Ilumina, Ceguera y Baja Visión" loading="lazy" decoding="async"></li>
+          <li><img src="assets/logos/incluye.png" alt="Incluye" loading="lazy" decoding="async"></li>
+        </ul>
+      </section>
+    </div>
+    <section class="puertas ancho" id="contacto" aria-labelledby="hablar">
+      <div>
+        <h2 id="hablar">¿Qué quieres <em>ver?</em></h2>
+        <p>Elige un mensaje para abrirlo en WhatsApp. Tú decides si lo envías.</p>
       </div>
+      <div class="opciones">
+        <a href="https://wa.me/525616908570?text=Hola%2C%20tengo%20un%20negocio%20y%20quisiera%20hablar%20de%20Vision%20Ops%2C%20%C3%93rbita%20o%20una%20soluci%C3%B3n%20a%20la%20medida."><span>Tengo un negocio</span><small>Hola, tengo un negocio y quisiera hablar de Vision Ops, Órbita o una solución a la medida.</small></a>
+        <a href="https://wa.me/525616908570?text=Hola%2C%20quiero%20conocer%20UNBLIND%20para%20m%C3%AD%2C%20para%20alguien%20que%20acompa%C3%B1o%20o%20para%20mi%20instituci%C3%B3n."><span>Busco UNBLIND</span><small>Hola, quiero conocer UNBLIND para mí, para alguien que acompaño o para mi institución.</small></a>
+        <a href="https://wa.me/525616908570?text=Hola%2C%20me%20interesa%20crear%20m%C3%B3dulos%20para%20los%20lentes%20de%20Alba%20Labs."><span>Hago cosas con <span data-marca translate="no">Alba Labs</span></span><small>Hola, me interesa crear módulos para los lentes de Alba Labs.</small></a>
+        <a href="https://wa.me/525616908570?text=Hola%2C%20quiero%20hablar%20con%20el%20equipo%20de%20Alba%20sobre%20una%20alianza%2C%20una%20entrevista%20o%20una%20inversi%C3%B3n."><span>Quiero colaborar</span><small>Hola, quiero hablar con el equipo de Alba sobre una alianza, una entrevista o una inversión.</small></a>
+      </div>
+      <a class="correo" href="mailto:contacto@albavision.tech">contacto@albavision.tech</a>
     </section>
   </main>
-
   <footer class="footer">
     <div class="wrap footer-grid">
       <img src="assets/alba-vision-lockup-on-dark.webp" alt="Alba Vision" width="504" height="69" loading="lazy">
@@ -471,7 +163,6 @@
         <a href="surfaceops/">Surface Ops</a>
         <a href="unblind/">UNBLIND</a>
         <a href="visionops/">Vision Ops</a>
-        <a href="albaspace/">Alba Space</a>
         <a href="albalabs/">Alba Labs</a>
         <a href="orbita/index.html">Órbita</a>
       </nav>
@@ -483,7 +174,7 @@
         <li><a class="red red-con-nombre" href="https://www.instagram.com/alba_unblind/" target="_blank" rel="noopener" aria-label="UNBLIND en Instagram, @alba_unblind" title="Instagram · @alba_unblind"><svg viewBox="0 0 24 24" aria-hidden="true"><rect class="trazo" x="3.5" y="3.5" width="17" height="17" rx="5"/><circle class="trazo" cx="12" cy="12" r="4"/><circle class="lleno" cx="17.2" cy="6.8" r="1.1"/></svg><span translate="no">UNBLIND</span></a></li>
       </ul>
       <p class="footer-legal"><a href="/privacidad/">Aviso de privacidad</a></p>
-      <span class="footer-copy">© <span data-year></span> Alba Vision</span>
+      <span class="footer-copy">© <span data-year>2026</span> Alba Vision</span>
     </div>
   </footer>
 </body>

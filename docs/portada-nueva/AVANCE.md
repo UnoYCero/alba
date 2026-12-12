@@ -13,3 +13,19 @@ Instalé en `.agents/skills` las 17 guías de [Jakub Krehel](https://github.com/
 Para repetir la medición en el estado de cada fase, usar Chrome, Python con Playwright y Pillow, y Node 24. Instalar las dependencias de trabajo con `npm install --prefix node_modules/portada-medicion lighthouse@13.8.0 axe-core@4.14.1 three@0.160.0`. En PowerShell, definir `$env:MODULOS_AUDITORIA = (Resolve-Path node_modules/portada-medicion/node_modules).Path` y ejecutar `python scripts/portada/medir.py linea-base` desde el sitio. Usar `quieta` o `revision` para los cortes posteriores.
 
 Queda rehacer el arranque, acortar el recorrido y revisar el enlace de idioma.
+
+## Fase 1 · Portada quieta · 12 de diciembre de 2026
+
+La [portada en español](../../public/index.html) presenta el ojo, los tres proyectos, «También hacemos», el equipo y cuatro hitos, las puertas con mensajes visibles y el pie. Elegí ILAN 2022 como cuarto hito para mostrar la etapa universitaria. Los tres capítulos usan imágenes de menos de 120 KB, sin descargar modelos. El menú y los anclajes funcionan con teclado. Se conservan los estilos compartidos de las páginas de producto en sus archivos anteriores.
+
+En Chrome con movimiento reducido, axe informó **cero infracciones** en los cuatro anchos. El inicio y los títulos ocupan como máximo dos líneas entre los seis tamaños probados (320, 360, 390, 768, 1024 y 1440). Comprobé los destinos internos, la apertura y cierre del menú con teclado y la coincidencia de los cuatro mensajes con sus enlaces, sin enviarlos. Falta la revisión con lector de pantalla de la fase 5. [Informe](quieta/axe.json) · [1440](quieta/portada-1440.webp) · [1024](quieta/portada-1024.webp) · [390](quieta/portada-390.webp) · [360](quieta/portada-360.webp)
+
+La altura es de 6,7 pantallas a 1440 × 900 y 7,1 a 390 × 844. A 360 × 800 se necesitan 7,5 para conservar las fotos, el cuerpo de lectura y el mensaje de cada puerta antes de tocar. Preferí dejar crecer el contenido en pantallas estrechas. La alternativa es condensar la historia cuando se revise el movimiento. El amanecer y el regreso a noche suceden en dos tramos libres de texto.
+
+### Titulares para Max y Alan
+
+1. **La visión que acompaña el trabajo.** Usé el de Alan en la maqueta. La línea siguiente concreta la actividad y el origen de Alba.
+2. **Visión artificial e IA, desde unos lentes hasta una cocina.** Explica la amplitud de Alba con dos objetos.
+3. **Empezamos con unos lentes.** Abre desde el origen humano. Le seguiría «Hoy desarrollamos visión artificial e IA para personas y negocios».
+
+El nombre para revisión se controla en `marcaModular` en `public/portada.js`. El contenido base dice Alba Labs y enlaza a `/albalabs/`. Antes de publicar quedan la búsqueda de marca, el destino de Quarks, el titular y la confirmación de Alan sobre ACLAI SPACE y el rediseño. El inglés se regenera en la fase 4.

@@ -69,7 +69,11 @@ def capturas(url, carpeta, quieta):
                                         reduced_motion="reduce" if quieta else "no-preference")
             pagina.goto(url, wait_until="load")
             pagina.evaluate("document.fonts.ready")
-            if not quieta:
+            if quieta:
+                pagina.evaluate("""async () => {
+                    await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))
+                }""")
+            else:
                 pagina.wait_for_timeout(3600)
             pagina.add_script_tag(path=str(MODULOS / "axe-core/axe.min.js"))
             resultado = pagina.evaluate("""async () => {
@@ -87,10 +91,6 @@ def capturas(url, carpeta, quieta):
             }""")
             resumen[ancho] = resultado
             print(ancho, resultado["altoDocumento"], len(resultado["infracciones"]), flush=True)
-            if quieta:
-                pagina.evaluate("""async () => {
-                    await Promise.all([...document.images].map(i=>{i.loading='eager';return i.decode()}))
-                }""")
             imagen = Image.open(io.BytesIO(pagina.screenshot(full_page=quieta)))
             imagen.save(carpeta / f"portada-{ancho}.webp", quality=85)
             pagina.close()
@@ -112,3 +112,4 @@ if __name__ == "__main__":
             capturas(inicio, destino, args.fase == "quieta")
         if args.fase != "quieta":
             medir_lighthouse(inicio, destino)
+        servidor.shutdown()
